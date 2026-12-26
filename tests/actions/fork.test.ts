@@ -330,6 +330,12 @@ describe('forkSet', () => {
     expect(fork.publishedAt).toBeNull()
   })
 
+  it('refuses a signed-in-only set, which a copy could put on the open web', async () => {
+    h.state.sets.find((s) => s.id === 'src')!.visibility = 'members'
+    expect(await forkSet('src')).toEqual({ success: false, error: 'This set can be studied here but not copied.' })
+    expect(h.state.sets).toHaveLength(1)
+  })
+
   it('denormalizes the source title and handle at fork time', async () => {
     await forkSet('src')
     const fork = forkOf('bob')

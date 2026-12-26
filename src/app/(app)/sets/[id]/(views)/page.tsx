@@ -9,6 +9,7 @@ import { loadCardKlpGraphs } from '@/lib/klp/card-graphs'
 import { isAdmin } from '@/lib/auth/roles'
 import { ActivityTiles } from '@/components/sets/ActivityTiles'
 import { DiagnosticPrompt } from '@/components/diagnostic/DiagnosticPrompt'
+import { loadParentQuestions } from '@/lib/courses/load'
 import { readableSetWhere } from '@/lib/sets/visibility'
 import { normalizeTextMarks } from '@/lib/cards/content'
 
@@ -79,6 +80,8 @@ export default async function SetStudyPage({
   // nothing itself, so the guard has to be the one immediately above it.
   const klpGraphs = listView === 'klp' ? await loadCardKlpGraphs(id) : []
 
+  const partOf = await loadParentQuestions(id)
+
   const progressByCardId = new Map(progressList.map((p) => [p.cardId, p]))
 
   const cards = set.cards.map((c) => ({
@@ -140,6 +143,7 @@ export default async function SetStudyPage({
             progressMap={progressByCardId}
             userId={viewerId ?? undefined}
             setId={id}
+            partOf={partOf}
           />
         )}
       </div>

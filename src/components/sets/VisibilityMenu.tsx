@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { toast } from 'sonner'
-import { Check, ChevronDown, Globe, Link2, Lock } from 'lucide-react'
+import { Check, ChevronDown, Globe, Link2, Lock, Users } from 'lucide-react'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { setSetVisibility } from '@/actions/sets'
 import { SET_VISIBILITIES, type SetVisibility } from '@/lib/sets/visibility'
@@ -24,6 +24,11 @@ const OPTIONS: Record<SetVisibility, { trigger: string; label: string; hint: str
     label: 'Only me',
     hint: 'Nobody else can open this set.',
   },
+  members: {
+    trigger: 'Signed-in',
+    label: 'Anyone signed in, with the link',
+    hint: 'They need an account here. Signed-out visitors and search engines cannot open it.',
+  },
   link: {
     trigger: 'Shared',
     label: 'Anyone with the link',
@@ -40,6 +45,7 @@ const OPTIONS: Record<SetVisibility, { trigger: string; label: string; hint: str
  *  reported as `private` by an else-branch written when there were two states. */
 const SAVED_MESSAGE: Record<SetVisibility, string> = {
   private: 'This set is now private',
+  members: 'Anyone signed in with the link can now see this set',
   link: 'Anyone with the link can now see this set',
   public: 'This set is now listed in Browse',
 }
@@ -126,6 +132,7 @@ export default function VisibilityMenu({
   // a published set — the else-branch quietly absorbed the new state.
   const ICONS: Record<SetVisibility, typeof Lock> = {
     private: Lock,
+    members: Users,
     link: Link2,
     public: Globe,
   }

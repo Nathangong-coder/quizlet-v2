@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bell, ClipboardCheck, Compass, Folder, Gamepad2, Gauge, Home, Layers, Library, LogIn, Plus, ScrollText, Users } from 'lucide-react'
+import { Bell, BookOpen, ClipboardCheck, Compass, Folder, Gamepad2, Gauge, Home, Layers, Library, LogIn, Plus, ScrollText, Users } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { isRailItemCurrent, railSections, type RailIcon } from '@/lib/shell/nav'
 
@@ -19,6 +19,7 @@ const ICONS: Record<RailIcon, React.ComponentType<{ className?: string }>> = {
   login: LogIn,
   gauge: Gauge,
   users: Users,
+  course: BookOpen,
 }
 
 export interface RailFolder {

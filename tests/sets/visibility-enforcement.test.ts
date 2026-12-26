@@ -66,6 +66,10 @@ const ENFORCED_PATHS = [
   'src/lib/sets/directory.ts',
   'src/lib/sets/recommend.ts',
   'src/actions/set-reports.ts',
+  // --- Added with courses, 2026-12-26 --- Every course and problem-set page
+  // reads through this loader; the action reads a card through its set.
+  'src/lib/courses/load.ts',
+  'src/actions/courses.ts',
   // --- Added with public profiles, 2026-09-13 ---
   // /u/<handle> lists a stranger's sets to anyone; the loader composes the
   // predicate with listable + userId, and the page references it.

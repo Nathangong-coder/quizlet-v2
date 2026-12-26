@@ -80,7 +80,7 @@ export default function FlashcardCarousel({ cards }: { cards: FlashcardCarouselC
             ))}
           </div>
         ) : flipped ? (
-          <p className="mx-auto max-w-prose text-center text-base">{card.definition}</p>
+          <p className="mx-auto max-w-prose whitespace-pre-line text-center text-base">{card.definition}</p>
         ) : (
           <p className="mx-auto text-center text-xl font-semibold">{card.term}</p>
         )}

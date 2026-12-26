@@ -7,21 +7,27 @@
  * typo compiles cleanly and silently never matches — import this const rather
  * than writing a literal.
  *
- * Three states. `private` is owner-only; `link` means "anyone holding the id
+ * Four states. `private` is owner-only; `members` means "anyone SIGNED IN who
+ * holds the id" (2026-12-26); `link` means "anyone holding the id
  * may read it, and it is listed NOWHERE"; `public` means readable AND listed
  * in /browse.
+ *
+ * `members` exists for material that may be studied by people with an account
+ * but must never be served to a signed-out visitor or a crawler — the imported
+ * question bank. It is the one state for which the answer depends on whether
+ * there IS a viewer, so every rule below takes the viewer into account.
  *
  * `link` and `public` are deliberately NOT collapsed. They answer different
  * questions — "may this be read?" and "should this be advertised?" — and a
  * learner who shared a study-group link did not thereby ask to be published.
  * Collapsing them would silently publish every already-shared set on deploy.
  */
-export const SET_VISIBILITIES = ['private', 'link', 'public'] as const
+export const SET_VISIBILITIES = ['private', 'members', 'link', 'public'] as const
 
 export type SetVisibility = (typeof SET_VISIBILITIES)[number]
 
 /**
- * The visibilities that are readable by someone who is not the owner.
+ * The visibilities that are readable by someone SIGNED IN who is not the owner.
  *
  * Derived by exclusion rather than written out, so adding a fourth visibility
  * cannot leave this list silently stale — the one way this module goes wrong
@@ -30,6 +36,10 @@ export type SetVisibility = (typeof SET_VISIBILITIES)[number]
 export const READABLE_VISIBILITIES = SET_VISIBILITIES.filter(
   (v): v is Exclude<SetVisibility, 'private'> => v !== 'private',
 )
+
+/** The visibilities a SIGNED-OUT visitor may read. Written out, not derived by
+ *  exclusion: a future state must opt IN to being served to the open web. */
+export const ANONYMOUS_VISIBILITIES = ['link', 'public'] as const satisfies readonly SetVisibility[]
 
 /**
  * Narrow a value read from the database.
@@ -66,10 +76,8 @@ export function canReadSet(
   viewerId: string | null,
 ): boolean {
   if (viewerId !== null && set.userId === viewerId) return true
-  // `!== 'private'` rather than `=== 'link'`. Written positively against the
-  // readable list, this is the one line that has to change every time a
-  // visibility is added; written negatively it never does.
-  return toSetVisibility(set.visibility) !== 'private'
+  const readable: readonly SetVisibility[] = viewerId === null ? ANONYMOUS_VISIBILITIES : READABLE_VISIBILITIES
+  return readable.includes(toSetVisibility(set.visibility))
 }
 
 /**
@@ -101,9 +109,8 @@ export function readableSetWhere(viewerId: string | null): Record<string, unknow
   // `in`, NOT a second OR. Making this branch an OR would give BOTH branches
   // the replace-my-OR hazard at exactly the moment the directory arrives as
   // the first call site with an OR of its own. See spec §3.1.
-  const readable = { visibility: { in: READABLE_VISIBILITIES } }
-  if (viewerId === null) return readable
-  return { OR: [{ userId: viewerId }, readable] }
+  if (viewerId === null) return { visibility: { in: [...ANONYMOUS_VISIBILITIES] } }
+  return { OR: [{ userId: viewerId }, { visibility: { in: READABLE_VISIBILITIES } }] }
 }
 
 /**

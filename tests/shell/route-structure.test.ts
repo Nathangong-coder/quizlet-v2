@@ -31,6 +31,7 @@ const BARE_ROUTES = [
   'sets/[id]/review/page.tsx',
   'sets/[id]/print/page.tsx',
   'sets/[id]/guide/page.tsx',
+  'sets/[id]/problems/page.tsx',
   'login/page.tsx',
   'signup/page.tsx',
   'signup/check-email/page.tsx',
@@ -55,6 +56,9 @@ const BARE_ROUTES = [
 const SHELLED_ROUTES = [
   'page.tsx',
   'browse/page.tsx',
+  'courses/page.tsx',
+  'courses/[id]/page.tsx',
+  'courses/[id]/practice/page.tsx',
   'u/[handle]/page.tsx',
   'groups/page.tsx',
   'groups/new/page.tsx',

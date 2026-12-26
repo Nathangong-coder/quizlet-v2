@@ -34,7 +34,7 @@ describe('ShareButton', () => {
     render(<ShareButton setId="s1" visibility="public" isOwner />)
     fireEvent.click(screen.getByRole('button', { name: /share/i }))
     const options = screen.getAllByRole('option')
-    expect(options).toHaveLength(3)
+    expect(options).toHaveLength(4)
     expect(options.find((o) => o.getAttribute('aria-selected') === 'true')).toHaveTextContent(/public/i)
   })
 })

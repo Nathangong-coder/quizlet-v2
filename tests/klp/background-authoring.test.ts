@@ -58,6 +58,8 @@ describe('findUnauthoredCards', () => {
       klps: {
         none: { supersededAt: null, promptVersion: { gte: AUTHORED_PROMPT_VERSION } },
       },
+      // An imported bank is thousands of cards; it must not take over the queue.
+      source: { is: null },
     })
     expect(JSON.stringify(where)).not.toContain('klpStatus')
   })

@@ -8,7 +8,7 @@ import {
 
 describe('railItems', () => {
   it('offers Home, Notifications and Your library, then the Start here tools, when signed in', () => {
-    expect(railItems(true).map((i) => i.href)).toEqual(['/', '/notifications', '/sets', '/browse', '/flashcards', '/study-guides', '/games', '/tests'])
+    expect(railItems(true).map((i) => i.href)).toEqual(['/', '/notifications', '/sets', '/browse', '/courses', '/flashcards', '/study-guides', '/games', '/tests'])
     const sections = railSections(true)
     expect(sections.map((s) => s.label)).toEqual([undefined, 'Start here'])
     // Every Start here tool has an icon of its own.

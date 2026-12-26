@@ -20,7 +20,7 @@ describe('RailNav (signed in)', () => {
     )
     const nav = screen.getByRole('navigation', { name: /main/i })
     const links = within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))
-    expect(links).toEqual(['/', '/notifications', '/sets', '/browse', '/flashcards', '/study-guides', '/games', '/tests', '/folders/f1', '/folders/new', '/groups/g1', '/groups/new'])
+    expect(links).toEqual(['/', '/notifications', '/sets', '/browse', '/courses', '/flashcards', '/study-guides', '/games', '/tests', '/folders/f1', '/folders/new', '/groups/g1', '/groups/new'])
     expect(screen.getByRole('link', { name: /notifications, 3 unread/i })).toBeTruthy()
     expect(screen.getByTestId('unread-badge').textContent).toBe('3')
     expect(screen.getByText('Start here')).toBeTruthy()

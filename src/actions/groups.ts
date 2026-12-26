@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
-import { readableSetWhere } from '@/lib/sets/visibility'
+import { READABLE_VISIBILITIES, readableSetWhere } from '@/lib/sets/visibility'
 import { generateInviteCode, isInviteCode } from '@/lib/groups/invite'
 import type { ActionResult } from '@/types/action'
 
@@ -246,7 +246,7 @@ export async function listAttachableSets(groupId: string): Promise<ActionResult<
 
   const [sets, attached] = await Promise.all([
     prisma.set.findMany({
-      where: { userId: session.user.id, visibility: { in: ['link', 'public'] } },
+      where: { userId: session.user.id, visibility: { in: READABLE_VISIBILITIES } },
       orderBy: { updatedAt: 'desc' },
       select: { id: true, title: true, _count: { select: { cards: true } } },
     }),

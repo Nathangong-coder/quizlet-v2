@@ -53,7 +53,7 @@ export function SetCard({ set, summary, ownerHandle }: SetCardProps) {
               <Badge
                 variant="outline"
                 className="flex gap-1 items-center shrink-0"
-                title={shared ? 'Anyone with the link can view this set' : 'Only you can see this set'}
+                title={!shared ? 'Only you can see this set' : set.visibility === 'members' ? 'Anyone signed in with the link can view this set' : 'Anyone with the link can view this set'}
               >
                 {shared ? <Link2 className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
                 {shared ? 'Shared' : 'Private'}

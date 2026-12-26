@@ -68,6 +68,10 @@ export async function findUnauthoredCards(
   const cards = await prisma.card.findMany({
     where: {
       klps: { none: { supersededAt: null, promptVersion: { gte: AUTHORED_PROMPT_VERSION } } },
+      // An imported question bank is thousands of cards at once. Left in, it
+      // would own this queue for years and spend the budget doing it. Author a
+      // lesson deliberately: `npm run author-klps -- --set <id>`.
+      source: { is: null },
     },
     orderBy: { createdAt: 'asc' },
     take: limit,

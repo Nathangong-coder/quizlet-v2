@@ -1,6 +1,8 @@
 import { ContentBlock } from '../cards/content'
 
 export interface ReviewCard {
+  /** The main question this card is a part of (imported cards). */
+  partOf?: string
   id: string
   term: string
   definition: string

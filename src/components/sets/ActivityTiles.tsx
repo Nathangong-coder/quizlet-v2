@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Gamepad2, RotateCcw, GraduationCap, ScrollText } from "lucide-react";
+import { Gamepad2, ListOrdered, RotateCcw, GraduationCap, ScrollText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ActivityTileProps {
@@ -30,6 +30,14 @@ const TILE_SURFACE =
   "bg-card text-foreground border-border shadow-[var(--shadow-sm)] hover:border-primary/60 hover:shadow-[var(--shadow-md)]";
 
 const TILES: Tile[] = [
+  {
+    // Every card as a numbered problem with the answer held back; prints with
+    // an answer key. Readable by anyone who can read the set.
+    label: "Problem set",
+    href: (id) => `/sets/${id}/problems`,
+    icon: ListOrdered,
+    requiresAuth: false,
+  },
   {
     // The games hub, not Match directly. Match keeps its old route and is the
     // first card on the hub, so `/sets/[id]/match` deep links still work.
@@ -62,7 +70,7 @@ const TILES: Tile[] = [
 
 export function ActivityTiles({ id, userId }: ActivityTileProps) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6">
       {TILES.map((tile) => {
         const isLocked = tile.requiresAuth && !userId;
 

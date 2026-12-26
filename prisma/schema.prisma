@@ -142,6 +142,8 @@ model User {
   groupInvitesSent   StudyGroupInvite[]      @relation("GroupInviteInviter")
   notifications      Notification[]
   feedback           Feedback[]
+  courses            Course[]
+  cardResponses      CardResponse[]
   createdAt          DateTime                @default(now())
   updatedAt          DateTime                @updatedAt
 }
@@ -206,7 +208,7 @@ model Set {
   title       String
   description String?
   /// Vocabulary: SET_VISIBILITIES in src/lib/sets/visibility.ts
-  /// (private|link|public).
+  /// (private|members|link|public).
   /// Import that const rather than writing a literal — this is a String
   /// column, so a typo compiles and never matches.
   ///
@@ -265,6 +267,10 @@ model Set {
   gamesPreparedAt     DateTime?
   gamesPrepareSummary Json?
   kltNodes            SetKltNode[]
+  /// Set when this set is one lesson of a course (src/lib/courses/).
+  courseLesson        CourseLesson?
+  /// Set when this set only holds a course's retired cards.
+  courseArchive       Course?             @relation("CourseArchive")
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
 
@@ -362,6 +368,8 @@ model Card {
   formRequirements    CardFormRequirement[]
   graderPanels        GraderPanel[]
   definitionProbes    DefinitionProbe[]
+  source              CardSource?
+  responses           CardResponse[]
 
   @@index([setId])
 }
@@ -1742,7 +1750,7 @@ model GraderPanelAnswer {
 /// (src/lib/analysis/benchmark.ts) is computed from these columns in TS;
 /// no score is stored, so a formula change is a re-read, not a re-grade.
 model GraderPanelResult {
-  id               String            @id @default(cuid())
+  id               String              @id @default(cuid())
   answerId         String
   graderVersion    Int
   model            String
@@ -1758,11 +1766,11 @@ model GraderPanelResult {
   /// is the report's `unjudged` column. `@default(0)` only for rows that
   /// predate the column (none existed at deploy); `readPanelResult` reads
   /// 0 as "unknown, assume every verdict was judged".
-  judgedOf         Int               @default(0)
+  judgedOf         Int                 @default(0)
   /// `[{ klpId, weight }]` — the live key points the grader returned NO
   /// verdict for, with weight at grading time so the denominator is
   /// computable from the row alone, exactly as `verdicts` carries weight.
-  unjudged         Json              @default("[]")
+  unjudged         Json                @default("[]")
   /// The EXPRESSION axis for this answer (2026-09-18). Until Phase B computes
   /// span metrics in code, this holds the legacy 1-10 rubric the same grading
   /// call returns — `{ clarity, conciseness, correctness, overall }` — so the
@@ -1770,9 +1778,9 @@ model GraderPanelResult {
   /// side by side today. NULL on rows graded before the column existed.
   /// Phase B replaces the shape; readers treat it as opaque.
   expression       Json?
-  createdAt        DateTime          @default(now())
+  createdAt        DateTime            @default(now())
   reviews          GraderPanelReview[]
-  answer           GraderPanelAnswer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  answer           GraderPanelAnswer   @relation(fields: [answerId], references: [id], onDelete: Cascade)
 
   /// One result per (answer, grader, model): the planner's idempotency key, enforced.
   @@unique([answerId, graderVersion, model])
@@ -1884,10 +1892,10 @@ model TrainingPlan {
 /// destroy evidence, not to forget that you prefer a lower evidence floor.
 /// Account DELETION is a different act and is covered by the cascade below.
 model LearnerTuning {
-  userId     String   @id
-  strategy   String   @default("balanced")
-  bands      Json?
-  thresholds Json?
+  userId            String   @id
+  strategy          String   @default("balanced")
+  bands             Json?
+  thresholds        Json?
   /// Spec 3C §6: which sets and categories the learner is working on now.
   /// `{ setIds: string[], categoryKeys: string[] }` — the same two dimensions
   /// as HistoryScope, deliberately, so the stored value converts to a scope
@@ -1907,15 +1915,15 @@ model LearnerTuning {
   /// scope that filtered the memory writes would silently discard evidence the
   /// learner generated, and unlike a bad ordering that is not recoverable by
   /// changing the setting back.
-  studyScope Json?
+  studyScope        Json?
   /// Spec 6: whether the self-rating picker is shown and the server accepts a
   /// rating. Default ON — the value of the capture is the history, and an
   /// opt-in nobody finds records nothing. Not a threshold: it feeds no
   /// computation yet, which is why it is a column and not a `thresholds` key.
-  captureSelfRating Boolean @default(true)
-  version    Int      @default(1)
-  updatedAt  DateTime @updatedAt
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  captureSelfRating Boolean  @default(true)
+  version           Int      @default(1)
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model UserToken {
@@ -1975,28 +1983,28 @@ model InviteCode {
 /// One authoring RUN for one card version. The audit trail for why a card's
 /// KLPs are what they are.
 model CardAuthoring {
-  id                  String           @id @default(cuid())
-  cardId              String
-  klpVersion          Int
-  promptVersion       Int
+  id                        String           @id @default(cuid())
+  cardId                    String
+  klpVersion                Int
+  promptVersion             Int
   /// The strong-candidate answer the KLPs were derived from. Also improves
   /// short-answer grading, which today compares against `card.definition` —
   /// often a terse personal note — and can be shown to the learner after they
   /// answer.
-  referenceAnswer     String           @db.Text
-  separationScore     Float
+  referenceAnswer           String           @db.Text
+  separationScore           Float
   /// Separation over the SUBSTANCE points only (framing points excluded, see
   /// CardKlp.role). This is what the quality bar and `status` read from
   /// 2026-09-12; `separationScore` stays on the full set so every stored score
   /// remains on one scale. NULL before that date.
-  substanceSeparation Float?
+  substanceSeparation       Float?
   /// THE RELATION PASS (2026-09-19): separation over the kept relations
   /// alone, and over substance points + kept relations together — the number
   /// the bar reads when a card has relations. NULL when the card has none or
   /// the pass did not run (rows before this date). The reference's per-link
   /// verdicts, in KlpRelation order for this version.
-  relationSeparation  Float?
-  combinedSeparation  Float?
+  relationSeparation        Float?
+  combinedSeparation        Float?
   referenceRelationVerdicts Json?
   /// How the REFERENCE answer scored on each final KLP, in KLP order.
   ///
@@ -2011,7 +2019,7 @@ model CardAuthoring {
   /// cannot be recovered; a per-KLP information measure is therefore
   /// forward-looking only, which is the honest state rather than a
   /// backfilled guess.
-  referenceVerdicts   Json?
+  referenceVerdicts         Json?
   /// THE REBUILD TEST (spec 2026-09-12-rebuild-test-design.md). `cardCoverage`
   /// replaces `separationScore`'s companion `referenceScore` as the
   /// completeness number: the share of the CARD's own definition points an
@@ -2021,45 +2029,45 @@ model CardAuthoring {
   /// answer judged right and the card wrong on a point - surfaced to the set
   /// owner as a warning, never applied. All nullable, no backfill: rows
   /// authored before 2026-09-12 have no rebuild and say so.
-  rebuiltAnswer       String?          @db.Text
-  cardCoverage        Float?
-  referenceParity     Float?
-  cardDisputes        Json?
+  rebuiltAnswer             String?          @db.Text
+  cardCoverage              Float?
+  referenceParity           Float?
+  cardDisputes              Json?
   /// `{ coverage: [...], parity: [...], definitionPoints: [...] }` so a
   /// formula change can recompute history - the same rule AnswerKlpResult follows.
-  rebuildVerdicts     Json?
-  revisions           Int
+  rebuildVerdicts           Json?
+  revisions                 Int
   /// The model id that authored this run, e.g. "gemini-3.6-flash".
   ///
   /// NULLABLE because rows written before this column existed have no honest
   /// value — the pilot rotated across three models and the only record was the
   /// script's console output. NULL means "not recorded", never "unknown model".
-  model               String?
+  model                     String?
   /// separated | low_discrimination | failed
-  status              String
+  status                    String
   /// The writer's step-0 classification of the QUESTION (`QUESTION_TYPES`:
   /// define | enumerate | walkthrough | why | compare | scenario | calculate).
   /// Persisted from 2026-09-15 so the topic tree can read it — a scenario card
   /// exercises a SKILL on a case and its specifics must not become topics.
   /// Backfilled from the run files for everything authored before; NULL
   /// means the writer did not return one.
-  questionType        String?
-  createdAt           DateTime         @default(now())
-  card                Card             @relation(fields: [cardId], references: [id], onDelete: Cascade)
-  probes              AuthoringProbe[]
+  questionType              String?
+  createdAt                 DateTime         @default(now())
+  card                      Card             @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  probes                    AuthoringProbe[]
 
   @@index([cardId, createdAt])
 }
 
 /// A deliberately wrong answer, written to fail specific KLPs.
 model AuthoringProbe {
-  id          String        @id @default(cuid())
-  authoringId String
+  id               String        @id @default(cuid())
+  authoringId      String
   /// confident_wrong | vague | memorized_template
-  kind        String
-  text        String        @db.Text
+  kind             String
+  text             String        @db.Text
   /// Fraction of KLPs this answer satisfied, 0-1.
-  score       Float
+  score            Float
   /// Per-link verdicts for THIS answer from the relation pass (2026-09-19),
   /// keyed by the kept relation's index: { "0": "correct", "1": "omission" }.
   /// NULL before the pass existed or when the card has no relations.
@@ -2073,8 +2081,8 @@ model AuthoringProbe {
   /// learners and cards. This matrix is authoring diagnostics: it is always
   /// read for exactly one card, in the staff view, to explain one separation
   /// score. It is never aggregated and never joined.
-  verdicts    Json
-  authoring   CardAuthoring @relation(fields: [authoringId], references: [id], onDelete: Cascade)
+  verdicts         Json
+  authoring        CardAuthoring @relation(fields: [authoringId], references: [id], onDelete: Cascade)
 
   @@index([authoringId])
 }
@@ -2185,7 +2193,7 @@ model GraderPanelReview {
   /// [{ klpRef, klpId, stance, before, after, firm, reason }]
   points        Json
   summary       String            @db.Text
-  outcome       String            // agree | disagree | strong
+  outcome       String // agree | disagree | strong
   /// Owner's ruling on a `strong`: grader_right | adversary_right | both_wrong — NULL until reviewed.
   manualVerdict String?
   manualNote    String?           @db.Text
@@ -2265,4 +2273,112 @@ model InviteRequest {
   inviteCode      String?
 
   @@index([invitedAt, createdAt])
+}
+
+/// A course: an ordered run of lessons, each of which is an ordinary Set
+/// (2026-12-26, docs/superpowers/specs/2026-12-26-question-bank-courses-design.md).
+/// Created by `npm run import:bank`. There is no course visibility column on
+/// purpose: a course is readable exactly where its lesson sets are, so there is
+/// one rule (src/lib/sets/visibility.ts) and nothing that can disagree with it.
+model Course {
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Stable import key; a re-import finds its course by (userId, key).
+  key          String
+  title        String
+  description  String?        @db.Text
+  /// The source file's own version number, for "which export is this?".
+  bankVersion  Int?
+  importedAt   DateTime       @default(now())
+  /// Interview tips by bank: [{ bank, round, year, note, source }]. Not cards.
+  notes        Json?
+  /// Where cards go when their question leaves a newer export: moved, never
+  /// deleted, so the study history on them survives. Always private.
+  archiveSetId String?        @unique
+  archiveSet   Set?           @relation("CourseArchive", fields: [archiveSetId], references: [id], onDelete: SetNull)
+  lessons      CourseLesson[]
+  cardSources  CardSource[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@unique([userId, key])
+}
+
+model CourseLesson {
+  id             String   @id @default(cuid())
+  courseId       String
+  course         Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  setId          String   @unique
+  set            Set      @relation(fields: [setId], references: [id], onDelete: Cascade)
+  key            String
+  title          String
+  moduleKey      String
+  moduleTitle    String
+  moduleSummary  String?  @db.Text
+  modulePosition Int
+  position       Int
+  keyIdeas       String[]
+
+  @@unique([courseId, key])
+}
+
+/// Where an imported card came from, and the labels a plain card has no column
+/// for. One-to-one with Card; a card made by hand has none.
+model CardSource {
+  id               String    @id @default(cuid())
+  cardId           String    @unique
+  card             Card      @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  courseId         String
+  course           Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  /// The question's id in the source file: the ONLY import key. Never match
+  /// on text — two questions can share wording with different numbers.
+  externalId       String
+  parentExternalId String?
+  category         String
+  topic            String
+  subtopic         String?
+  /// Vocabulary: DIFFICULTIES in src/lib/courses/bank.ts.
+  difficulty       String
+  questionType     String
+  core             Boolean   @default(false)
+  /// `answer` | `guide`. A guide lists what to cover; it is not an answer.
+  answerKind       String    @default("answer")
+  variants         String[]
+  /// [{ source, bank?, round?, reported?, year? }]
+  refs             Json?
+  /// Distinct banks out of `refs`, denormalised so "asked at" can be filtered.
+  banks            String[]
+  tags             String[]
+  /// Hash of the text LAST IMPORTED. If the card's live text still hashes to
+  /// it, nobody has edited it and the next import may replace it; if not, the
+  /// edit wins. See planImport.
+  termHash         String
+  answerHash       String
+  /// Set when the owner changes a label; imports then leave labels alone.
+  labelsEditedAt   DateTime?
+  /// Set when the owner has checked the draft answer.
+  reviewedAt       DateTime?
+  archivedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@unique([courseId, externalId])
+  @@index([courseId, topic])
+}
+
+/// The learner's own written answer to a card, private to them. Somewhere to
+/// draft a story for "tell me about a time…"; never graded, never shared.
+model CardResponse {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cardId    String
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, cardId])
+  @@index([cardId])
 }
