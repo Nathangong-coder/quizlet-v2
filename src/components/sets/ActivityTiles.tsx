@@ -2,12 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { Gamepad2, ListOrdered, RotateCcw, GraduationCap, ScrollText } from "lucide-react";
+import { BookOpen, Gamepad2, ListOrdered, RotateCcw, GraduationCap, ScrollText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ActivityTileProps {
   id: string;
   userId?: string;
+  /** A lesson to read, or (for the owner of a set without one) to write. */
+  learn?: 'read' | 'write' | null;
 }
 
 interface Tile {
@@ -68,10 +70,17 @@ const TILES: Tile[] = [
   },
 ];
 
-export function ActivityTiles({ id, userId }: ActivityTileProps) {
+export function ActivityTiles({ id, userId, learn = null }: ActivityTileProps) {
+  const lesson: Tile = {
+    label: learn === 'write' ? 'Write a lesson' : 'Learn',
+    href: (setId) => `/sets/${setId}/learn${learn === 'write' ? '/edit' : ''}`,
+    icon: BookOpen,
+    requiresAuth: false,
+  };
+  const tiles = learn ? [lesson, ...TILES] : TILES;
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6">
-      {TILES.map((tile) => {
+    <div className={cn("grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6", learn ? "lg:grid-cols-6" : "lg:grid-cols-5")}>
+      {tiles.map((tile) => {
         const isLocked = tile.requiresAuth && !userId;
 
         // A locked tile is not a link. It used to render as one and then

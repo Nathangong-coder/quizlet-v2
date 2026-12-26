@@ -31,6 +31,7 @@ export async function forkSet(setId: string): Promise<ActionResult<{ setId: stri
       user: { select: { handle: true } },
       categories: true,
       kltNodes: true,
+      lessonSections: { orderBy: { position: 'asc' } },
       cards: {
         orderBy: { position: 'asc' },
         include: {
@@ -212,6 +213,15 @@ export async function forkSet(setId: string): Promise<ActionResult<{ setId: stri
         }),
       ),
     )
+
+    if (source.lessonSections.length) {
+      await prisma.lessonSection.createMany({
+        data: source.lessonSections.map((s) => ({
+          setId: created.id, position: s.position, title: s.title, body: s.body,
+          example: s.example ?? undefined, checkQuestion: s.checkQuestion, checkAnswer: s.checkAnswer,
+        })),
+      })
+    }
 
     // The concept tree carries VERBATIM. `SetKltNode` points at a GLOBAL `Klt`
     // and stores only placement, so there is no id to remap — and the

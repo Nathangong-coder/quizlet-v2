@@ -8,6 +8,7 @@ const h = vi.hoisted(() => ({ recordReview: vi.fn(), start: vi.fn(), finish: vi.
 vi.mock('@/actions/confidence', () => ({ recordReview: h.recordReview }))
 vi.mock('@/actions/study-session', () => ({ startStudySession: h.start, finishStudySession: h.finish }))
 vi.mock('@/actions/courses', () => ({ saveCardResponse: vi.fn(), editImportedCard: vi.fn() }))
+vi.mock('@/actions/lessons', () => ({ setCardLeftOut: vi.fn() }))
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }))
 

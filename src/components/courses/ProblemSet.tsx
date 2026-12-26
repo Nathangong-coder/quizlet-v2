@@ -1,9 +1,12 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { Check, Eye, EyeOff, Printer, X } from 'lucide-react'
 import { recordReview } from '@/actions/confidence'
+import { setCardLeftOut } from '@/actions/lessons'
 import { finishStudySession, startStudySession } from '@/actions/study-session'
 import { Button } from '@/components/ui/button'
 import { GUIDE_LABEL } from '@/lib/courses/bank'
@@ -28,17 +31,23 @@ export function ProblemSet({
   signedIn,
   isOwner,
   setId,
+  customize = false,
+  printable = true,
 }: {
   problems: Problem[]
   signedIn: boolean
   isOwner: boolean
   /** The set being worked, for the study session. Null for mixed practice, which spans sets. */
   setId: string | null
+  /** Offer "Leave out". Only where the page also shows how to put it back. */
+  customize?: boolean
+  printable?: boolean
 }) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const [marks, setMarks] = useState<ReadonlyMap<string, Mark>>(new Map())
   const [show, setShow] = useState<Show>('all')
   const [printKey, setPrintKey] = useState(true)
+  const router = useRouter()
 
   // Numbered BEFORE filtering, so problem 12 is problem 12 in every view and
   // on paper.
@@ -84,6 +93,13 @@ export function ProblemSet({
     }
   }
 
+  async function leaveOut(cardId: string) {
+    const r = await setCardLeftOut(cardId, true).catch(() => ({ success: false as const, error: 'Not saved. Check your connection.' }))
+    if (!r.success) { toast.error(r.error); return }
+    toast.success('Left out of your problems, flashcards and quizzes')
+    router.refresh()
+  }
+
   function toggle(cardId: string) {
     setOpen((o) => { const copy = new Set(o); if (!copy.delete(cardId)) copy.add(cardId); return copy })
   }
@@ -112,14 +128,14 @@ export function ProblemSet({
             {allOpen ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
             {allOpen ? 'Hide all answers' : 'Show all answers'}
           </Button>
-          <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          {printable && <><label className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <input type="checkbox" checked={printKey} onChange={(e) => setPrintKey(e.target.checked)} className="h-3.5 w-3.5 accent-primary" />
             Print answer key
           </label>
           <Button size="sm" variant="outline" onClick={() => window.print()}>
             <Printer className="h-4 w-4" aria-hidden="true" />
             Print
-          </Button>
+          </Button></>}
         </div>
       </div>
 
@@ -145,13 +161,14 @@ export function ProblemSet({
                 onToggle={() => toggle(p.cardId)}
                 onMark={(m) => mark(p.cardId, m)}
                 onRedo={() => redo(p.cardId)}
+                onLeaveOut={customize && !p.mine ? () => leaveOut(p.cardId) : undefined}
               />
             ))}
           </ol>
         </section>
       ))}
 
-      {printKey && (
+      {printable && printKey && (
         <section className="hidden break-before-page print:block" aria-hidden="true">
           <h2 className="mb-4 font-heading text-2xl font-bold">Answer key</h2>
           <ol className="space-y-3 text-sm">
@@ -188,6 +205,7 @@ function ProblemItem({
   onToggle,
   onMark,
   onRedo,
+  onLeaveOut,
 }: {
   problem: NumberedProblem
   open: boolean
@@ -197,6 +215,7 @@ function ProblemItem({
   onToggle: () => void
   onMark: (m: Mark) => void
   onRedo: () => void
+  onLeaveOut?: () => void
 }) {
   const [writing, setWriting] = useState(p.response !== '')
   const guide = p.labels?.answerKind === 'guide'
@@ -229,6 +248,8 @@ function ProblemItem({
               {!showBox && signedIn && !open && (
                 <Button size="sm" variant="ghost" onClick={() => setWriting(true)}>Write an answer</Button>
               )}
+              {onLeaveOut && <Button size="sm" variant="ghost" className="text-muted-foreground" onClick={onLeaveOut}>Leave out</Button>}
+              {p.mine && <Link href={`/sets/${p.setId}/edit`} className="px-2 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Edit your cards</Link>}
             </div>
 
             {open && (

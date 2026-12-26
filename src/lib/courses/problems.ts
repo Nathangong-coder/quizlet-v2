@@ -35,6 +35,8 @@ export interface Problem {
   otherWordings: string[]
   last: LastResult
   response: string
+  /** A card this learner added beside the set. */
+  mine?: boolean
 }
 
 export interface NumberedProblem extends Problem {
@@ -49,7 +51,7 @@ export interface ProblemSection {
   problems: NumberedProblem[]
 }
 
-const SECTION_TITLES: Record<string, string> = { Easy: 'Warm up', Medium: 'Standard', Hard: 'Hard' }
+const SECTION_TITLES: Record<string, string> = { Easy: 'Warm up', Medium: 'Standard', Hard: 'Hard', mine: 'Your cards' }
 
 /** "a".."z", then "aa": a main question can have any number of parts. */
 export function partLetter(i: number): string {
@@ -75,12 +77,12 @@ export function buildSections(problems: readonly Problem[]): ProblemSection[] {
     else children.set(parent, [...(children.get(parent) ?? []), p])
   }
 
-  const sectionOf = (p: Problem) => (p.labels ? p.labels.difficulty : '')
+  const sectionOf = (p: Problem) => (p.mine ? 'mine' : p.labels ? p.labels.difficulty : '')
   const keys = [...new Set(tops.map(sectionOf))].sort((a, b) => rank(a) - rank(b))
   let n = 0
   return keys.map((key) => ({
     key,
-    title: key === '' ? (keys.length > 1 ? 'Other problems' : null) : SECTION_TITLES[key] ?? key,
+    title: key === '' ? (keys.some((k) => k !== '' && k !== 'mine') ? 'Other problems' : null) : SECTION_TITLES[key] ?? key,
     problems: tops.filter((p) => sectionOf(p) === key).flatMap((p) => {
       n++
       const parts: Problem[] = []
@@ -95,6 +97,7 @@ export function buildSections(problems: readonly Problem[]): ProblemSection[] {
 }
 
 function rank(key: string): number {
+  if (key === 'mine') return DIFFICULTIES.length + 1
   const i = (DIFFICULTIES as readonly string[]).indexOf(key)
   return i === -1 ? DIFFICULTIES.length : i
 }

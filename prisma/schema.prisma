@@ -144,6 +144,10 @@ model User {
   feedback           Feedback[]
   courses            Course[]
   cardResponses      CardResponse[]
+  sectionReads       SectionRead[]
+  cardsLeftOut       CardLeftOut[]
+  lessonsLeftOut     LessonLeftOut[]
+  learnerCards       LearnerCard[]
   createdAt          DateTime                @default(now())
   updatedAt          DateTime                @updatedAt
 }
@@ -271,6 +275,10 @@ model Set {
   courseLesson        CourseLesson?
   /// Set when this set only holds a course's retired cards.
   courseArchive       Course?             @relation("CourseArchive")
+  /// The set's lesson: teaching text read one section at a time.
+  lessonSections      LessonSection[]
+  notes               StudyNote[]
+  learnerCards        LearnerCard[]
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
 
@@ -370,6 +378,8 @@ model Card {
   definitionProbes    DefinitionProbe[]
   source              CardSource?
   responses           CardResponse[]
+  leftOutBy           CardLeftOut[]
+  learnerCard         LearnerCard?
 
   @@index([setId])
 }
@@ -1095,6 +1105,9 @@ model StudyNote {
   id           String    @id @default(cuid())
   userId       String
   title        String
+  /// The set these notes were taken beside, one note per learner per set. NULL
+  /// for a note written on its own. The note outlives the set.
+  setId        String?
   body         String    @db.Text
   // Immutable first draft retained so AI-assisted editing can never erase the
   // learner's original source, even when the working body is edited later.
@@ -1118,8 +1131,10 @@ model StudyNote {
   updatedAt    DateTime  @updatedAt
 
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  set         Set?         @relation(fields: [setId], references: [id], onDelete: SetNull)
   folderLinks FolderNote[]
 
+  @@unique([userId, setId])
   @@index([userId, updatedAt])
 }
 
@@ -2306,19 +2321,24 @@ model Course {
 }
 
 model CourseLesson {
-  id             String   @id @default(cuid())
+  id             String          @id @default(cuid())
   courseId       String
-  course         Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  setId          String   @unique
-  set            Set      @relation(fields: [setId], references: [id], onDelete: Cascade)
+  course         Course          @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  setId          String          @unique
+  set            Set             @relation(fields: [setId], references: [id], onDelete: Cascade)
   key            String
   title          String
   moduleKey      String
   moduleTitle    String
-  moduleSummary  String?  @db.Text
+  moduleSummary  String?         @db.Text
   modulePosition Int
   position       Int
   keyIdeas       String[]
+  /// Hash of the teaching text LAST IMPORTED (src/lib/lessons/sections.ts). If
+  /// the set's sections still hash to it nobody has edited them and the next
+  /// import may replace them; if not, the edit wins.
+  sectionsHash   String?
+  leftOutBy      LessonLeftOut[]
 
   @@unique([courseId, key])
 }
@@ -2381,4 +2401,82 @@ model CardResponse {
 
   @@unique([userId, cardId])
   @@index([cardId])
+}
+
+/// One step of a set's lesson. Any set can have them: a course import writes
+/// them, and an owner writes or edits them at /sets/[id]/learn/edit.
+/// Shape and hashing: src/lib/lessons/sections.ts.
+model LessonSection {
+  id            String        @id @default(cuid())
+  setId         String
+  set           Set           @relation(fields: [setId], references: [id], onDelete: Cascade)
+  position      Int
+  title         String
+  /// Plain text: blank line = new paragraph, "- " = bullet.
+  body          String        @db.Text
+  /// { prompt, steps: string[] } - a worked example, shown one step at a time.
+  example       Json?
+  checkQuestion String?       @db.Text
+  checkAnswer   String?       @db.Text
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  reads         SectionRead[]
+
+  @@index([setId, position])
+}
+
+/// This learner has finished this section. Not study memory: reading is not
+/// evidence of knowing, so nothing here moves confidence or due dates.
+model SectionRead {
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sectionId String
+  section   LessonSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  readAt    DateTime      @default(now())
+
+  @@id([userId, sectionId])
+  @@index([sectionId])
+}
+
+/// "Not for me": a card one learner has taken out of their own studying. The
+/// card, its owner and every other learner are unaffected.
+model CardLeftOut {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cardId    String
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, cardId])
+  @@index([cardId])
+}
+
+/// The same for a whole lesson of a course.
+model LessonLeftOut {
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId  String
+  lesson    CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+
+  @@id([userId, lessonId])
+  @@index([lessonId])
+}
+
+/// A card a learner added beside someone's set. The card itself is an ordinary
+/// card in an ordinary PRIVATE set the learner owns ("My cards: ..."), so
+/// flashcards, Review and quizzes work on it. This row only says which set's
+/// problem page it also appears on, for that learner alone.
+model LearnerCard {
+  cardId    String   @id
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// The set it was added beside, not the set it lives in.
+  besideId  String
+  beside    Set      @relation(fields: [besideId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([userId, besideId])
+  @@index([besideId])
 }

@@ -10,6 +10,7 @@ import { isAdmin } from '@/lib/auth/roles'
 import { ActivityTiles } from '@/components/sets/ActivityTiles'
 import { DiagnosticPrompt } from '@/components/diagnostic/DiagnosticPrompt'
 import { loadParentQuestions } from '@/lib/courses/load'
+import { cardsForMe } from '@/lib/lessons/mine'
 import { readableSetWhere } from '@/lib/sets/visibility'
 import { normalizeTextMarks } from '@/lib/cards/content'
 
@@ -46,12 +47,14 @@ export default async function SetStudyPage({
   const viewerIsAdmin = isAdmin(session?.user?.role)
   const listView = list === 'klp' ? 'klp' : 'terms'
 
-  const [set, progressList] = await Promise.all([
+  const [set, progressList, kept] = await Promise.all([
     prisma.set.findFirst({
       where: { id, ...readableSetWhere(viewerId) },
       select: {
         id: true,
         title: true,
+        userId: true,
+        _count: { select: { lessonSections: true } },
         cards: {
           orderBy: { position: 'asc' },
           include: {
@@ -71,6 +74,7 @@ export default async function SetStudyPage({
           select: { cardId: true, confidence: true, starred: true },
         })
       : Promise.resolve([]),
+    prisma.card.findMany({ where: { setId: id, set: readableSetWhere(viewerId), ...cardsForMe(viewerId) }, select: { id: true } }),
   ])
 
   if (!set) notFound()
@@ -103,14 +107,19 @@ export default async function SetStudyPage({
     })),
   }))
 
+  // The deck is the learner's; the list below is the whole set, so a card they
+  // left out can still be looked up.
+  const keptIds = new Set(kept.map((c) => c.id))
+  const deck = cards.filter((c) => keptIds.has(c.id))
+
   const offerDiagnostic = viewerId !== null && set.cards.some((c) => c._count.klps > 0) && (!set.diagnosticAttempts || set.diagnosticAttempts.length === 0)
 
   return (
     <>
-      <ActivityTiles id={id} userId={viewerId ?? undefined} />
+      <ActivityTiles id={id} userId={viewerId ?? undefined} learn={set._count.lessonSections > 0 ? 'read' : set.userId === viewerId ? 'write' : null} />
       {offerDiagnostic && <DiagnosticPrompt setId={id} setTitle={set.title} />}
 
-      {cards.length > 0 && <FlashcardSection cards={cards} />}
+      {deck.length > 0 && <FlashcardSection cards={deck} />}
 
       <div className="space-y-4">
         <SetListToggle setId={id} current={listView} />

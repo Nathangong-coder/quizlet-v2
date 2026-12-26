@@ -9,9 +9,10 @@
  *   --core-only    only the core questions
  *   --visibility   private (default) | members — for sets this run creates
  *   --curriculum   another outline file
+ *   --lessons      another file of teaching text
  *
  * Safe to re-run: cards are matched on the question's id, study history is
- * kept, and an answer you edited or approved is never overwritten. Makes no AI
+ * kept, and an answer or a lesson you edited is never overwritten. Makes no AI
  * call. The bank file is private: keep it out of this repo.
  */
 import { readFileSync } from 'node:fs'
@@ -23,6 +24,7 @@ import { prisma } from '../src/lib/db'
 import { BankFileSchema } from '../src/lib/courses/bank'
 import { CurriculumSchema } from '../src/lib/courses/curriculum'
 import { importCourse } from '../src/lib/courses/import'
+import { LessonsFileSchema } from '../src/lib/lessons/sections'
 
 function load<S extends z.ZodType>(path: string, schema: S, what: string): z.infer<S> {
   const file = path.startsWith('~/') ? join(homedir(), path.slice(2)) : path
@@ -38,6 +40,7 @@ async function main() {
       file: { type: 'string' },
       owner: { type: 'string' },
       curriculum: { type: 'string', default: 'scripts/data/ib-question-bank.curriculum.json' },
+      lessons: { type: 'string', default: 'scripts/data/ib-question-bank.lessons.json' },
       visibility: { type: 'string' },
       'core-only': { type: 'boolean', default: false },
       'dry-run': { type: 'boolean', default: false },
@@ -49,6 +52,9 @@ async function main() {
 
   const bank = load(values.file, BankFileSchema, 'The bank file')
   const curriculum = load(values.curriculum!, CurriculumSchema, 'The curriculum file')
+  // Another outline has other lesson keys; the default text is not about them.
+  const ownText = values.curriculum === 'scripts/data/ib-question-bank.curriculum.json' || values.lessons !== 'scripts/data/ib-question-bank.lessons.json'
+  const lessons = ownText ? load(values.lessons!, LessonsFileSchema, 'The lessons file') : undefined
 
   const owner = values.owner.replace(/^@/, '')
   const user = await prisma.user.findFirst({
@@ -58,8 +64,10 @@ async function main() {
   if (!user) throw new Error(`No account with the handle or email "${owner}"`)
 
   const dryRun = values['dry-run']!
-  const r = await importCourse(prisma, { userId: user.id, bank, curriculum, visibility, coreOnly: values['core-only'], dryRun })
+  const r = await importCourse(prisma, { userId: user.id, bank, curriculum, lessons, visibility, coreOnly: values['core-only'], dryRun })
   console.log(`${dryRun ? 'DRY RUN, nothing written. Would be' : 'Done'}: ${r.lessons} lessons; cards: ${r.created} created, ${r.updated} updated, ${r.unchanged} unchanged, ${r.moved} moved, ${r.archived} retired, ${r.restored} brought back.`)
+  if (r.taught > 0) console.log(`Teaching text ${dryRun ? 'for' : 'written for'} ${r.taught} lessons.`)
+  if (r.keptLessons.length > 0) console.log(`Kept your own text in ${r.keptLessons.length} lessons that have a newer version: ${r.keptLessons.join('; ')}`)
   if (r.keptAnswers.length > 0) {
     console.log(`Kept your answer on ${r.keptAnswers.length} cards the bank has since changed: ${r.keptAnswers.slice(0, 20).join(', ')}${r.keptAnswers.length > 20 ? ', …' : ''}`)
   }

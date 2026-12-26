@@ -7,8 +7,8 @@ or courses.
 ## The bank is not in this repo, on purpose
 
 It holds material from paid guides and club interview logs, and this repo is public. What is
-committed is `scripts/data/ib-question-bank.curriculum.json`: question **ids**, our own lesson titles
-and our own key ideas. Never commit a question, an answer or a fixture copied from the bank; tests
+committed is `scripts/data/ib-question-bank.curriculum.json` (question **ids**, our own lesson titles
+and key ideas) and `ib-question-bank.lessons.json` (our own teaching text). Never commit a question, an answer or a fixture copied from the bank; tests
 use made-up ones, and `.gitignore` covers the file names.
 
 ## Shape
@@ -54,6 +54,45 @@ by topic, difficulty, type, bank and what was missed; the seed is in the URL.
 
 A behavioral card's text is a list of what to cover, not an answer. The label is stored as part of the
 card text so flashcards and quizzes show it too, and the page gives room to write a story.
+
+## Lessons
+
+The owner's second ask: "a way to take notes / build it into lessons that they can learn (not just the
+Qs) ... go through via a section & customize this".
+
+- **`LessonSection` hangs off `Set`, not `CourseLesson`**, so any set can have a lesson. A section is a
+  title, plain text, an optional worked example (steps shown one at a time) and an optional quick
+  check. Plain text on purpose: blank line = paragraph, "- " = bullet, nothing can become HTML
+  (`src/lib/lessons/sections.ts`).
+- `/sets/[id]/learn` shows one section at a time, opens at the first unread one, and ends on the key
+  ideas and five problems. `SectionRead` is progress only. **Reading never moves study memory**:
+  having read something is not evidence of knowing it.
+- `/sets/[id]/learn/edit` is the owner's editor. `notesToSections` turns one of their study notes into
+  a first draft; it never drops text.
+- The importer writes the text and treats it like an answer: `CourseLesson.sectionsHash` is the hash
+  last imported, so a lesson the owner has edited (or emptied) is kept and reported. Sections are
+  matched by title, so a reworded one keeps who has read it.
+- Forking a set copies its lesson.
+
+## Notes
+
+One note per learner per set: an ordinary `StudyNote` with `setId`, so it is also on `/notes`, in
+folders and in the note analysis. It autosaves, so `saveSetNote` writes only if the stored text is
+still what the page last saw. Without that, an old tab would silently replace newer notes. "Make a
+card" uses the selected text as the answer.
+
+## Making it your own
+
+All per learner. The set, its owner and other learners are untouched, and nothing from a `members` set
+is copied.
+
+- `LessonLeftOut`: `/courses/[id]/customize`. Left-out lessons leave the outline, totals, "Continue",
+  previous/next and practice.
+- `CardLeftOut`: "Leave out" on a problem. It leaves problems, practice, totals, the flashcard deck,
+  Review and quizzes. The set page's term list still shows every card. Games do not read it yet.
+  `cardsForMe`/`lessonsForMe` (`src/lib/lessons/mine.ts`) are preferences, **never access guards**.
+- `LearnerCard`: a learner's own card lives in a private set they own ("My cards: ..."), one per
+  course; the row says which set's problem page it also appears on, for them only.
 
 ## Deliberate limits
 

@@ -20,8 +20,12 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
   const course = await loadCourse(session.user.id, id)
   if (!course) notFound()
 
-  // Where to pick up: the first lesson with something untried.
-  const next = course.modules.flatMap((m) => m.lessons).find((l) => l.tried < l.cards)
+  // Where to pick up: the first lesson with something unread or untried.
+  const modules = course.modules.map((m) => ({ ...m, lessons: m.lessons.filter((l) => !l.leftOut) })).filter((m) => m.lessons.length > 0)
+  const lessons = modules.flatMap((m) => m.lessons)
+  const leftOut = course.modules.reduce((n, m) => n + m.lessons.length, 0) - lessons.length
+  const next = lessons.find((l) => l.sectionsRead < l.sections || l.tried < l.cards)
+  const started = course.tried > 0 || lessons.some((l) => l.sectionsRead > 0)
   const missed = course.tried - course.got
 
   return (
@@ -29,7 +33,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
       <PageHeader
         title={course.title}
         lede={course.description}
-        action={next && <Link href={`/sets/${next.setId}/problems`} className={cn(buttonVariants())}>{course.tried === 0 ? 'Start' : 'Continue'}: {next.title}</Link>}
+        action={next && <Link href={`/sets/${next.setId}/${next.sectionsRead < next.sections ? 'learn' : 'problems'}`} className={cn(buttonVariants())}>{started ? 'Continue' : 'Start'}: {next.title}</Link>}
       />
 
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6 rounded-xl border border-border bg-card p-5">
@@ -53,18 +57,27 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
         )}
       </div>
 
+      <p className="mb-6 text-sm text-muted-foreground">
+        {leftOut > 0 && `${leftOut} ${leftOut === 1 ? 'lesson' : 'lessons'} left out. `}
+        <Link href={`/courses/${id}/customize`} className="font-medium text-primary underline-offset-4 hover:underline">Choose your lessons</Link>
+      </p>
+
       <ol className="space-y-8">
-        {course.modules.map((m, i) => (
+        {modules.map((m, i) => (
           <li key={m.key}>
             <h2 className="font-heading text-xl font-bold"><span className="text-muted-foreground">{i + 1}.</span> {m.title}</h2>
             {m.summary && <p className="mt-1 max-w-prose text-sm text-muted-foreground">{m.summary}</p>}
             <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
               {m.lessons.map((l) => (
                 <li key={l.setId} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-[1fr_9rem_auto]">
-                  <Link href={`/sets/${l.setId}/problems`} className="min-w-0 font-medium underline-offset-4 hover:underline">{l.title}</Link>
+                  <div className="min-w-0">
+                    <Link href={`/sets/${l.setId}/${l.sections > 0 ? 'learn' : 'problems'}`} className="font-medium underline-offset-4 hover:underline">{l.title}</Link>
+                    {l.sections > 0 && l.sectionsRead > 0 && <p className="text-xs text-muted-foreground">{l.sectionsRead === l.sections ? 'Lesson read' : `${l.sectionsRead} of ${l.sections} sections read`}</p>}
+                  </div>
                   <div className="hidden sm:block"><Progress tally={l} /></div>
                   <span className="flex items-center gap-3 text-xs text-muted-foreground">
                     <span className="metric w-12 text-right">{l.got}/{l.cards}</span>
+                    <Link href={`/sets/${l.setId}/problems`} className="underline-offset-4 hover:text-foreground hover:underline" aria-label={`Problems: ${l.title}`}>Problems</Link>
                     <Link href={`/sets/${l.setId}`} className="underline-offset-4 hover:text-foreground hover:underline" aria-label={`Flashcards: ${l.title}`}>Cards</Link>
                   </span>
                 </li>

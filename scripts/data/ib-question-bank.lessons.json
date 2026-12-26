@@ -1,0 +1,3304 @@
+{
+ "three-statements": [
+  {
+   "title": "What each statement is for",
+   "body": "The income statement covers a stretch of time: what the company earned and what that cost. The cash flow statement covers the same stretch but counts only cash. The balance sheet is a photo taken on the last day: what the company owns, what it owes, and what is left for shareholders.\n\nAssets always equal liabilities plus equity, because everything a company has was paid for by someone: a lender, a supplier or an owner.",
+   "check": {
+    "question": "A company has a great year on the income statement but its cash fell. Name two innocent reasons.",
+    "answer": "Customers bought on credit and have not paid yet, or the company spent cash on equipment or repaid debt. None of those lowers profit at the time."
+   }
+  },
+  {
+   "title": "The links between them",
+   "body": "- Net income is the last line of the income statement, the first line of the cash flow statement, and it adds to retained earnings.\n- Each cash flow line explains a change on the balance sheet. CapEx raises PP&E, new debt raises debt, and so on.\n- Ending cash on the cash flow statement is the cash on the balance sheet.\n\nSo any change can be traced: what does it do to profit after tax, what does it do to cash, and which balances moved?",
+   "example": {
+    "prompt": "Depreciation goes up by $10. The tax rate is 25%.",
+    "steps": [
+     "Income statement: pre-tax income falls $10, tax falls $2.50, so net income falls $7.50.",
+     "Cash flow: start at -$7.50 and add back the $10, because no cash left. Cash rises $2.50.",
+     "Balance sheet: cash +$2.50 and PP&E -$10, so assets fall $7.50. Retained earnings also fall $7.50. It balances.",
+     "Say the why: the only real cash effect is the tax saved."
+    ]
+   },
+   "check": {
+    "question": "In that example, where did the $2.50 of cash come from?",
+    "answer": "Lower taxes. Depreciation itself moves no cash. It only lowers the income that gets taxed."
+   }
+  }
+ ],
+ "working-capital": [
+  {
+   "title": "Cash tied up in running the business",
+   "body": "A shop has to buy stock and wait for customers to pay before it sees any cash. Money stuck in stock and unpaid customer bills is money it can't use. Money it owes suppliers is the opposite: a free short-term loan.\n\nOperating working capital = receivables + inventory + prepaid costs - payables - accrued costs - deferred revenue. Cash and debt are left out because they are financing, not operations.",
+   "example": {
+    "prompt": "Receivables rise $30, inventory rises $10 and payables rise $15. What happens to cash?",
+    "steps": [
+     "Receivables up $30: sales were booked but not collected. Cash -$30.",
+     "Inventory up $10: stock was bought. Cash -$10.",
+     "Payables up $15: bills have not been paid yet. Cash +$15.",
+     "Total: working capital rose $25, so cash is $25 lower than profit suggests."
+    ]
+   },
+   "check": {
+    "question": "Why can a fast-growing, profitable company run out of cash?",
+    "answer": "Each new sale needs stock and customer credit first. If those grow faster than supplier credit, growth uses cash before it returns any."
+   }
+  },
+  {
+   "title": "Measuring the cycle in days",
+   "body": "- Days receivable: how long customers take to pay.\n- Days inventory: how long stock sits before it sells.\n- Days payable: how long the company takes to pay suppliers.\n\nAdd the first two and subtract the third. The result is how many days each dollar is out of the bank.",
+   "example": {
+    "prompt": "Days inventory 40, days receivable 35, days payable 30. Yearly cost of sales is $365m.",
+    "steps": [
+     "Cycle = 40 + 35 - 30 = 45 days.",
+     "Payables are measured on cost of sales: $365m / 365 = $1m a day.",
+     "Paying suppliers 10 days later would free about $10m, once."
+    ]
+   },
+   "check": {
+    "question": "Stretching payables improves cash. Why is it not a lasting source of cash?",
+    "answer": "It is a one-time shift. Once suppliers are paid later, the next year starts from the same new level, and pushing further can cost discounts or goodwill."
+   }
+  }
+ ],
+ "revenue-recognition": [
+  {
+   "title": "Earned, not received",
+   "body": "Accrual accounting asks when the work was done, not when the money arrived. That creates two gaps.\n\n- Delivered but not paid: revenue now, a receivable on the balance sheet, no cash yet.\n- Paid but not delivered: cash now, a liability called deferred revenue, no revenue yet.\n\nDeferred revenue is a liability because the company owes the customer something. It is usually a pleasant one, since most of the cost is still to come and the cash is already in hand.",
+   "check": {
+    "question": "Is a big rise in deferred revenue good or bad news?",
+    "answer": "Usually good. Customers are paying ahead, so cash comes in early and future revenue is more certain. Check that it is not just discounts for paying early."
+   }
+  },
+  {
+   "title": "Walking through a prepayment",
+   "body": "Treat payment and delivery as two events, and ask what changes at each.",
+   "example": {
+    "prompt": "A customer pays $120 on 1 January for a year of service. Ignore tax and costs.",
+    "steps": [
+     "Day one: cash +$120, deferred revenue +$120. Nothing on the income statement.",
+     "Each month: revenue $10, deferred revenue -$10. No cash moves.",
+     "On the cash flow statement, each month starts with $10 of profit and then subtracts the $10 fall in deferred revenue. Net zero.",
+     "After 12 months: $120 of revenue has been earned and the liability is gone."
+    ]
+   },
+   "check": {
+    "question": "How much revenue and how much deferred revenue are there after three months?",
+    "answer": "Revenue of $30 and $90 still deferred."
+   }
+  }
+ ],
+ "inventory": [
+  {
+   "title": "From stock to expense",
+   "body": "Buying stock swaps one asset (cash) for another (inventory), so profit does not move. The cost reaches the income statement as cost of goods sold only when the item is sold.\n\nBeginning inventory + purchases - cost of goods sold = ending inventory. Know any three and you can find the fourth.",
+   "example": {
+    "prompt": "Inventory starts at $50 and ends at $65. Cost of goods sold was $200. What was purchased?",
+    "steps": [
+     "Rearrange: purchases = COGS + ending - beginning.",
+     "200 + 65 - 50 = $215.",
+     "Sense check: stock rose by $15, so the company bought $15 more than it sold."
+    ]
+   },
+   "check": {
+    "question": "Inventory is growing much faster than sales. What might be wrong?",
+    "answer": "Demand may be slowing or the product may be going out of date. A write-down could follow. It could also be deliberate stocking ahead of a launch, so ask."
+   }
+  },
+  {
+   "title": "FIFO and LIFO",
+   "body": "When the same item was bought at different prices, the company needs a rule for which cost leaves first. FIFO uses the oldest cost. LIFO uses the newest.",
+   "example": {
+    "prompt": "Bought one unit at $10, then one at $14. Sold one for $20.",
+    "steps": [
+     "FIFO: cost is $10, profit is $10, and the unit left on the shelf is carried at $14.",
+     "LIFO: cost is $14, profit is $6, and the unit left is carried at $10.",
+     "Same goods, same cash from the customer. Only the tax bill differs."
+    ]
+   },
+   "check": {
+    "question": "Prices are falling. Which method now shows higher profit?",
+    "answer": "LIFO, because the newest and cheapest units go into cost first."
+   }
+  }
+ ],
+ "depreciation-capex": [
+  {
+   "title": "Spreading a cost over its life",
+   "body": "A machine bought for $100 and used for ten years would make year one look awful and the rest look great if it were expensed at once. So the cost goes on the balance sheet and moves to the income statement a bit each year.\n\nThe cash went out on day one. Depreciation is the bookkeeping afterwards, which is why it gets added back on the cash flow statement.",
+   "example": {
+    "prompt": "Buy a $100 machine with cash. Ten-year life, straight line, 25% tax.",
+    "steps": [
+     "Day one: cash -$100, PP&E +$100. No effect on profit.",
+     "Each year: depreciation $10, so net income falls $7.50.",
+     "Cash flow: -$7.50 + $10 = +$2.50, the tax saved.",
+     "PP&E falls $10 a year until it reaches zero."
+    ]
+   },
+   "check": {
+    "question": "Depreciation is \"non-cash\". Does that make it a fake cost?",
+    "answer": "No. The cash was real, it just left earlier. A company that ignores it will be surprised when the machine needs replacing."
+   }
+  },
+  {
+   "title": "The PP&E roll-forward and capitalizing",
+   "body": "Ending net PP&E = beginning + CapEx - depreciation - book value of anything sold. This one line solves most PP&E questions.\n\nCapitalizing means treating a cost as an asset. Expensing means taking it now. Total cost over time is the same; the timing of profit is not.",
+   "example": {
+    "prompt": "A company moves $20 of costs from expense to asset, written off over 4 years. What happens to EBITDA and EBIT this year?",
+    "steps": [
+     "The $20 expense disappears, so EBITDA is $20 higher.",
+     "Depreciation rises $5, so EBIT is $15 higher.",
+     "Pre-tax cash spent is unchanged. It moved from operating to investing cash flow."
+    ]
+   },
+   "check": {
+    "question": "CapEx has been below depreciation for five years. What do you ask?",
+    "answer": "Is the business shrinking, or is it putting off replacement? Cash flow looks good today and may need a catch-up later."
+   }
+  }
+ ],
+ "asset-sales-writedowns": [
+  {
+   "title": "Selling an asset",
+   "body": "Accounting compares the price with book value, not with what was first paid. The difference is a gain or a loss.\n\nAll the cash from the sale belongs in investing. Since the gain is already inside net income, it has to be taken out of operating cash flow, or it would be counted twice.",
+   "example": {
+    "prompt": "Sell a building with a book value of $60 for $80. Tax is 25%.",
+    "steps": [
+     "Income statement: gain $20, tax $5, net income +$15.",
+     "Cash flow: +$15, less the $20 gain, plus $80 sale price in investing = +$75.",
+     "Balance sheet: cash +$75, PP&E -$60, so assets +$15. Retained earnings +$15."
+    ]
+   },
+   "check": {
+    "question": "Why is cash up $75 and not $80?",
+    "answer": "$5 of tax was paid on the gain."
+   }
+  },
+  {
+   "title": "Writing an asset down",
+   "body": "A write-down admits that an asset is worth less than the books say. Nothing is paid, so cash moves only if the tax bill moves.\n\nGoodwill impairments are usually not deductible. Inventory and receivable losses usually become deductible when they are realized. State your assumption out loud.",
+   "example": {
+    "prompt": "Write down inventory by $40, deductible now, at 25% tax.",
+    "steps": [
+     "Income statement: pre-tax -$40, net income -$30.",
+     "Cash flow: -$30 + $40 non-cash charge = +$10.",
+     "Balance sheet: cash +$10, inventory -$40, assets -$30, retained earnings -$30."
+    ]
+   },
+   "check": {
+    "question": "Same write-down, but not deductible at all. What happens to cash?",
+    "answer": "Nothing. Net income falls the full $40, it is all added back, and cash is unchanged."
+   }
+  }
+ ],
+ "capital-returns": [
+  {
+   "title": "Raising and returning money",
+   "body": "Issuing debt or stock, repaying principal, paying dividends and buying back shares are deals with the people who fund the company. They are not income or expense, so they skip the income statement and sit in financing cash flow.\n\nInterest is the exception. It is the cost of using lenders' money, so it is an expense and it lowers tax.",
+   "example": {
+    "prompt": "Borrow $100 at 8% for one year, then repay it. Tax is 25%.",
+    "steps": [
+     "Day one: cash +$100, debt +$100.",
+     "Interest: $8 before tax, $6 after tax. Cash -$6, retained earnings -$6.",
+     "Repayment: cash -$100, debt -$100.",
+     "Over the year the loan cost $6."
+    ]
+   },
+   "check": {
+    "question": "Why do dividends not lower net income?",
+    "answer": "They hand out profit that has already been earned. They lower cash and retained earnings instead."
+   }
+  },
+  {
+   "title": "Interest that isn't paid in cash",
+   "body": "PIK interest (paid in kind) is added to the loan instead of being paid. It still counts as an expense, so it is added back on the cash flow statement and the debt balance grows.",
+   "example": {
+    "prompt": "A $200 note carries 10% PIK interest. Tax is 25%.",
+    "steps": [
+     "Income statement: interest $20, net income -$15.",
+     "Cash flow: -$15 + $20 = +$5 from the tax saving.",
+     "Balance sheet: cash +$5, debt +$20, retained earnings -$15.",
+     "Next year's interest is charged on $220."
+    ]
+   },
+   "check": {
+    "question": "Who would choose PIK, and what is the danger?",
+    "answer": "A borrower short of cash now. The balance compounds, so the final bill can be far larger than the original loan."
+   }
+  }
+ ],
+ "deferred-taxes": [
+  {
+   "title": "Two sets of books",
+   "body": "Companies report one profit to shareholders and another to the tax office. The rules differ, mostly on timing. Tax rules often allow faster depreciation, for example.\n\nIf cash tax so far is less than book tax, the company owes the difference later: a deferred tax liability. If it has paid more, or has losses to use, it has a deferred tax asset.",
+   "example": {
+    "prompt": "Book depreciation is $10 this year, tax depreciation is $30, and income before depreciation is $100. Tax is 25%.",
+    "steps": [
+     "Book pre-tax income is $90, so book tax is $22.50.",
+     "Taxable income is $70, so cash tax is $17.50.",
+     "The $5 gap is a new deferred tax liability.",
+     "In later years tax depreciation runs out, cash tax is higher than book tax, and the liability unwinds."
+    ]
+   },
+   "check": {
+    "question": "Is a deferred tax liability always paid?",
+    "answer": "It reverses for each asset, but a growing company keeps adding new ones, so the total can stay for a very long time."
+   }
+  },
+  {
+   "title": "Losses that carry forward",
+   "body": "A net operating loss can lower taxable income in later years. The expected saving is recorded as a deferred tax asset: loss x tax rate. If the company may never earn enough to use it, a valuation allowance reduces the asset.",
+   "example": {
+    "prompt": "A $200 loss is carried forward. The rate is 25%, and only 80% of taxable income can be offset each year. Next year's taxable income is $100.",
+    "steps": [
+     "Asset created: 200 x 25% = $50.",
+     "Loss used next year: 80% x 100 = $80.",
+     "Taxable income after the loss: $20, so cash tax is $5 instead of $25.",
+     "Left over: $120 of losses, a $30 asset."
+    ]
+   },
+   "check": {
+    "question": "A buyer wants a target for its tax losses. What is the catch?",
+    "answer": "After a change of ownership, the yearly use of old losses is usually capped, so the buyer should value them on that slower schedule."
+   }
+  }
+ ],
+ "leases-stakes": [
+  {
+   "title": "Owning part of another company",
+   "body": "How a stake is recorded depends on influence, and ownership is the usual guide.\n\n- Small stake, no say (often under 20%): carried as an investment, with dividends and value changes in income.\n- Real influence (often 20-50%): equity method. One line for your share of its profit, one line for the investment.\n- Control (over 50%): all of its revenue, costs, assets and debts are added to yours, and the part you don't own is shown as noncontrolling interest.",
+   "example": {
+    "prompt": "Your company holds a 25% stake in a supplier. The supplier earns $60 and pays out $24. Ignore tax.",
+    "steps": [
+     "Income statement: 25% x 60 = $15.",
+     "Cash received: 25% x 24 = $6, so $9 of that income is non-cash.",
+     "The investment on the balance sheet rises by $9."
+    ]
+   },
+   "check": {
+    "question": "You own 80% of a company with $100 of revenue. How much goes on your income statement?",
+    "answer": "All $100. The other owners' 20% share of net income is then taken out near the bottom."
+   }
+  },
+  {
+   "title": "Leases and stock pay",
+   "body": "A lease is a promise to pay for using something, so both main types appear on the balance sheet as an asset and a liability. Under US GAAP the income statement differs: an operating lease is one even rent cost, while a finance lease is split into amortization and interest, which leaves EBITDA higher.\n\nStock pay costs no cash, so it is added back in the cash flow statement. Shareholders still pay through owning a smaller slice.",
+   "check": {
+    "question": "Two identical retailers, one renting under operating leases and one owning its stores with debt. Which has higher EBITDA?",
+    "answer": "The owner. Its cost shows up as depreciation and interest, both below EBITDA. Use EBITDAR to compare them fairly."
+   }
+  }
+ ],
+ "profitability-ratios": [
+  {
+   "title": "What EBITDA shows and hides",
+   "body": "EBITDA strips out financing, tax and past investment, so companies with different debt and asset ages can be compared. It is a starting point for cash, not cash itself.\n\nIt hides CapEx, working capital, interest and tax. That hardly matters for a software firm. For a cable operator that must keep digging up streets, it matters a lot.",
+   "example": {
+    "prompt": "Company A and B both have $100 of EBITDA. A needs $10 of CapEx a year, B needs $60.",
+    "steps": [
+     "EBITDA - CapEx: A has $90, B has $40.",
+     "At 10x EBITDA both are worth $1,000, but A yields 9% before tax and B yields 4%.",
+     "So B should trade on a lower EBITDA multiple."
+    ]
+   },
+   "check": {
+    "question": "When would you rather use EBIT than EBITDA?",
+    "answer": "When asset needs differ between the companies. Depreciation is a rough stand-in for what it costs to keep the assets going."
+   }
+  },
+  {
+   "title": "Margins, fixed costs and returns",
+   "body": "Fixed costs magnify change. When most costs don't move with sales, extra revenue falls almost straight to profit, and lost revenue does too.\n\nReturn on equity splits into three levers: net margin x revenue / assets x assets / equity. In words: how much you keep, how hard assets work, and how much is borrowed.",
+   "example": {
+    "prompt": "Revenue $100, variable cost $40, fixed cost $50. Sales rise 10%.",
+    "steps": [
+     "Before: 100 - 40 - 50 = $10 of profit.",
+     "After: 110 - 44 - 50 = $16.",
+     "Revenue grew 10% and profit grew 60%."
+    ]
+   },
+   "check": {
+    "question": "Two companies have a 20% ROE. One has twice the leverage. Which do you prefer?",
+    "answer": "The one with less debt, all else equal. It earns the same return from the business itself, with less risk."
+   }
+  }
+ ],
+ "forecasting": [
+  {
+   "title": "Build from drivers",
+   "body": "Growing last year by 5% hides the reasoning. A driver forecast says why: more customers, a higher price, a faster payment cycle. Then anyone can challenge the piece they disagree with.\n\n- Revenue: units x price, or customers x spend each.\n- Costs: split what moves with sales from what doesn't.\n- Working capital: days, not percentages picked by eye.\n- CapEx: a share of revenue, checked against depreciation.",
+   "example": {
+    "prompt": "1,000 customers pay $200 a year. You expect 10% more customers and a 3% price rise.",
+    "steps": [
+     "Customers: 1,100. Price: $206.",
+     "Revenue: 1,100 x 206 = $226,600.",
+     "That is 13.3% growth: 1.10 x 1.03 - 1. The two effects multiply, so it's a little over 13%."
+    ]
+   },
+   "check": {
+    "question": "Which one assumption would you test hardest in a forecast?",
+    "answer": "The one that moves the answer most and that you know least about. Usually volume growth or margin."
+   }
+  },
+  {
+   "title": "Is the profit real?",
+   "body": "Good earnings repeat, turn into cash and don't depend on kind estimates. Warning signs: receivables growing faster than sales, \"one-time\" costs every year, a change in how long assets are depreciated, or a run of small beats.",
+   "check": {
+    "question": "Net income keeps rising while operating cash flow stays flat. Where do you look first?",
+    "answer": "Working capital, mainly receivables and inventory, then items capitalized instead of expensed. Profit is being booked before cash arrives."
+   }
+  }
+ ],
+ "multi-step-statements": [
+  {
+   "title": "A routine that doesn't break",
+   "body": "Long questions fail on bookkeeping, not ideas. Use the same routine each time.\n\n- Take one event. Finish it before you start the next.\n- For each: pre-tax effect, tax, net income, non-cash items, other cash, balances.\n- Keep three running totals on paper: net income, cash, and each balance you touch.\n- Check that both sides match after every event.",
+   "example": {
+    "prompt": "Year 1: borrow $100 and buy a machine for $100. Interest is 10%, depreciation is $20 a year, the machine earns $50 before both, and tax is 25%.",
+    "steps": [
+     "Day one: PP&E +$100, debt +$100. Balanced.",
+     "Pre-tax income: 50 - 20 - 10 = $20. Tax $5. Net income $15.",
+     "Cash: 15 + 20 depreciation = +$35.",
+     "Balance sheet: cash +$35, PP&E +$80, assets +$115. Debt +$100, retained earnings +$15. Balanced."
+    ]
+   },
+   "check": {
+    "question": "In year 2 the company repays $50 of the debt at the start of the year. What is year 2 net income?",
+    "answer": "Interest falls to $5. Pre-tax income is 50 - 20 - 5 = $25, so net income is $18.75. The repayment itself has no effect on profit."
+   }
+  }
+ ],
+ "ev-concepts": [
+  {
+   "title": "The price of the business and the price of the shares",
+   "body": "Think of a house worth $500k with a $300k mortgage. The house is worth $500k whoever lives there. The owner's stake is worth $200k.\n\nEnterprise value is the house. Equity value is the owner's stake. How it was paid for changes the split, not the house.",
+   "check": {
+    "question": "Two identical houses have different mortgages. Which number differs?",
+    "answer": "The owner's stake. The houses are worth the same."
+   }
+  },
+  {
+   "title": "Pairing values with metrics",
+   "body": "A multiple only makes sense if the top and bottom belong to the same people. Interest is the dividing line.\n\n- Before interest (revenue, EBITDA, EBIT, unlevered cash flow): available to lenders and shareholders, so use enterprise value.\n- After interest (net income, levered cash flow, book equity): belongs to shareholders, so use equity value.",
+   "example": {
+    "prompt": "Equity value $800m, debt $300m, cash $100m, EBITDA $125m, net income $50m.",
+    "steps": [
+     "EV = 800 + 300 - 100 = $1,000m.",
+     "EV / EBITDA = 8.0x.",
+     "Equity value / net income = P/E of 16.0x."
+    ]
+   },
+   "check": {
+    "question": "Why is equity value / EBITDA a poor multiple?",
+    "answer": "EBITDA is shared with lenders, but equity value belongs to shareholders only. A company with more debt would look cheap for no real reason."
+   }
+  }
+ ],
+ "ev-bridge": [
+  {
+   "title": "Add claims, subtract extras",
+   "body": "Start with the value of the common shares. Add everyone else who has a claim on the business: lenders, preferred holders, minority owners of subsidiaries, underfunded pensions. Subtract things that aren't part of the core business: cash, and stakes in other companies.",
+   "example": {
+    "prompt": "Equity value $600m, debt $250m, preferred $50m, noncontrolling interest $30m, cash $80m, a $50m stake in another company.",
+    "steps": [
+     "Claims: 600 + 250 + 50 + 30 = $930m.",
+     "Less extras: 930 - 80 - 50 = $800m.",
+     "If EBITDA is $100m, that is 8.0x."
+    ]
+   },
+   "check": {
+    "question": "Why add noncontrolling interest?",
+    "answer": "EBITDA includes 100% of the subsidiary, though you own less. Adding the outside owners' share puts 100% in the value too."
+   }
+  },
+  {
+   "title": "Judging an unusual item",
+   "body": "For anything not on the list, ask two questions. Would a buyer have to pay it off, or get to keep it? Is its income or cost already inside the metric?\n\nA lawsuit the company expects to lose acts like debt. An operating lease can go in as debt, but then rent has to be added back to the metric.",
+   "check": {
+    "question": "Should all cash be subtracted?",
+    "answer": "In practice most people do. In theory, cash needed to run the shops and cash that can't be brought home without a cost are not really spare."
+   }
+  }
+ ],
+ "ev-changes": [
+  {
+   "title": "Ask what happened to the operations",
+   "body": "Enterprise value follows the operating business. Moving money between owners and lenders doesn't change what the factories produce.\n\nWork in order: did operating assets change? Then cash and debt. Then what is left for shareholders.",
+   "example": {
+    "prompt": "A company issues $100m of stock and keeps the cash. Equity value was $500m and net debt was $200m.",
+    "steps": [
+     "Equity value: 500 + 100 = $600m.",
+     "Net debt: 200 - 100 = $100m.",
+     "EV: 600 + 100 = $700m, the same as before."
+    ]
+   },
+   "check": {
+    "question": "Now it spends that $100m on a factory worth exactly what it cost. What happens to EV?",
+    "answer": "It rises by $100m. Cash turned into an operating asset. Equity value stays at $600m."
+   }
+  },
+  {
+   "title": "Theory against the market",
+   "body": "These answers assume fair prices and no surprises. Real share prices also react to what the news says. A buyback may signal confidence, and a stock issue may signal that management thinks the price is high.",
+   "example": {
+    "prompt": "A company borrows $50m to pay a dividend. Equity value was $400m and net debt was $100m.",
+    "steps": [
+     "Net debt rises to $150m.",
+     "Shareholders got $50m in cash, so equity value falls to $350m.",
+     "EV: 350 + 150 = $500m. No change."
+    ]
+   },
+   "check": {
+    "question": "Did shareholders lose $50m in that example?",
+    "answer": "No. They hold shares worth $50m less and have $50m in the bank."
+   }
+  }
+ ],
+ "diluted-shares": [
+  {
+   "title": "Counting shares that might exist",
+   "body": "Employees and investors may hold rights to new shares. A buyer has to pay for them, so equity value uses the diluted count.\n\nThe treasury stock method assumes that in-the-money options are exercised and the company spends the money it receives on buying back shares at today's price.",
+   "example": {
+    "prompt": "100m basic shares at $20. There are 10m options with a $12 strike.",
+    "steps": [
+     "The options are in the money, so 10m new shares appear.",
+     "The company receives 10 x 12 = $120m and buys back 120 / 20 = 6m shares.",
+     "Net new shares: 4m. Diluted count: 104m. Equity value: $2,080m."
+    ]
+   },
+   "check": {
+    "question": "The share price rises to $30. Do the options add more or fewer net shares?",
+    "answer": "More. The $120m now buys back only 4m shares, so 6m are added."
+   }
+  },
+  {
+   "title": "Convertible bonds",
+   "body": "If the share price is above the conversion price, holders would rather have shares. Count the shares and take the bond out of debt. If it is below, leave it as debt.",
+   "example": {
+    "prompt": "A $100m convertible converts at $25 a share. The stock trades at $30.",
+    "steps": [
+     "It is in the money: 100 / 25 = 4m new shares.",
+     "Add 4m shares and remove $100m of debt.",
+     "If you did both, you would count the same claim twice."
+    ]
+   },
+   "check": {
+    "question": "The stock falls to $20. How do you treat it now?",
+    "answer": "As $100m of debt. Nobody converts at $25 when shares cost $20."
+   }
+  }
+ ],
+ "ev-solve-for": [
+  {
+   "title": "Write the chain, then fill it",
+   "body": "Most of these questions are one chain with a missing link: EBITDA x multiple = EV. EV - net debt = equity value. Equity value / diluted shares = price.\n\nWrite it down, put in what you know, and work toward the gap from both sides.",
+   "example": {
+    "prompt": "EBITDA $80m, multiple 9x, debt $200m, cash $40m, 28m shares. Find the price.",
+    "steps": [
+     "EV = 80 x 9 = $720m.",
+     "Net debt = 200 - 40 = $160m.",
+     "Equity value = 720 - 160 = $560m.",
+     "Price = 560 / 28 = $20."
+    ]
+   },
+   "check": {
+    "question": "Same company: what EV / EBITDA would put the share price at $25?",
+    "answer": "Equity value 25 x 28 = $700m. EV = 700 + 160 = $860m. 860 / 80 = 10.75x."
+   }
+  },
+  {
+   "title": "When P/E is involved",
+   "body": "To move between EV / EBITDA and P/E you have to walk down the income statement: take off D&A, then interest, then tax.",
+   "example": {
+    "prompt": "EV $1,000m, EBITDA $125m, D&A $25m, debt $400m at 5%, no cash, tax 25%. Find P/E.",
+    "steps": [
+     "EBIT = $100m. Interest = $20m. Pre-tax = $80m. Net income = $60m.",
+     "Equity value = 1,000 - 400 = $600m.",
+     "P/E = 600 / 60 = 10.0x."
+    ]
+   },
+   "check": {
+    "question": "If the debt were zero and EV unchanged, what would P/E be?",
+    "answer": "Net income = 100 x 0.75 = $75m. Equity value = $1,000m. P/E = 13.3x."
+   }
+  }
+ ],
+ "valuation-methods": [
+  {
+   "title": "Two ways to answer \"what is it worth?\"",
+   "body": "You can look at what others pay for similar things, or work out what the thing itself will produce. Pricing a flat works the same way: check recent sales nearby, or add up the rent.\n\n- Trading comps: what the stock market pays today for similar companies.\n- Precedent transactions: what buyers paid for whole companies.\n- DCF: today's value of future cash flows.\n- LBO: the most a financial buyer could pay and still hit its target return.",
+   "check": {
+    "question": "Which method needs the fewest assumptions about the future, and what is its weak point?",
+    "answer": "Trading comps. The weak point is that the whole group can be mispriced, and no two companies are really alike."
+   }
+  },
+  {
+   "title": "Putting them together",
+   "body": "Each method gives a range. Lay the ranges side by side (a \"football field\") and look for where they overlap. Then say which one deserves the most weight here, and why.\n\n- Stable cash flows and a clear forecast: DCF earns more weight.\n- Many close listed peers: comps.\n- A sale process with recent similar deals: precedents.\n- Heavy losses or no history: none is strong, so say so and lean on revenue multiples or scenarios.",
+   "check": {
+    "question": "Precedents came out below comps. Give two reasons that could happen.",
+    "answer": "The deals may be old, from a weaker market. Or the targets were smaller, or were distressed when sold."
+   }
+  }
+ ],
+ "choosing-multiples": [
+  {
+   "title": "What a multiple is really saying",
+   "body": "A multiple squeezes growth, risk and cash conversion into one number. With steady growth, value / next year's cash flow = 1 / (discount rate - growth). So a high multiple means high growth, low risk, or both.",
+   "example": {
+    "prompt": "Two companies each have $10m of cash flow next year. The discount rate is 10% for both. One grows 2%, the other 5%.",
+    "steps": [
+     "First: 1 / (10% - 2%) = 12.5x, or $125m.",
+     "Second: 1 / (10% - 5%) = 20x, or $200m.",
+     "Three points of growth added 60% to the value."
+    ]
+   },
+   "check": {
+    "question": "Interest rates rise and nothing else changes. What happens to multiples?",
+    "answer": "They fall. A higher discount rate widens the gap between it and growth, so each dollar is worth less."
+   }
+  },
+  {
+   "title": "Picking the right one",
+   "body": "- EV / revenue: no profits yet, or margins are not normal.\n- EV / EBITDA: the default for operating companies.\n- EV / EBIT or EBITDA - CapEx: when asset needs differ.\n- P/E: banks and mature companies with similar debt.\n- P / book: when the assets are the business, as with banks and insurers.\n\nUse forward numbers when growth is quick or last year was odd, and use the same year for everyone.",
+   "check": {
+    "question": "A company has $2m of EBITDA and trades at 150x. What do you conclude?",
+    "answer": "Not much. The denominator is too small to carry information. Look at revenue, or at EBITDA a few years out."
+   }
+  }
+ ],
+ "comps-precedents": [
+  {
+   "title": "Building a fair group",
+   "body": "Choose companies that face the same demand, the same costs and similar growth. Five close peers beat fifteen loose ones. Then put everyone on one basis: same fiscal year, diluted shares, and one-off items removed.",
+   "example": {
+    "prompt": "A peer reports a June year end. FY1 EBITDA is $100m and FY2 is $120m. You need the calendar year that ends halfway through FY2.",
+    "steps": [
+     "Half the calendar year falls in each fiscal year.",
+     "0.5 x 100 + 0.5 x 120 = $110m."
+    ]
+   },
+   "check": {
+    "question": "One peer trades at 25x while the rest sit near 10x. Do you drop it?",
+    "answer": "Find out why first. If it's a takeover bid or a collapse in earnings, exclude it and say so. Use the median so one name can't move the answer."
+   }
+  },
+  {
+   "title": "What deals add",
+   "body": "A precedent price includes a premium for control and sometimes for synergies. It also carries the mood of its moment. A deal struck when borrowing was cheap says less about today.",
+   "example": {
+    "prompt": "A stock trades at $40. Similar deals carried a 30% premium. There are 50m shares and net debt of $400m. EBITDA is $300m.",
+    "steps": [
+     "Offer price: 40 x 1.3 = $52. Equity value: $2,600m.",
+     "EV: 2,600 + 400 = $3,000m, or 10.0x EBITDA.",
+     "Now compare 10.0x with the multiples paid in those same deals. The two views should roughly agree."
+    ]
+   },
+   "check": {
+    "question": "Why measure the premium against the price before any rumor?",
+    "answer": "Once news leaks, the price already holds part of the premium, so the deal would look cheaper than it was."
+   }
+  }
+ ],
+ "why-multiples-differ": [
+  {
+   "title": "Work through the short list",
+   "body": "When two similar companies trade apart, one of five things usually explains it: growth, margins, return on capital, risk, or how much profit turns into cash. Check them in that order and stop when you have a real answer.\n\nThen ask whether the gap is too big. Explaining a gap is not the same as saying it's right.",
+   "check": {
+    "question": "Same industry and growth, but one trades at 12x EBITDA and the other at 8x. What is your first question?",
+    "answer": "How much EBITDA each turns into free cash. If one needs far more CapEx, the lower multiple may be fair."
+   }
+  },
+  {
+   "title": "Between EV / EBITDA and P/E",
+   "body": "If two companies match on EV / EBITDA but not on P/E, the reason sits between the two lines: depreciation, interest or tax.",
+   "example": {
+    "prompt": "Both have EV of $1,000m and EBITDA of $100m, with 25% tax. A has no debt and $20m of D&A. B has $500m of debt at 6% and $20m of D&A.",
+    "steps": [
+     "A: net income = (100 - 20) x 0.75 = $60m. Equity $1,000m. P/E = 16.7x.",
+     "B: net income = (100 - 20 - 30) x 0.75 = $37.5m. Equity $500m. P/E = 13.3x.",
+     "Same business, same EV / EBITDA, different P/E because of debt."
+    ]
+   },
+   "check": {
+    "question": "Does more debt always lower P/E?",
+    "answer": "No. It depends on whether the after-tax cost of debt is above or below the unlevered earnings yield. In the example, debt costs 4.5% after tax and the business yields 6%, so P/E falls. With dearer debt it would rise."
+   }
+  }
+ ],
+ "private-early-stage": [
+  {
+   "title": "Private companies",
+   "body": "You can't sell a private stake tomorrow morning, so buyers usually want a discount. The accounts also need cleaning: the owner's car, a relative on the payroll, rent paid to the owner's own property.",
+   "example": {
+    "prompt": "A family firm reports $5.0m of EBITDA. The owner is paid $1.2m and a hired manager would cost $0.4m. There was a one-off legal bill of $0.3m.",
+    "steps": [
+     "Add back excess pay: 1.2 - 0.4 = $0.8m.",
+     "Add back the one-off: $0.3m.",
+     "Adjusted EBITDA: $6.1m.",
+     "At 7x less a 20% discount (5.6x), the business is worth about $34m."
+    ]
+   },
+   "check": {
+    "question": "Why not simply use the public multiple?",
+    "answer": "Public peers are bigger, easier to sell and less dependent on one person. Each of those is worth something."
+   }
+  },
+  {
+   "title": "Companies with no profits",
+   "body": "Start from what the business could look like when it's grown up, value that, then discount hard for time and the chance it never happens.",
+   "example": {
+    "prompt": "An investor puts in $5m at a $20m pre-money valuation.",
+    "steps": [
+     "Post-money: 20 + 5 = $25m.",
+     "Investor's stake: 5 / 25 = 20%.",
+     "If the founders owned 100% before, they now own 80% of a company with $5m more in the bank."
+    ]
+   },
+   "check": {
+    "question": "The same investor offers $5m \"at $20m post-money\". Better or worse for the founders?",
+    "answer": "Worse. The stake is now 5 / 20 = 25%, so the pre-money value is only $15m."
+   }
+  }
+ ],
+ "valuation-math": [
+  {
+   "title": "Turning a P/E into a yield",
+   "body": "Flip a P/E over and you get the earnings yield. A stock at 20x earns 5% on its price. That makes it easy to compare with the cost of debt or the return on cash.",
+   "example": {
+    "prompt": "A company at 16x earnings can borrow at 6%. Tax is 25%. Does a debt-funded buyback raise EPS?",
+    "steps": [
+     "Earnings yield: 1 / 16 = 6.25%.",
+     "After-tax cost of debt: 6% x 0.75 = 4.5%.",
+     "4.5% is below 6.25%, so EPS rises.",
+     "The break-even P/E is 1 / 4.5% = 22x. Above that, the buyback lowers EPS."
+    ]
+   },
+   "check": {
+    "question": "EPS goes up. Are shareholders better off?",
+    "answer": "Not necessarily. There is more debt, so each dollar of earnings is riskier and may deserve a lower multiple. Value is created only if the shares were bought below what they are worth."
+   }
+  },
+  {
+   "title": "Small identities worth knowing",
+   "body": "- EV / revenue = EV / EBITDA x EBITDA margin.\n- P/E x EPS = price.\n- Real rate is about nominal rate minus inflation.",
+   "example": {
+    "prompt": "A company trades at 2.0x revenue and 10x EBITDA. What is its margin?",
+    "steps": [
+     "2.0 / 10 = 20%.",
+     "If margin rose to 25% and the EBITDA multiple held, it would trade at 2.5x revenue."
+    ]
+   },
+   "check": {
+    "question": "Rates rise by one point. Which falls more, a utility paying steady dividends or a software firm whose profits are ten years away?",
+    "answer": "Usually the software firm, because its value sits further in the future. The utility falls too, since investors compare its dividend with bonds."
+   }
+  }
+ ],
+ "investor-judgment": [
+  {
+   "title": "A good company is not always a good stock",
+   "body": "The price already includes what most people expect. You earn a return when things turn out better than the price implies.\n\nSo ask what has to be true for today's price to be fair, then decide whether you believe it.",
+   "example": {
+    "prompt": "A stock trades at 40x earnings of $2.50, so $100. You want 10% a year for five years, with no dividends.",
+    "steps": [
+     "Price needed: 100 x 1.1^5 = about $161.",
+     "If the multiple drifts down to 25x, EPS must reach 161 / 25 = $6.44.",
+     "That is about 21% growth a year. Do you believe that?"
+    ]
+   },
+   "check": {
+    "question": "A company beats earnings and the stock drops. Why?",
+    "answer": "Investors expected an even bigger beat, or guidance for next year was weak."
+   }
+  },
+  {
+   "title": "Giving an opinion",
+   "body": "State it in one line, support it with two reasons, and name what would prove you wrong. Interviewers care less about which side you take than whether you can hold it under pressure and change it when given a fact.",
+   "check": {
+    "question": "What makes a stronger second reason?",
+    "answer": "One that would still hold if the first turned out to be wrong. Two versions of the same point count as one."
+   }
+  }
+ ],
+ "dcf-walkthrough": [
+  {
+   "title": "The idea",
+   "body": "A dollar next year is worth less than a dollar today, because today's dollar can earn something. A DCF lists the cash a business will produce, shrinks each year's amount for the wait and the risk, and adds it up.",
+   "example": {
+    "prompt": "$110 arrives in one year and $121 in two. You need 10%.",
+    "steps": [
+     "110 / 1.10 = $100.",
+     "121 / 1.10^2 = $100.",
+     "Together they are worth $200 today."
+    ]
+   },
+   "check": {
+    "question": "You get the same total cash, but all of it in year two. Is it worth more or less?",
+    "answer": "Less. $231 / 1.21 = $190.9."
+   }
+  },
+  {
+   "title": "The steps",
+   "body": "- Forecast unlevered free cash flow for five to ten years.\n- Estimate a discount rate (WACC).\n- Put a value on everything after the forecast (terminal value).\n- Discount it all to today. That is enterprise value.\n- Subtract net debt and other claims, then divide by diluted shares.",
+   "example": {
+    "prompt": "Cash flows of $50m, $55m and $60m. WACC 10%. Terminal value at the end of year 3 is $900m. Net debt is $150m, with 40m shares.",
+    "steps": [
+     "Discounted cash flows: 45.5 + 45.5 + 45.1 = $136m.",
+     "Discounted terminal value: 900 / 1.331 = $676m.",
+     "EV = $812m. Equity value = $662m. Per share: about $16.55."
+    ]
+   },
+   "check": {
+    "question": "In that example, how much of EV comes from the terminal value?",
+    "answer": "About 83% (676 / 812). That is common with a short forecast, and it's why the terminal assumptions need the most care."
+   }
+  }
+ ],
+ "free-cash-flow": [
+  {
+   "title": "Cash for everyone who funded the business",
+   "body": "Unlevered free cash flow ignores how the company is financed. It is the cash that would be left if there were no debt at all.\n\nEBIT x (1 - tax rate) + D&A - CapEx - increase in working capital.",
+   "example": {
+    "prompt": "EBITDA $200m, D&A $40m, CapEx $50m, working capital up $10m, tax 25%.",
+    "steps": [
+     "EBIT = 200 - 40 = $160m. Tax on it = $40m.",
+     "After-tax operating profit = $120m.",
+     "120 + 40 - 50 - 10 = $100m."
+    ]
+   },
+   "check": {
+    "question": "Why tax EBIT and not pre-tax income?",
+    "answer": "The tax saving from interest is already counted in WACC, through the after-tax cost of debt. Counting it here too would double it."
+   }
+  },
+  {
+   "title": "Levered cash flow",
+   "body": "Now take out what lenders get: after-tax interest and required debt repayment. What is left belongs to shareholders, so discount it at the cost of equity.",
+   "example": {
+    "prompt": "Continue the example with $20m of interest and $15m of required repayment.",
+    "steps": [
+     "After-tax interest: 20 x 0.75 = $15m.",
+     "Levered free cash flow: 100 - 15 - 15 = $70m."
+    ]
+   },
+   "check": {
+    "question": "A company cuts CapEx by $10m or raises revenue by $10m at a 30% margin. Which adds more cash this year? Tax is 25%.",
+    "answer": "The CapEx cut: $10m of cash, against 10 x 30% x 0.75 = $2.25m. But the cut may cost growth later."
+   }
+  }
+ ],
+ "cost-of-equity": [
+  {
+   "title": "A cost nobody bills you for",
+   "body": "Shareholders could put their money elsewhere. The return they give up is the cost of equity. The company never writes a check for it, but if it earns less, the share price suffers.\n\nCAPM builds it in two layers: what you'd earn with no risk, plus extra for the market risk this stock carries.",
+   "example": {
+    "prompt": "The 10-year government bond yields 4%, the equity risk premium is 5%, and beta is 1.2.",
+    "steps": [
+     "Extra for risk: 1.2 x 5% = 6%.",
+     "Cost of equity: 4% + 6% = 10%."
+    ]
+   },
+   "check": {
+    "question": "Beta is 0. What does CAPM say the stock should return, and does that mean it can't lose money?",
+    "answer": "The risk-free rate. It can still lose money. Beta only covers risk that moves with the market."
+   }
+  },
+  {
+   "title": "Choosing the inputs",
+   "body": "- Risk-free rate: same currency as the cash flows, and a long maturity to match a long forecast.\n- Premium: usually 4-6%. Say which source you use.\n- Beta: from peers, adjusted for debt.\n- Some add a premium for size or country risk. Add each only once.",
+   "check": {
+    "question": "Shareholders want a higher return than lenders do. Why?",
+    "answer": "Shareholders are paid last and are promised nothing, so they want a higher expected return. Interest is also tax-deductible and dividends are not."
+   }
+  }
+ ],
+ "beta": [
+  {
+   "title": "Which risk counts",
+   "body": "You can get rid of the risk that one factory burns down by owning many companies. You can't get rid of a recession that way. Investors are only paid for the second kind, and beta measures how much of it a stock carries.\n\nA beta of 1.5 means that when the market moves 1%, this stock has tended to move 1.5%.",
+   "check": {
+    "question": "A gold miner's shares swing wildly but its beta is 0.4. How?",
+    "answer": "Its swings follow the gold price more than the stock market. It is risky on its own but adds little market risk to a portfolio."
+   }
+  },
+  {
+   "title": "Unlever and relever",
+   "body": "Debt makes equity jumpier, so a raw beta mixes business risk with borrowing. To use peers, strip out their debt, average, then add your company's debt.",
+   "example": {
+    "prompt": "A peer has a beta of 1.4, debt / equity of 50% and tax of 25%. Your company runs at 20% debt / equity.",
+    "steps": [
+     "Unlever: 1.4 / (1 + 0.75 x 0.5) = 1.4 / 1.375 = 1.02.",
+     "Relever: 1.02 x (1 + 0.75 x 0.2) = 1.02 x 1.15 = 1.17.",
+     "Your company has the same business risk with less debt, so its beta is lower."
+    ]
+   },
+   "check": {
+    "question": "Why use peers instead of the company's own beta?",
+    "answer": "A single stock's beta is noisy, and a private company doesn't have one. An average of peers is steadier."
+   }
+  }
+ ],
+ "wacc": [
+  {
+   "title": "The blended price of money",
+   "body": "WACC is the average return that lenders and shareholders want, weighted by how much each has put in. A project has to earn more than that to create value.",
+   "example": {
+    "prompt": "Equity $600m, debt $400m. Cost of equity 11%, pre-tax cost of debt 6%, tax 25%.",
+    "steps": [
+     "Weights: 60% and 40%.",
+     "After-tax cost of debt: 6% x 0.75 = 4.5%.",
+     "WACC = 0.6 x 11% + 0.4 x 4.5% = 6.6% + 1.8% = 8.4%."
+    ]
+   },
+   "check": {
+    "question": "Why market values for the weights and not book values?",
+    "answer": "Investors want a return on what their stake is worth today, not on what was paid in years ago."
+   }
+  },
+  {
+   "title": "Why more debt only helps for a while",
+   "body": "Debt is cheaper than equity, so swapping some in lowers the average. But it also makes shareholders nervous and, past a point, lenders too. Both raise their price. WACC falls, flattens out, then climbs.\n\nThe lowest point is the best mix in theory. In practice it is a wide, flat zone, and companies stay on the safe side of it.",
+   "check": {
+    "question": "If a company has no debt, what is its WACC?",
+    "answer": "Its cost of equity, using the unlevered beta."
+   }
+  }
+ ],
+ "wacc-cases": [
+  {
+   "title": "The rate belongs to the project",
+   "body": "A steady food company thinking about a biotech venture shouldn't use its own WACC. The question is what investors would want for taking biotech risk, whoever takes it.",
+   "example": {
+    "prompt": "The parent's WACC is 7%. A project in a riskier field expects 9%. Peers in that field have a WACC of 11%.",
+    "steps": [
+     "At the parent's rate the project looks good: 9% > 7%.",
+     "At the right rate it loses value: 9% < 11%.",
+     "Using 7% would steer the company toward every risky idea that comes along."
+    ]
+   },
+   "check": {
+    "question": "The project is funded entirely with new debt at 5%. Should you use 5%?",
+    "answer": "No. That debt is cheap only because the whole company stands behind it. The project's own risk sets the rate."
+   }
+  },
+  {
+   "title": "When something looks odd",
+   "body": "- Debt costs more than equity: check you're comparing the same company at the same date. The order of payment makes that very hard.\n- A changing debt load, as in an LBO: use a WACC per year, or value the unlevered business and add the tax savings separately.\n- Different currencies: keep cash flows and rate in the same one.",
+   "check": {
+    "question": "A company's bonds yield 14% and CAPM gives a cost of equity of 10%. What is wrong?",
+    "answer": "The CAPM figure is too low. The bond yield shows real distress that a historical beta hasn't caught. Equity must cost more than 14%."
+   }
+  }
+ ],
+ "terminal-value": [
+  {
+   "title": "Two routes to the same place",
+   "body": "You can't forecast forever, so you put one number on everything after the last year.\n\n- Perpetual growth: next year's cash flow / (WACC - growth).\n- Exit multiple: final-year EBITDA x a market multiple.\n\nDo one, then see what it implies about the other.",
+   "example": {
+    "prompt": "Final-year cash flow $100m, WACC 9%, growth 2%, final-year EBITDA $160m.",
+    "steps": [
+     "Terminal value = 100 x 1.02 / (9% - 2%) = $1,457m.",
+     "Implied multiple: 1,457 / 160 = 9.1x.",
+     "If peers trade near 9x, the two agree. If they trade at 6x, one of your assumptions is off."
+    ]
+   },
+   "check": {
+    "question": "Your exit multiple implies 6% growth forever. What do you do?",
+    "answer": "Lower the multiple. Nothing grows faster than the economy forever, so 6% can't hold."
+   }
+  },
+  {
+   "title": "Getting the final year right",
+   "body": "The last year sets the value of all later ones, so it has to be a normal year. Margins should be sustainable, CapEx should at least cover depreciation if the company is growing, and working capital should fit the slower growth.",
+   "check": {
+    "question": "In the final year, CapEx is $20m and depreciation is $50m. Which way does that push the value?",
+    "answer": "Too high. It assumes the company can use up its assets forever without replacing them."
+   }
+  }
+ ],
+ "dcf-sensitivities": [
+  {
+   "title": "What moves the answer",
+   "body": "The spread between WACC and growth sits under the terminal value, so small changes there swing everything.",
+   "example": {
+    "prompt": "Next year's cash flow is $100m and growth is 2%.",
+    "steps": [
+     "At 9% WACC: 100 / 7% = $1,429m.",
+     "At 8% WACC: 100 / 6% = $1,667m, up 17%.",
+     "At 8% WACC and 3% growth: 100 / 5% = $2,000m, up 40% on the first."
+    ]
+   },
+   "check": {
+    "question": "You're told to test two variables in a table. Which two?",
+    "answer": "WACC and terminal growth (or the exit multiple). If the business itself is uncertain, also revenue growth against margin."
+   }
+  },
+  {
+   "title": "When the result looks wrong",
+   "body": "Go through it in order. What share is terminal value? Is growth too near WACC? Are the units consistent? Did net debt go the right way? Are shares diluted?\n\nIf it all checks out and you're still far from the market price, the market believes something you don't. Find out which assumption gets you to its price.",
+   "check": {
+    "question": "You get $80 a share and the market says $50. What's the best next step?",
+    "answer": "Work backward: which growth or margin gives $50? Then judge whether that is too gloomy or whether you were too hopeful."
+   }
+  }
+ ],
+ "dcf-variants": [
+  {
+   "title": "Keep the pairs together",
+   "body": "Every DCF is cash flow for some group, discounted at that group's rate.\n\n- Unlevered cash flow at WACC gives enterprise value.\n- Levered cash flow at the cost of equity gives equity value.\n- Dividends at the cost of equity give equity value.",
+   "example": {
+    "prompt": "Next year's dividend is $3, the cost of equity is 9%, and dividends grow 3%.",
+    "steps": [
+     "Price = 3 / (9% - 3%) = $50.",
+     "For a bank, dividends are what is left once enough capital is kept, which is why this version fits banks well."
+    ]
+   },
+   "check": {
+    "question": "You discounted levered cash flow at WACC. What went wrong?",
+    "answer": "The cash flow belongs to shareholders but the rate mixes in lenders. The answer is neither EV nor equity value, and it's usually too high."
+   }
+  },
+  {
+   "title": "Timing",
+   "body": "Year-end discounting treats all cash as arriving on 31 December. In reality it comes through the year, so the mid-year convention discounts year one by half a year, year two by one and a half, and so on. Values rise a little.",
+   "example": {
+    "prompt": "$100m a year for two years at 10%.",
+    "steps": [
+     "Year end: 90.9 + 82.6 = $173.6m.",
+     "Mid-year: 100 / 1.1^0.5 + 100 / 1.1^1.5 = 95.3 + 86.7 = $182.0m.",
+     "That is about 5% higher, which is 1.1^0.5."
+    ]
+   },
+   "check": {
+    "question": "For a retailer that makes most of its cash in December, which convention fits better?",
+    "answer": "Year end, because the cash really does come late."
+   }
+  }
+ ],
+ "dcf-special-cases": [
+  {
+   "title": "One place for each risk",
+   "body": "If a drug has a 30% chance of approval, either multiply its cash flows by 30% or use a much higher rate. Doing both punishes it twice. Weighted cash flows are clearer, because everyone can see and argue with the 30%.",
+   "example": {
+    "prompt": "A project pays $200m in one year if it works (60%) and $20m if not. The rate for its market risk is 10%.",
+    "steps": [
+     "Expected cash: 0.6 x 200 + 0.4 x 20 = $128m.",
+     "Value: 128 / 1.10 = $116m."
+    ]
+   },
+   "check": {
+    "question": "A colleague uses the $200m and a 40% discount rate. What is the problem?",
+    "answer": "200 / 1.4 = $143m. The rate was picked by feel and hides the probability inside it. Over several years it would also shrink later cash far too much."
+   }
+  },
+  {
+   "title": "Values you add on",
+   "body": "Some things don't fit the main forecast: tax losses, a spare building, a stake in another firm. Value each separately and add it at the end.\n\nFor cyclical companies, set the terminal year at mid-cycle. For companies losing money, extend the forecast until margins are normal.",
+   "example": {
+    "prompt": "A miner earned EBITDA of $300m at the peak and $100m at the bottom. Today it earns $280m.",
+    "steps": [
+     "Capitalizing $280m at 6x gives $1,680m, as if the peak lasted forever.",
+     "Mid-cycle EBITDA is about $200m, so 6x gives $1,200m."
+    ]
+   },
+   "check": {
+    "question": "Where does a loss carry-forward go in the bridge to equity value?",
+    "answer": "It is added, like cash: today's value of the tax it will save. Take it out of the main forecast so it isn't counted twice."
+   }
+  }
+ ],
+ "why-deals": [
+  {
+   "title": "Reasons that hold up",
+   "body": "A deal makes sense when the two companies are worth more together, or when the target is worth more to this buyer than to anyone else.\n\n- Cost savings from overlap.\n- A product, license or team that would take years to build.\n- A new market with customers already in it.\n- A price below what the business is worth.\n\nThe test is to ask what the buyer can do after the deal that it couldn't do before.",
+   "check": {
+    "question": "\"We'll be the largest in the industry\" - good reason?",
+    "answer": "Not by itself. Size helps only if it lowers cost, gives pricing power or opens doors. Ask which."
+   }
+  },
+  {
+   "title": "Why deals disappoint",
+   "body": "The premium is paid on day one, for certain. The benefits come later, perhaps.",
+   "example": {
+    "prompt": "A buyer pays a 30% premium on a $1,000m company. It expects $30m a year of after-tax savings, worth 8x.",
+    "steps": [
+     "Premium: $300m.",
+     "Value of savings: 30 x 8 = $240m, before the cost of achieving them.",
+     "The buyer has handed the seller more than the deal creates."
+    ]
+   },
+   "check": {
+    "question": "Why would a company split itself up?",
+    "answer": "The parts may be worth more apart: each gets its own focus, its own investors and a multiple that suits it. The market often discounts groups that are hard to understand."
+   }
+  }
+ ],
+ "deal-process": [
+  {
+   "title": "The stages of a sale",
+   "body": "- Prepare: story, financials, buyer list.\n- Reach out: a one-page teaser, then a confidentiality agreement and a full information memo.\n- First round: non-binding bids.\n- Diligence: data room, management meetings.\n- Final round: binding bids with a marked-up contract.\n- Sign, get approvals, close.\n\nA full auction often takes six to nine months from start to signing or closing.",
+   "check": {
+    "question": "Why have two rounds of bids?",
+    "answer": "The first cuts the list cheaply. Opening the data room to thirty buyers would be slow and leak secrets."
+   }
+  },
+  {
+   "title": "Choosing how wide to go",
+   "body": "More bidders means more competition and more risk: leaks, distracted managers, nervous customers. A handful of the best buyers can get you nearly the same price quietly.\n\nBuyers can also win on terms. A bid that needs no financing and no shareholder vote is worth more than its headline.",
+   "example": {
+    "prompt": "Bid A: $1,000m with a 75% chance of closing. Bid B: $950m with a 95% chance. If a deal fails, the company is worth $800m.",
+    "steps": [
+     "A: 0.75 x 1,000 + 0.25 x 800 = $950m.",
+     "B: 0.95 x 950 + 0.05 x 800 = $942.5m.",
+     "Nearly equal, and B carries far less risk of an embarrassing failure."
+    ]
+   },
+   "check": {
+    "question": "The founder cares most about staff keeping their jobs. How does that change the process?",
+    "answer": "Pick fewer buyers who fit, raise it early, and get promises into the contract. The highest bid may not be the best one."
+   }
+  }
+ ],
+ "synergies": [
+  {
+   "title": "Two kinds, and how sure they are",
+   "body": "Cost savings are in the buyer's control: one head office instead of two, better supplier prices. Revenue gains depend on customers, take longer, and bring costs with them. That's why bankers give full credit to the first and discount the second.",
+   "example": {
+    "prompt": "$20m of cost savings, or $50m of extra revenue at a 25% margin.",
+    "steps": [
+     "Cost savings add $20m to profit.",
+     "Extra revenue adds 50 x 25% = $12.5m.",
+     "The smaller number is worth more, and is more likely to happen."
+    ]
+   },
+   "check": {
+    "question": "Name a cost that comes with synergies.",
+    "answer": "Severance, system changes, lease exits, and customers lost in the confusion. Often about a year's worth of the savings."
+   }
+  },
+  {
+   "title": "Putting a value on them",
+   "body": "",
+   "example": {
+    "prompt": "Savings of $40m a year before tax, 25% tax, a 10% rate, no growth, and $50m to achieve.",
+    "steps": [
+     "After tax: $30m a year.",
+     "Value forever: 30 / 10% = $300m.",
+     "Less cost: 300 - 50 = $250m.",
+     "That is the most premium the buyer should pay if these are the only benefit."
+    ]
+   },
+   "check": {
+    "question": "The buyer pays a $250m premium in that example. Who gets the value?",
+    "answer": "The seller, all of it. The buyer takes the integration risk and is left with nothing extra."
+   }
+  }
+ ],
+ "financing-deals": [
+  {
+   "title": "The three prices",
+   "body": "- Cash on hand: you lose the interest it was earning, after tax.\n- New debt: the interest rate, after tax.\n- New stock: 1 / your P/E. Each new share takes a slice of your earnings.",
+   "example": {
+    "prompt": "Cash earns 3%, debt costs 7%, the buyer trades at 20x, and tax is 25%.",
+    "steps": [
+     "Cash: 3% x 0.75 = 2.25%.",
+     "Debt: 7% x 0.75 = 5.25%.",
+     "Stock: 1 / 20 = 5.0%.",
+     "For EPS, cash is cheapest. Stock beats debt by a hair here because the P/E is high."
+    ]
+   },
+   "check": {
+    "question": "Is stock really cheaper than debt in that example?",
+    "answer": "Only for EPS. The true cost of equity is what shareholders expect to earn, perhaps 10%. 1 / P/E is a shortcut for the EPS math, not a cost of capital."
+   }
+  },
+  {
+   "title": "Who carries the risk",
+   "body": "Paying cash means the buyer keeps everything that happens next, good or bad. Paying in stock makes the sellers part-owners who share it. A buyer that thinks its shares are expensive likes paying with them, and the market knows this.\n\n- Fixed exchange ratio: the number of shares is set, and the value floats until closing.\n- Fixed value: the dollar amount is set, and the number of shares floats.",
+   "example": {
+    "prompt": "A deal offers 0.5 buyer shares for each target share. The buyer trades at $60.",
+    "steps": [
+     "At signing, each target share gets $30.",
+     "If the buyer falls to $50 by closing, it gets $25."
+    ]
+   },
+   "check": {
+    "question": "The buyer has lots of cash, and debt is cheap. Why might it still use stock?",
+    "answer": "To protect its credit rating, to share risk on a target that is hard to value, or to give sellers a tax deferral."
+   }
+  }
+ ],
+ "accretion-concepts": [
+  {
+   "title": "What accretive means",
+   "body": "A deal is accretive if the buyer's EPS is higher with it than without. Think of buying an income: the target yields something at the price paid, and the money used costs something. If the yield is higher, EPS rises.",
+   "example": {
+    "prompt": "The target earns $50m and costs $800m. The buyer pays with debt at 6% and tax is 25%.",
+    "steps": [
+     "Yield: 50 / 800 = 6.25%.",
+     "Cost: 6% x 0.75 = 4.5%.",
+     "Accretive, before synergies and new amortization."
+    ]
+   },
+   "check": {
+    "question": "All-stock deal: the buyer is at 15x and pays 18x for the target. Accretive or dilutive?",
+    "answer": "Dilutive. The buyer gives up shares yielding 6.7% to get earnings yielding 5.6%."
+   }
+  },
+  {
+   "title": "Why it isn't value",
+   "body": "EPS math rewards buying low-multiple companies with a high-multiple stock, whether or not the deal is a good idea. The low multiple may be there for a reason, and the combined company's own multiple can drift down to match.",
+   "check": {
+    "question": "EPS drops 3% in the first year after a deal. Could it still be right?",
+    "answer": "Yes, if the target grows quickly or the savings take time. Check year three EPS and whether the return on the price paid beats the cost of capital."
+   }
+  }
+ ],
+ "accretion-math": [
+  {
+   "title": "A full example",
+   "body": "",
+   "example": {
+    "prompt": "The buyer has net income of $200m, 100m shares and a $30 price (15x). The target has net income of $40m. The price is $600m, half in cash from new debt at 8% and half in stock. Tax is 25%. No synergies.",
+    "steps": [
+     "New shares: 300 / 30 = 10m. Total: 110m.",
+     "After-tax interest: 300 x 8% x 0.75 = $18m.",
+     "Combined net income: 200 + 40 - 18 = $222m.",
+     "New EPS: 222 / 110 = $2.018, against $2.00 before. About 0.9% accretive."
+    ]
+   },
+   "check": {
+    "question": "Check that with yields instead.",
+    "answer": "The target yields 40 / 600 = 6.67%. The mix costs half of 6% (debt after tax) plus half of 6.67% (stock at 15x) = 6.33%. The yield is slightly higher, so it's slightly accretive."
+   }
+  },
+  {
+   "title": "Break-even synergies",
+   "body": "Find the gap in EPS, turn it into net income, then into pre-tax dollars.",
+   "example": {
+    "prompt": "In another deal, pro forma EPS is $1.95 against $2.00, with 110m shares and 25% tax.",
+    "steps": [
+     "Gap: $0.05 x 110m = $5.5m after tax.",
+     "Before tax: 5.5 / 0.75 = $7.3m of savings needed."
+    ]
+   },
+   "check": {
+    "question": "New amortization of $12m a year appears from the write-ups. Tax is 25%. How many more pre-tax synergies do you need?",
+    "answer": "$12m. It hits pre-tax income one for one."
+   }
+  }
+ ],
+ "merger-model": [
+  {
+   "title": "The order of work",
+   "body": "- Assumptions: price, mix of cash, debt and stock, fees, synergies, closing date.\n- Sources and uses: they must be equal.\n- Purchase price allocation: write-ups, new goodwill, deferred tax.\n- Combine: add income statements, then adjust for interest, amortization and synergies.\n- Outputs: EPS change, credit ratios, ownership.",
+   "example": {
+    "prompt": "Buy equity for $500m, refinance $100m of the target's debt and pay $20m of fees. Fund it with $220m of cash, $300m of new debt and the rest in stock.",
+    "steps": [
+     "Uses: 500 + 100 + 20 = $620m.",
+     "Sources so far: 220 + 300 = $520m.",
+     "Stock issued: $100m."
+    ]
+   },
+   "check": {
+    "question": "The target's old equity: does it stay on the combined balance sheet?",
+    "answer": "No. It is wiped out and replaced by what the buyer paid: cash given up, new debt and new shares, with goodwill as the balancing item."
+   }
+  },
+  {
+   "title": "Checking the result",
+   "body": "If it looks too good, look for something missing: a full year of synergies in year one, no amortization, no interest on the new debt, or shares left out. If the balance sheet is off, check goodwill and fees first.",
+   "check": {
+    "question": "The deal closes on 30 June. What must change in year one?",
+    "answer": "Only half a year of the target's earnings, synergies, interest and new shares should be counted."
+   }
+  }
+ ],
+ "purchase-accounting": [
+  {
+   "title": "Where goodwill comes from",
+   "body": "The buyer records what it bought at today's value. What it paid beyond the identifiable pieces is goodwill: brand strength, staff, hoped-for synergies.",
+   "example": {
+    "prompt": "Pay $500m for a company with $200m of book equity, including $30m of old goodwill. Equipment is written up by $40m and new intangibles are $60m. Tax is 25% and it's a stock deal.",
+    "steps": [
+     "Adjusted book: 200 - 30 = $170m.",
+     "Write-ups: 40 + 60 = $100m. New deferred tax liability: 100 x 25% = $25m.",
+     "Net identifiable assets: 170 + 100 - 25 = $245m.",
+     "Goodwill: 500 - 245 = $255m."
+    ]
+   },
+   "check": {
+    "question": "Why does the write-up create a deferred tax liability?",
+    "answer": "The books will show extra depreciation that the tax office won't allow. Future cash tax will be higher than book tax, and that difference is owed later."
+   }
+  },
+  {
+   "title": "Stock deal or asset deal",
+   "body": "In a stock deal the buyer gets the whole company, with its old tax values and its old problems. In an asset deal it picks what it wants and can deduct the new, higher values.\n\nSellers that are regular corporations often dislike asset deals, because tax can be due twice: once in the company and again when owners take the money out.",
+   "example": {
+    "prompt": "An asset deal gives the buyer $150m of extra deductions spread over 15 years. Tax is 25%.",
+    "steps": [
+     "Each year: 10 x 25% = $2.5m saved.",
+     "Over 15 years that's $37.5m, or about $19m today at 10%.",
+     "That is how much more the buyer could offer to win the seller over."
+    ]
+   },
+   "check": {
+    "question": "Is goodwill amortized?",
+    "answer": "Not for public companies under US GAAP or IFRS. It is tested for impairment. For tax in an asset deal, it is usually deducted over 15 years."
+   }
+  }
+ ],
+ "deal-terms": [
+  {
+   "title": "What moves money besides the price",
+   "body": "- Working capital target: if the business is handed over with less than normal, the price drops.\n- Escrow: part of the price is held back in case promises turn out to be false.\n- Earnout: extra payment if targets are met.\n- Break fee: what one side owes if it walks away.\n- Conditions: financing, approvals, no major damage before closing.",
+   "example": {
+    "prompt": "Headline price $100m. The working capital target is $12m and $9m is delivered. $10m sits in escrow and $15m depends on an earnout.",
+    "steps": [
+     "Working capital adjustment: -$3m.",
+     "Cash on closing day: 100 - 3 - 10 - 15 = $72m.",
+     "The rest may come later, or not."
+    ]
+   },
+   "check": {
+    "question": "Why might a seller refuse a bigger price with a large earnout?",
+    "answer": "After closing, the buyer runs the business and can affect whether the target is hit. Certain money can be worth more."
+   }
+  },
+  {
+   "title": "Reading a deal spread",
+   "body": "After a deal is announced, the target usually trades a bit below the offer. The gap pays investors for waiting and for the risk that the deal falls through.",
+   "example": {
+    "prompt": "The offer is $50, the stock trades at $47, and it would fall to $35 without a deal.",
+    "steps": [
+     "Upside: $3. Downside: $12.",
+     "Chance of closing the market implies: 12 / 15 = 80%, ignoring time."
+    ]
+   },
+   "check": {
+    "question": "The spread suddenly widens. What does that say?",
+    "answer": "Investors think a block or a delay has become more likely. Look for news on regulators, financing or shareholders."
+   }
+  }
+ ],
+ "lbo-basics": [
+  {
+   "title": "Buying with borrowed money",
+   "body": "Buy a flat for $500k with $200k of your own money and a $300k loan. Rent pays the loan down. Sell for the same $500k once the loan is at $200k and you walk away with $300k: a 50% gain on a flat that never rose in value.\n\nAn LBO does this with a company. The company's own cash flow repays the debt, and the sponsor keeps what's left.",
+   "check": {
+    "question": "What happens to your $200k if the flat sells for $300k while the loan is still $300k?",
+    "answer": "It is gone. Debt raises the return when things go well and wipes out equity when they don't."
+   }
+  },
+  {
+   "title": "Sources and uses",
+   "body": "Every deal starts with a two-column table. Uses: what has to be paid. Sources: where the money comes from. They must match, and the sponsor's equity is usually the number that makes them match.",
+   "example": {
+    "prompt": "Buy a company for 10x EBITDA of $80m, with no cash or debt left in it. Fees are $20m. Lenders will give 5x EBITDA.",
+    "steps": [
+     "Uses: 800 + 20 = $820m.",
+     "Debt: 5 x 80 = $400m.",
+     "Sponsor equity: 820 - 400 = $420m, about 51%."
+    ]
+   },
+   "check": {
+    "question": "The target already has $100m of debt. How does that change the table?",
+    "answer": "If the price is enterprise value, nothing: part of the $800m repays old debt and the rest goes to shareholders. If the price is for the equity, add $100m to uses."
+   }
+  }
+ ],
+ "lbo-candidates": [
+  {
+   "title": "What lenders and sponsors like",
+   "body": "The company must pay interest every quarter, in good years and bad. That rules out a lot.\n\n- Steady demand and customers who stay.\n- Low CapEx and working capital, so profit becomes cash.\n- A strong position, so prices hold.\n- Something to improve.\n- Someone to sell to later.",
+   "example": {
+    "prompt": "Two companies earn $100m of EBITDA. A needs $15m of CapEx, B needs $60m. Each carries $500m of debt at 9%.",
+    "steps": [
+     "Interest: $45m a year.",
+     "A has 100 - 15 - 45 = $40m before tax to repay debt.",
+     "B has 100 - 60 - 45 = -$5m. The same loan would sink it."
+    ]
+   },
+   "check": {
+    "question": "Is a fast-growing software company with thin profits a good LBO?",
+    "answer": "Only with little debt. Lenders may lend against recurring revenue, but most of the return has to come from growth, not from paying down debt."
+   }
+  },
+  {
+   "title": "Creating value after closing",
+   "body": "Sponsors raise prices that were too low, cut costs that were too high, buy small rivals at lower multiples, and tie managers' pay to the result.",
+   "example": {
+    "prompt": "The platform is worth 10x. It buys a $5m EBITDA rival at 6x, for $30m.",
+    "steps": [
+     "Inside the group those earnings may be valued at 10x: $50m.",
+     "That is $20m of value on paper, if the market really gives small earnings the big company's multiple."
+    ]
+   },
+   "check": {
+    "question": "Why can a strategic buyer often outbid a sponsor?",
+    "answer": "It has synergies and usually a lower cost of capital. A sponsor counters with speed, certainty and equity for managers."
+   }
+  }
+ ],
+ "lbo-debt": [
+  {
+   "title": "The layers",
+   "body": "Debt is stacked by who gets paid first. The safer the seat, the lower the rate.\n\n- Revolver: like a credit card, for short-term needs.\n- Term loans: secured, floating rate. TLA repays steadily, TLB mostly at the end.\n- Senior notes: fixed rate, often unsecured, hard to repay early.\n- Subordinated notes and mezzanine: paid later, dearer, sometimes with a share of the equity.",
+   "check": {
+    "question": "Why not use only term loans, since they're cheapest?",
+    "answer": "Secured lenders will only go so far, often a few times EBITDA. To borrow more you need lenders willing to stand behind them, and they charge for it."
+   }
+  },
+  {
+   "title": "Can the company carry it?",
+   "body": "Leverage says how big the debt is. Coverage says whether the company can live with it.",
+   "example": {
+    "prompt": "EBITDA $100m, CapEx $20m. Term loan $350m at 8%, notes $200m at 10%.",
+    "steps": [
+     "Leverage: 550 / 100 = 5.5x.",
+     "Interest: 28 + 20 = $48m.",
+     "Coverage: 100 / 48 = 2.1x, or (100 - 20) / 48 = 1.7x after CapEx.",
+     "If EBITDA falls 30%, coverage after CapEx is 50 / 48 = 1.04x. Very tight."
+    ]
+   },
+   "check": {
+    "question": "Rates rise by two points. Which part of that package hurts?",
+    "answer": "The term loan, because it floats. Interest rises by $7m unless it was hedged. The notes are fixed."
+   }
+  }
+ ],
+ "irr-moic": [
+  {
+   "title": "Two measures, two questions",
+   "body": "MOIC says how many times you got your money back. IRR says how fast. You need both: 1.5x in one year is a 50% IRR, and 3x in ten years is under 12%.\n\nRule of 72: money doubles in about 72 / rate years. So doubling in 5 years is about 14-15%.",
+   "example": {
+    "prompt": "$200m of equity becomes $500m in 4 years.",
+    "steps": [
+     "MOIC: 2.5x.",
+     "IRR: 2.5^(1/4) - 1. The square root of 2.5 is 1.58, and the square root of that is 1.257.",
+     "About 26%."
+    ]
+   },
+   "check": {
+    "question": "What MOIC gives 20% over three years?",
+    "answer": "1.2^3 = 1.73x."
+   }
+  },
+  {
+   "title": "When they disagree",
+   "body": "A quick sale lifts IRR and can lower total profit. It only pays if the money can go straight into something just as good.",
+   "example": {
+    "prompt": "Deal A: 2.0x in 3 years (26% IRR). Deal B: 3.0x in 6 years (20% IRR).",
+    "steps": [
+     "To match B, A's money must grow 1.5x in the next three years: 3.0 / 2.0.",
+     "That needs 14.5% a year.",
+     "If you can reinvest at more than 14.5%, take A. If not, take B."
+    ]
+   },
+   "check": {
+    "question": "How does a dividend halfway through the deal affect the two?",
+    "answer": "IRR goes up because money comes back sooner. MOIC changes little, and may drop a bit because of the added interest."
+   }
+  }
+ ],
+ "paper-lbo": [
+  {
+   "title": "The five lines",
+   "body": "On paper, skip detail and find five numbers: entry EV, entry equity, exit EV, exit net debt, exit equity.",
+   "example": {
+    "prompt": "Buy at 10x EBITDA of $50m with 60% debt at 10%. EBITDA grows $5m a year for 5 years. D&A equals CapEx at $10m, working capital is flat, tax is 25%, and you exit at 10x. Assume interest stays level.",
+    "steps": [
+     "Entry: EV $500m, debt $300m, equity $200m. Interest is $30m a year.",
+     "EBITDA: 55, 60, 65, 70, 75.",
+     "Pre-tax income (less 10 D&A and 30 interest): 15, 20, 25, 30, 35. After tax: 11, 15, 19, 23, 26 = about $94m.",
+     "CapEx cancels D&A, so that is also the cash that repays debt. Net debt at exit: about $206m.",
+     "Exit: EV 75 x 10 = $750m. Equity = $544m.",
+     "MOIC is 2.7x, and IRR is about 22%."
+    ]
+   },
+   "check": {
+    "question": "In that example, what drove most of the gain?",
+    "answer": "EBITDA growth: $250m of the $344m. Debt paydown gave about $94m, and the multiple gave nothing."
+   }
+  },
+  {
+   "title": "Working backward",
+   "body": "Sometimes you're given the return and asked for the price. Start at the end.",
+   "example": {
+    "prompt": "You need 20% over 5 years. Exit equity will be $500m. How much can you put in?",
+    "steps": [
+     "1.2^5 = 2.49.",
+     "500 / 2.49 = $201m.",
+     "Add the debt you can raise, and take off fees, and that's the most you can pay."
+    ]
+   },
+   "check": {
+    "question": "What if the target were 25%?",
+    "answer": "1.25^5 = 3.05, so $164m. Five more points of return cost $37m of price."
+   }
+  }
+ ],
+ "value-creation-exits": [
+  {
+   "title": "Splitting the gain",
+   "body": "Exit equity minus entry equity comes from three places, and being able to split them shows you understand the deal.\n\n- Growth: change in EBITDA x entry multiple.\n- Multiple: change in multiple x exit EBITDA.\n- Debt: net debt paid down.",
+   "example": {
+    "prompt": "Entry: EBITDA $100m at 8x, debt $500m. Exit: EBITDA $130m at 9x, debt $350m.",
+    "steps": [
+     "Equity: from $300m to 1,170 - 350 = $820m. Gain: $520m.",
+     "Growth: 30 x 8 = $240m.",
+     "Multiple: 1 x 130 = $130m.",
+     "Debt: $150m. Total: 240 + 130 + 150 = $520m."
+    ]
+   },
+   "check": {
+    "question": "Which of the three would you trust least in a plan?",
+    "answer": "The multiple. It depends on the market on the day you sell. Base the plan on selling at the entry multiple or lower."
+   }
+  },
+  {
+   "title": "Ways out",
+   "body": "- Sale to a company: often the best price, a clean exit.\n- Sale to another sponsor: quick, common, no synergies.\n- IPO: needs size and a good market, and the sponsor sells down over years.\n- Dividend recap: borrow again and pay the owners. Not a full exit.",
+   "example": {
+    "prompt": "Equity of $200m went in. In year 3 a recap pays out $120m, and in year 5 the exit gives $360m.",
+    "steps": [
+     "MOIC: 480 / 200 = 2.4x.",
+     "Without the recap, say the exit is $500m: 2.5x, about a 20% IRR.",
+     "With it, IRR is about 22%, because $120m came home two years early."
+    ]
+   },
+   "check": {
+    "question": "What is the risk in a recap?",
+    "answer": "The company carries more debt with no new assets. If trading weakens, it can fail even though the sponsor already has part of its money."
+   }
+  }
+ ],
+ "pe-advanced": [
+  {
+   "title": "How funds are measured",
+   "body": "A fund calls money from its investors over several years, invests it, and pays it back as companies are sold.\n\n- DPI: cash paid back / cash paid in.\n- RVPI: value still held / cash paid in.\n- TVPI: the two added together.\n\nIn the early years, fees go out and nothing has been sold, so returns look negative. Plotted over time, they form a \"J\".",
+   "example": {
+    "prompt": "Investors paid in $400m. They have received $300m and the fund still holds $420m.",
+    "steps": [
+     "DPI: 0.75x. RVPI: 1.05x. TVPI: 1.8x.",
+     "More than half of the result is still an estimate."
+    ]
+   },
+   "check": {
+    "question": "Two eight-year-old funds have a TVPI of 1.8x. One has a DPI of 1.5x, the other 0.4x. Which do you prefer?",
+    "answer": "The first. Its result is mostly cash. The second depends on valuations the manager chose."
+   }
+  },
+  {
+   "title": "Price floors and long holds",
+   "body": "An LBO model shows what a sponsor could pay and still hit its return. In a sale that is a floor: if strategic buyers bid less, a sponsor will step in.\n\nWhen a manager wants to keep a good company past the fund's life, a continuation fund buys it. The same manager is then seller and buyer, so investors need an outside price check and a real choice to cash out.",
+   "check": {
+    "question": "A sponsor needs 20% over 5 years, expects exit equity of $600m and can borrow $350m. What's its top price, before fees?",
+    "answer": "600 / 2.49 = $241m of equity, plus $350m = about $591m."
+   }
+  }
+ ],
+ "risk-return": [
+  {
+   "title": "Value today",
+   "body": "Money has a time stamp. To compare amounts at different dates, move them to the same date by growing or shrinking them at a rate that fits the risk.\n\nNet present value is what you get, in today's money, minus what you pay. Above zero means you earn more than you could elsewhere at the same risk.",
+   "example": {
+    "prompt": "Pay $1,000 now, get $400 a year for three years. The rate is 8%.",
+    "steps": [
+     "400 / 1.08 = 370. 400 / 1.166 = 343. 400 / 1.26 = 318.",
+     "Total: $1,031.",
+     "NPV is +$31, so take it."
+    ]
+   },
+   "check": {
+    "question": "What does it mean if the NPV is exactly zero?",
+    "answer": "You earn exactly the return you asked for. It's a fair deal, not a bad one."
+   }
+  },
+  {
+   "title": "Which risks get paid",
+   "body": "Holding many stocks cancels out the surprises that hit one company. What's left is market risk. Since the first kind can be avoided for free, nobody pays you for taking it.\n\nHow well things cancel depends on correlation: two stocks that move together don't help each other.",
+   "example": {
+    "prompt": "A portfolio returned 12% with 10% volatility while cash paid 4%. Another returned 15% with 20% volatility.",
+    "steps": [
+     "Sharpe ratio: (12 - 4) / 10 = 0.8, and (15 - 4) / 20 = 0.55.",
+     "The first gave more return for each unit of risk."
+    ]
+   },
+   "check": {
+    "question": "Someone earned 30% last year. What do you ask before being impressed?",
+    "answer": "What the market did, how much risk or borrowing was used, and whether one lucky bet explains it."
+   }
+  }
+ ],
+ "bonds-rates": [
+  {
+   "title": "Why prices and yields move in opposite directions",
+   "body": "A bond's payments are fixed. If new bonds pay more, nobody will buy the old one unless it gets cheaper. The lower price is what raises its yield.",
+   "example": {
+    "prompt": "A one-year bond pays $105 at the end. If the market wants 5%, it's worth $100.",
+    "steps": [
+     "Rates go to 7%: 105 / 1.07 = $98.13.",
+     "A ten-year 5% bond would fall to about $86, because the low coupon hurts for ten years."
+    ]
+   },
+   "check": {
+    "question": "You expect rates to fall. Short bonds or long bonds?",
+    "answer": "Long. They gain most when rates fall, and lose most if you're wrong."
+   }
+  },
+  {
+   "title": "Reading the curve",
+   "body": "The yield curve shows rates for each maturity. It normally slopes up because lenders want more for locking up money. When it slopes down, investors expect the central bank to cut, usually because they think the economy will slow.",
+   "example": {
+    "prompt": "A tax-free bond yields 3.5%. Your tax rate is 30%. What must a taxable bond pay to match it?",
+    "steps": [
+     "3.5% / (1 - 0.30) = 5.0%."
+    ]
+   },
+   "check": {
+    "question": "Does an inverted curve cause a recession?",
+    "answer": "Mostly it reflects an expected one. It can add a little pressure, because banks borrow short and lend long and so earn less on new loans."
+   }
+  }
+ ],
+ "stocks-trading": [
+  {
+   "title": "What is already in the price",
+   "body": "If everybody knows a company will have a record quarter, buyers have already pushed the price up. On the day, only the surprise matters. That's why good news can sink a stock.\n\nSo for any idea, ask what you think that most people don't, and when they'll find out.",
+   "check": {
+    "question": "A company announces layoffs and its stock rises. Why?",
+    "answer": "Investors may have feared worse, or they see higher margins ahead. The move reflects news compared with expectations."
+   }
+  },
+  {
+   "title": "Going short and judging returns",
+   "body": "A short seller borrows shares, sells them, and hopes to buy them back cheaper. The best outcome is a price of zero: a 100% gain. The worst is open-ended: nothing stops a price from climbing. There are also borrowing fees.",
+   "example": {
+    "prompt": "Short 100 shares at $50. They go to $40, or to $90.",
+    "steps": [
+     "At $40: gain of $1,000.",
+     "At $90: loss of $4,000, on a position that brought in $5,000.",
+     "The loss is four times the gain, though both moves felt possible."
+    ]
+   },
+   "check": {
+    "question": "A fund made 14% when the index made 18%. Good year?",
+    "answer": "Not on return alone. If it took half the market's risk, it may have been. Adjust for risk before you decide."
+   }
+  }
+ ],
+ "derivatives-fx": [
+  {
+   "title": "Options in plain terms",
+   "body": "A call is the right to buy at a set price; a put is the right to sell at one. You pay a premium for the right and can walk away. Because the loss is limited and the gain is not, more movement is good for whoever owns the option.",
+   "example": {
+    "prompt": "A $50 call costs $4. At expiry the stock is at $58.",
+    "steps": [
+     "Exercise value: 58 - 50 = $8.",
+     "Profit: 8 - 4 = $4, or 100% on the premium. The stock itself rose far less.",
+     "Below $50, the loss is $4 and no more. Break-even is $54."
+    ]
+   },
+   "check": {
+    "question": "A stock doesn't move but everyone now expects a wild month. What happens to its options?",
+    "answer": "Both calls and puts get more expensive, because higher expected volatility makes a big payoff more likely."
+   }
+  },
+  {
+   "title": "Parity and forwards",
+   "body": "Owning a call and selling a put at the same strike acts like owning the stock with the strike paid later. So call - put = stock - present value of the strike. If not, there would be free money.\n\nForward exchange rates work the same way. They're set so that you can't profit just by parking money in the country with higher rates.",
+   "example": {
+    "prompt": "A pound costs $1.25 today. One-year rates are 5% in dollars and 3% in pounds.",
+    "steps": [
+     "Forward: 1.25 x 1.05 / 1.03 = $1.274.",
+     "The currency with the lower interest rate is worth more in the forward."
+    ]
+   },
+   "check": {
+    "question": "Is that forward a prediction that the pound will rise?",
+    "answer": "No. It is just the rate that removes a free profit."
+   }
+  }
+ ],
+ "economy-policy": [
+  {
+   "title": "Two toolkits",
+   "body": "Central banks set the short-term rate and can buy bonds to pull long rates down. Governments tax and spend. The first is faster and works through borrowing costs. The second is slower to agree on but puts money directly into hands.\n\nTo cool inflation, central banks raise rates: loans cost more, people and firms spend less, and price rises slow.",
+   "check": {
+    "question": "Why might raising rates fail to fix inflation caused by an oil shortage?",
+    "answer": "Rates reduce demand, but they don't produce oil. They can stop the rise from spreading to wages and other prices, at the cost of slower growth."
+   }
+  },
+  {
+   "title": "Following an event through",
+   "body": "Take it step by step, out loud: event, inflation and growth, rates, company costs and demand, then asset prices.",
+   "example": {
+    "prompt": "The central bank cuts rates unexpectedly.",
+    "steps": [
+     "Short yields fall. Borrowing gets cheaper for firms and homes.",
+     "Discount rates fall, so stocks usually rise, long-dated growth stocks most.",
+     "The currency tends to weaken, which helps exporters.",
+     "Then the twist: if the cut signals fear about the economy, stocks may fall instead."
+    ]
+   },
+   "check": {
+    "question": "In 2008, why did losses on some home loans freeze the whole system?",
+    "answer": "The loans had been packaged and spread, nobody knew who held the losses, and banks had little equity to absorb them. So they stopped lending to each other."
+   }
+  }
+ ],
+ "institutions-investing": [
+  {
+   "title": "Who is asking?",
+   "body": "Different investors look at the same company with different fears.\n\n- Equity investors: how much could I make?\n- Lenders: what could stop me getting paid back?\n- Private equity: can I control it, borrow against it and sell it?\n- Hedge funds: what does the price have wrong, and when will it correct?",
+   "check": {
+    "question": "The same company plans a big, risky expansion. How do its shareholders and its bondholders feel?",
+    "answer": "Shareholders may like it, since they get the upside. Bondholders won't: their payoff is capped and the risk went up."
+   }
+  },
+  {
+   "title": "Helping a client",
+   "body": "Start with the person, not the product. What is the money for, when is it needed, and how would they feel if it dropped by a third? Only then talk about what to own.",
+   "example": {
+    "prompt": "A client needs $50,000 for a house in two years and wants to hold stocks.",
+    "steps": [
+     "Stocks can fall 30% or more in a year. That would leave $35,000.",
+     "The date can't move, so the money belongs in cash or short bonds.",
+     "Money for retirement in 30 years is a different question."
+    ]
+   },
+   "check": {
+    "question": "A company has $200m of EBITDA and $300m of net debt. It can go to 3.5x and wants to buy a target with $50m of EBITDA. What is its firepower?",
+    "answer": "3.5 x 250 = $875m, less $300m already owed = $575m."
+   }
+  }
+ ],
+ "business-economics": [
+  {
+   "title": "Budgets, forecasts and variances",
+   "body": "A budget is set before the year and people are measured against it. A forecast is updated as facts arrive. The gap between budget and actual is a variance, and the useful step is splitting it into causes.",
+   "example": {
+    "prompt": "Budget: 1,000 units at $10 = $10,000. Actual: 900 units at $11.50 = $10,350.",
+    "steps": [
+     "Volume: 100 fewer units x $10 = -$1,000.",
+     "Price: $1.50 more x 900 = +$1,350.",
+     "Total: +$350. The headline looks fine, but volume is down 10%."
+    ]
+   },
+   "check": {
+    "question": "Why might beating a budget every quarter be a bad sign?",
+    "answer": "The budget may be set too low on purpose, so it no longer helps anyone plan."
+   }
+  },
+  {
+   "title": "Elasticity and opportunity cost",
+   "body": "Elasticity compares percentages: how much demand changes for each 1% change in price. Above 1, raising the price lowers revenue. Below 1, it raises it.\n\nOpportunity cost is what you give up. When you compare buying with renting, count what the down payment could have earned.",
+   "example": {
+    "prompt": "Price goes from $10 to $11 and units from 100 to 95.",
+    "steps": [
+     "Price +10%, demand -5%: elasticity of 0.5.",
+     "Revenue goes from $1,000 to $1,045."
+    ]
+   },
+   "check": {
+    "question": "You've spent $5m on a project that now looks poor. It needs $2m more and will return $3m. Do you finish it?",
+    "answer": "Yes. The $5m is gone either way. Spending $2m to get $3m is worth it, allowing for time and risk."
+   }
+  }
+ ],
+ "raising-capital": [
+  {
+   "title": "Choosing between debt and equity",
+   "body": "Debt is cheaper and leaves owners in control, but the payments come whether or not business is good. Equity never has to be repaid, but it gives away part of every future year.\n\nAsk three things: can the company cover the payments in a bad year, does it have assets or steady cash to lend against, and how does it feel about giving up ownership?",
+   "example": {
+    "prompt": "A company needs $100m. It earns $60m of EBITDA with $90m of existing debt. The new debt would cost 8%.",
+    "steps": [
+     "After borrowing: 190 / 60 = 3.2x, and new interest is $8m.",
+     "In a bad year with EBITDA of $35m, that's 5.4x.",
+     "If its lenders cap it at 4x, a mix of debt and equity is safer."
+    ]
+   },
+   "check": {
+    "question": "Why would a young biotech almost never borrow?",
+    "answer": "It has no steady cash to pay interest and few assets to pledge. Its value is a chance of success, which suits equity."
+   }
+  },
+  {
+   "title": "Matching money to use",
+   "body": "Long-lived assets should be paid for with long-term money. If a ten-year factory is funded with a one-year loan, the company has to find a new lender every year, including in the year when nobody's lending.",
+   "check": {
+    "question": "A retailer needs cash each autumn to build up stock for the holidays. What suits it?",
+    "answer": "A revolver. It draws before the season and repays after the sales. Long-term debt would sit unused for most of the year."
+   }
+  }
+ ],
+ "bond-yields": [
+  {
+   "title": "Three different yields",
+   "body": "- Coupon: interest / face value. Never changes on a fixed bond.\n- Current yield: interest / today's price.\n- Yield to maturity: total yearly return if held to the end, including the gain or loss back to face value.",
+   "example": {
+    "prompt": "A 6% bond has 5 years left and trades at $92.",
+    "steps": [
+     "Current yield: 6 / 92 = 6.5%.",
+     "Gain to par: $8 over 5 years = $1.60 a year.",
+     "Quick YTM: (6 + 1.6) / ((92 + 100) / 2) = 7.6 / 96 = 7.9%.",
+     "The exact figure is 8.0%, so the shortcut is close."
+    ]
+   },
+   "check": {
+    "question": "The same bond trades at $105. Put the three yields in order.",
+    "answer": "Coupon 6.0%, then current yield 5.7%, then YTM about 4.9%. Above par, the order flips."
+   }
+  },
+  {
+   "title": "What the spread pays for",
+   "body": "A company bond's yield is the government yield for that maturity plus a spread. The spread covers the chance of default, how little would be recovered, and how hard the bond is to sell.",
+   "example": {
+    "prompt": "A bond has a 3% yearly chance of default, and holders would recover 40%.",
+    "steps": [
+     "Expected loss: 3% x 60% = 1.8% a year.",
+     "If the spread is 4.5%, about 2.7% is pay for uncertainty and poor liquidity."
+    ]
+   },
+   "check": {
+    "question": "Government yields fall by 0.5% but a company's bond price drops. What happened?",
+    "answer": "Its spread widened by more than 0.5%. Investors see more credit risk."
+   }
+  }
+ ],
+ "bond-features": [
+  {
+   "title": "Duration",
+   "body": "Duration is how sensitive a bond is to rates. It's roughly the average wait for your money. The later the cash comes, the higher it is, so a zero-coupon bond has the most for its maturity.",
+   "example": {
+    "prompt": "A bond has a duration of 7. Yields rise by 0.5%.",
+    "steps": [
+     "Price change: about -7 x 0.5% = -3.5%.",
+     "For large moves the real loss is a bit smaller, because the price-yield line is curved."
+    ]
+   },
+   "check": {
+    "question": "Two 10-year bonds: one pays 2%, one pays 8%. Which moves more?",
+    "answer": "The 2% one. More of its value arrives at the very end."
+   }
+  },
+  {
+   "title": "Who holds the option",
+   "body": "Extra features belong to one side, and the other side gets paid for them.\n\n- Callable: the issuer can repay early. It will do so when rates fall, just when you'd like to keep the bond. So it pays more.\n- Puttable: you can hand it back early. So it pays less.\n- Sinking fund: part is repaid each year, which lowers risk at the end.",
+   "example": {
+    "prompt": "A bond trades at $108, matures in 8 years and can be called in 2 years at $103.",
+    "steps": [
+     "If it's called, you lose $5 over two years. If it runs, you lose $8 over eight.",
+     "Work out the yield both ways and go by the lower one."
+    ]
+   },
+   "check": {
+    "question": "Rates drop sharply. Why does a callable bond's price stop rising near its call price?",
+    "answer": "Everyone expects it to be repaid at that price, so nobody will pay much more."
+   }
+  }
+ ],
+ "levfin-covenants": [
+  {
+   "title": "Loans and high-yield bonds",
+   "body": "Companies with a lot of debt mostly use two products. Loans are secured, floating, and can be repaid when you like. High-yield bonds are usually unsecured, fixed, longer and costly to repay early.\n\nSo a company that expects to pay debt down fast wants loans. One that wants to lock in its cost and be left alone wants bonds.",
+   "check": {
+    "question": "Why do bond investors insist on call protection?",
+    "answer": "If the company gets stronger it would refinance at a lower rate, and investors would lose a good coupon just when they'd earned it."
+   }
+  },
+  {
+   "title": "Covenants",
+   "body": "Covenants are the rules in the contract. Maintenance covenants are checked every quarter, whatever the company does. Incurrence covenants only matter when it takes a step such as borrowing more or paying a dividend.",
+   "example": {
+    "prompt": "A loan caps debt / EBITDA at 5.0x. The company has $400m of debt and $100m of EBITDA.",
+    "steps": [
+     "Now: 4.0x.",
+     "The limit is reached when EBITDA = 400 / 5 = $80m.",
+     "Cushion: 20%. A 25% fall in EBITDA would break it."
+    ]
+   },
+   "check": {
+    "question": "A covenant is broken but every payment has been made. What usually happens?",
+    "answer": "The company asks for a waiver or a change. Lenders often agree in return for a fee, a higher rate or tighter terms."
+   }
+  }
+ ],
+ "credit-analysis": [
+  {
+   "title": "Looking for ways to lose money",
+   "body": "A lender's best case is being paid back. So credit work is about the bad case: how far could cash flow fall before payments are missed, and what would the assets fetch?\n\n- Leverage: debt / EBITDA.\n- Coverage: EBITDA / interest, or (EBITDA - CapEx) / interest.\n- Free cash flow after debt service, as a share of debt.\n- How the business did in the last downturn.",
+   "example": {
+    "prompt": "EBITDA $120m, CapEx $30m, cash tax $10m, interest $40m, debt $480m.",
+    "steps": [
+     "Leverage: 4.0x. Coverage: 3.0x.",
+     "Free cash flow: 120 - 30 - 10 - 40 = $40m, about 8% of debt.",
+     "At that pace it would take 12 years to repay. It will need to refinance."
+    ]
+   },
+   "check": {
+    "question": "Two companies have 4x leverage. What makes one far safer?",
+    "answer": "Steadier demand, lower CapEx, longer maturities, or assets that hold their value."
+   }
+  },
+  {
+   "title": "Why ratings matter",
+   "body": "BBB- is the lowest investment-grade rating. Many funds can't hold anything below it, so a one-notch cut there can force a wave of selling and lift the cost of debt sharply.",
+   "check": {
+    "question": "A company sits at BBB- and wants to buy a rival with debt. What would you tell it?",
+    "answer": "Work out the rating after the deal first. Using some stock, or a clear plan to pay debt down, might be worth more than the EPS it costs."
+   }
+  }
+ ],
+ "ipos": [
+  {
+   "title": "From private to public",
+   "body": "- Choose lead banks.\n- File with the regulator and answer its questions.\n- Roadshow: managers meet investors, and orders are collected.\n- Price the deal the evening before trading.\n- Trade, with the bank able to steady the price for a few weeks.",
+   "example": {
+    "prompt": "A company sells 10m new shares and early investors sell 5m, all at $20. The fee is 6%.",
+    "steps": [
+     "New shares raise $200m, or $188m after the fee. That goes to the company.",
+     "The other $100m, less its fee, goes to the investors. The company gets none of it."
+    ]
+   },
+   "check": {
+    "question": "With 40m shares before the deal, what's the market value at the IPO price?",
+    "answer": "50m shares x $20 = $1,000m. Only the new shares add to the count."
+   }
+  },
+  {
+   "title": "Pricing",
+   "body": "Investors want a discount for buying something with no trading history. A small rise on day one keeps everyone happy. A doubling means the company sold far too cheaply.",
+   "example": {
+    "prompt": "10m new shares are sold at $20 and close the first day at $30.",
+    "steps": [
+     "Money left on the table: 10m x $10 = $100m."
+    ]
+   },
+   "check": {
+    "question": "A company with no need for cash still goes public. Why?",
+    "answer": "To let early investors sell, to use its shares to buy companies and pay staff, or to raise its profile. A direct listing might suit it better."
+   }
+  }
+ ],
+ "convertibles-spacs": [
+  {
+   "title": "Convertible bonds",
+   "body": "A convertible is a bond with a ticket attached: the holder can swap it for shares. The ticket has value, so the bond pays a lower coupon. Growth companies like it because cash interest is small.",
+   "example": {
+    "prompt": "A $1,000 bond converts into 20 shares. The stock is at $40.",
+    "steps": [
+     "Conversion price: 1,000 / 20 = $50, a 25% premium to today.",
+     "Conversion value now: 20 x 40 = $800.",
+     "If the stock reaches $65, the bond is worth at least $1,300."
+    ]
+   },
+   "check": {
+    "question": "The stock falls to $15. What is the bond worth?",
+    "answer": "Roughly what a plain bond from that company would be worth. The ticket is nearly worthless, but the claim to $1,000 remains, if the company can pay."
+   }
+  },
+  {
+   "title": "SPACs",
+   "body": "A SPAC raises cash first and finds a company to merge with later. Investors can take their money back when the deal is announced. The people who set it up get about 20% of the SPAC's shares for very little, and there are warrants too. That dilution falls on whoever stays.",
+   "example": {
+    "prompt": "A SPAC raises $200m by selling 20m shares at $10. The sponsor holds 5m shares. Holders of 12m shares take their money back.",
+    "steps": [
+     "Cash left: $80m. Shares left: 8m + 5m = 13m.",
+     "Cash per share: 80 / 13 = $6.15, not $10."
+    ]
+   },
+   "check": {
+    "question": "What does that mean for the company being merged?",
+    "answer": "It gets far less cash than advertised, and its owners bear the dilution unless they negotiate a higher value."
+   }
+  }
+ ],
+ "distress-options": [
+  {
+   "title": "Two kinds of trouble",
+   "body": "A company can run out of cash while still being worth more than its debts. Or it can have cash for now but owe far more than it's worth. The first needs time and a loan. The second needs less debt.",
+   "example": {
+    "prompt": "Company A: worth $500m, owes $300m, and $100m is due next month with $20m in the bank.",
+    "steps": [
+     "Company B: worth $300m, owes $500m, with nothing due for three years.",
+     "A has a liquidity problem: extend or refinance.",
+     "B has a solvency problem: some debt must become equity, sooner or later."
+    ]
+   },
+   "check": {
+    "question": "What does a 13-week cash flow forecast tell you that annual accounts can't?",
+    "answer": "The exact week the money runs out, which sets how long there is to negotiate."
+   }
+  },
+  {
+   "title": "The menu",
+   "body": "- Cut costs, sell assets, stretch suppliers.\n- Amend the loans and push out maturities.\n- Exchange old debt for new debt on easier terms, or for equity.\n- File for bankruptcy.\n\nOut of court is cheaper, faster and quieter, but one holdout can block it. A court can force the minority to go along.",
+   "check": {
+    "question": "You hold $10m of a $200m bond issue and an exchange at 70 cents is offered. Why might you refuse?",
+    "answer": "If everyone else accepts, the company survives and you may be paid in full. If too many people think that way, the exchange fails and all lose. That's the holdout problem."
+   }
+  }
+ ],
+ "bankruptcy-process": [
+  {
+   "title": "Chapter 7 and Chapter 11",
+   "body": "In Chapter 7 a trustee sells everything and hands out the money. In Chapter 11 the company keeps running, usually with the same managers, while it works out a plan. Filing stops creditors from collecting, which buys time.\n\nThe company often needs a new loan to operate during the case (DIP financing). Those lenders go near the front of the line, or no one would lend.",
+   "check": {
+    "question": "Why would existing lenders let a new loan jump ahead of them?",
+    "answer": "Without it the business might close, and they'd recover less. Often they provide it themselves to stay in control."
+   }
+  },
+  {
+   "title": "Who gets paid",
+   "body": "Claims are paid in order. Each class is paid in full before the next gets anything, unless the classes agree otherwise.",
+   "example": {
+    "prompt": "The company is worth $300m. Claims: DIP loan and costs $40m, secured loans $200m, unsecured bonds and suppliers $150m.",
+    "steps": [
+     "DIP and costs: 100%, leaving $260m.",
+     "Secured: 100%, leaving $60m.",
+     "Unsecured: 60 / 150 = 40 cents on the dollar.",
+     "Shareholders: nothing."
+    ]
+   },
+   "check": {
+    "question": "Why might a buyer prefer a Section 363 sale to buying the company before it files?",
+    "answer": "The court passes the assets over mostly free of old claims, so there are fewer nasty surprises. In return, the bid is public and others can top it."
+   }
+  }
+ ],
+ "distressed-valuation": [
+  {
+   "title": "Alive or in pieces",
+   "body": "Do two sums: what the business is worth if it keeps going, and what the parts would fetch if it stopped. If the parts are worth more, it should be wound up.",
+   "example": {
+    "prompt": "EBITDA after fixing is $40m, and similar companies trade at 6x.",
+    "steps": [
+     "Going concern: $240m.",
+     "Liquidation: receivables of $80m at 75%, inventory of $100m at 45%, property at $60m, and $15m of costs.",
+     "60 + 45 + 60 - 15 = $150m.",
+     "Keep it running."
+    ]
+   },
+   "check": {
+    "question": "Why is inventory worth only 45% there?",
+    "answer": "It's sold fast, in bulk, by a seller everyone knows is desperate. Half-finished goods may be worth close to nothing."
+   }
+  },
+  {
+   "title": "Which EBITDA?",
+   "body": "Last year's number is often useless. Take out advisers' fees and one-time costs, but don't pretend that lost customers will come back. Show a range, since every group of creditors will argue for the value that suits it.",
+   "check": {
+    "question": "Senior lenders argue for a low value and junior ones for a high value. Why?",
+    "answer": "With a low value, senior lenders take most of the new company. With a high one, there's value left for the juniors."
+   }
+  }
+ ],
+ "recovery-waterfalls": [
+  {
+   "title": "Pouring value down the stack",
+   "body": "Picture a row of buckets. Value fills the first, spills into the next, and stops when it runs out.",
+   "example": {
+    "prompt": "Enterprise value is $450m. Revolver $50m, term loan $300m, notes $250m, equity.",
+    "steps": [
+     "Revolver: 50 / 50 = 100%. $400m left.",
+     "Term loan: 300 / 300 = 100%. $100m left.",
+     "Notes: 100 / 250 = 40%.",
+     "Equity: zero."
+    ]
+   },
+   "check": {
+    "question": "What would EV have to be for the notes to be paid in full?",
+    "answer": "50 + 300 + 250 = $600m."
+   }
+  },
+  {
+   "title": "The fulcrum",
+   "body": "The layer that value only partly covers is the fulcrum. It has the most to gain or lose from how the company is valued, and it usually ends up owning the new shares.",
+   "example": {
+    "prompt": "The notes in the example trade at 30 cents. An investor buys all of them for $75m.",
+    "steps": [
+     "At a $450m value, they receive $100m of new equity.",
+     "If EV recovers to $500m, that equity could be worth $150m: double the cost."
+    ]
+   },
+   "check": {
+    "question": "EV turns out to be only $320m. Which layer is the fulcrum now?",
+    "answer": "The term loan: 270 / 300 = 90%. The notes get nothing."
+   }
+  }
+ ],
+ "creditor-strategy": [
+  {
+   "title": "Ranked in more ways than one",
+   "body": "Two loans can both say \"senior\" and get very different results. Check the contract, the collateral, which legal entity owes the money, and which comes due first. Debt owed by the subsidiary that owns the assets is paid from them before debt owed by the parent.",
+   "example": {
+    "prompt": "The parent owes $200m of bonds. Its subsidiary owns the business, worth $300m, and owes $250m.",
+    "steps": [
+     "The subsidiary's lenders are paid first: $250m.",
+     "$50m goes up to the parent.",
+     "The parent's bonds recover 25%, even if they're called senior."
+    ]
+   },
+   "check": {
+    "question": "How could the parent's bondholders have protected themselves?",
+    "answer": "With a guarantee from the subsidiary, a pledge of assets, or a limit on how much the subsidiary could borrow."
+   }
+  },
+  {
+   "title": "Moves and countermoves",
+   "body": "Loose documents let a company move assets into a subsidiary outside the lenders' reach, or let some lenders jump ahead of others in exchange for new money. Investors in distressed debt read the documents before the forecasts.",
+   "check": {
+    "question": "Before you buy a loan at 60 cents, what are your three questions?",
+    "answer": "What do I recover if things go badly? How long will it take? Who controls the outcome, and is it me?"
+   }
+  }
+ ],
+ "bank-basics": [
+  {
+   "title": "A business made of money",
+   "body": "A bank borrows short (deposits) and lends long (loans). Its main profit is the gap between what it earns on loans and what it pays depositors. Fees come on top.\n\n- Net interest margin: net interest income / earning assets.\n- Efficiency ratio: operating costs / revenue. Lower is better.",
+   "example": {
+    "prompt": "$900m of loans earn 6%, $800m of deposits cost 2%, fees are $10m, costs are $28m and the provision is $5m.",
+    "steps": [
+     "Interest earned $54m, interest paid $16m, net $38m.",
+     "Revenue: 38 + 10 = $48m. Efficiency ratio: 28 / 48 = 58%.",
+     "Pre-tax profit: 48 - 28 - 5 = $15m."
+    ]
+   },
+   "check": {
+    "question": "Rates rise. Is that good for a bank?",
+    "answer": "Often at first, since loans reprice faster than deposits. It turns if depositors demand more, borrowers fail, or old low-rate bonds lose value."
+   }
+  },
+  {
+   "title": "Bad loans",
+   "body": "Banks expect some loans to fail and set money aside ahead of time. The set-aside is the provision, an expense. It builds up the allowance, a reserve against loans. When a loan really fails, it comes out of the allowance.",
+   "example": {
+    "prompt": "The allowance starts at $20m. The provision is $8m, charge-offs are $6m and recoveries are $1m.",
+    "steps": [
+     "Ending allowance: 20 + 8 - 6 + 1 = $23m.",
+     "Only the $8m hit this year's profit."
+    ]
+   },
+   "check": {
+    "question": "A bank's profit jumps because its provision fell. How do you feel about that?",
+    "answer": "Careful. It may reflect better loans, or it may be optimism. Compare the allowance with loans that are already overdue."
+   }
+  }
+ ],
+ "bank-capital": [
+  {
+   "title": "Why banks need a cushion",
+   "body": "A bank with $100 of assets may have only $8-10 of equity, so a small loss on loans goes a long way. Regulators set a minimum, and they weight assets by risk: government bonds count for little, company loans count in full.",
+   "example": {
+    "prompt": "Equity after deductions is $10m. Assets: $40m of government bonds at 0%, $60m of mortgages at 50%, $70m of company loans at 100%.",
+    "steps": [
+     "Risk-weighted assets: 0 + 30 + 70 = $100m.",
+     "CET1 ratio: 10%.",
+     "If the bank needs 9%, it has $1m to spare, enough for about $11m more in company loans."
+    ]
+   },
+   "check": {
+    "question": "How can a bank raise its ratio without selling new shares?",
+    "answer": "Keep more profit, slow lending, or move toward lower-risk assets. Selling a business unit works too."
+   }
+  },
+  {
+   "title": "Capital is not liquidity",
+   "body": "Capital absorbs losses. Liquidity meets withdrawals. A bank can be well capitalized and still fail in a weekend if depositors leave and its bonds can only be sold at a loss.",
+   "check": {
+    "question": "A bank holds safe long-term bonds bought when rates were low. Where is the danger?",
+    "answer": "They're worth less now. If depositors leave, it has to sell, and paper losses become real ones that eat its capital."
+   }
+  }
+ ],
+ "bank-valuation": [
+  {
+   "title": "Why the usual tools fail",
+   "body": "For a normal company, debt is funding. For a bank, it's the raw material. You can't strip it out, so EV, EBITDA and unlevered cash flow don't mean anything. Value the equity directly, with P/E, price to tangible book, or dividends.",
+   "example": {
+    "prompt": "ROTCE is 14%, cost of equity is 10% and growth is 4%.",
+    "steps": [
+     "Fair P/TBV: (14 - 4) / (10 - 4) = 1.67x.",
+     "With ROTCE of 10%: (10 - 4) / (10 - 4) = 1.0x.",
+     "With 8%: 0.67x. A bank that earns less than its cost of equity is worth less than its book."
+    ]
+   },
+   "check": {
+    "question": "Two banks trade at 1.0x and 1.8x tangible book. Is the first cheaper?",
+    "answer": "Only if it can earn as much on its equity. Plot P/TBV against ROTCE and look for the bank that's off the line."
+   }
+  },
+  {
+   "title": "Dividends you could pay",
+   "body": "In a bank model, the free cash flow is the capital you don't need. Forecast assets, work out how much capital they require, and the rest can go to shareholders.",
+   "example": {
+    "prompt": "Risk-weighted assets grow from $1,000m to $1,050m. The target ratio is 10%. Net income is $14m and capital starts at $100m.",
+    "steps": [
+     "Needed at the end: $105m.",
+     "Available: 100 + 14 = $114m.",
+     "Can be paid out: $9m."
+    ]
+   },
+   "check": {
+    "question": "What happens to that payout if the bank grows faster?",
+    "answer": "It shrinks. More loans need more capital. Growth only adds value if the return on that capital beats its cost."
+   }
+  }
+ ],
+ "bank-deals": [
+  {
+   "title": "The four numbers",
+   "body": "- EPS accretion: is each share earning more?\n- Tangible book dilution: how much does tangible book per share drop on day one?\n- Earn-back: how many years of extra earnings recover it?\n- Capital after closing: still comfortably above the minimum?",
+   "example": {
+    "prompt": "Tangible book per share falls from $20.00 to $18.80. EPS rises by $0.40 a year.",
+    "steps": [
+     "Dilution: 1.20 / 20 = 6%.",
+     "Simple earn-back: 1.20 / 0.40 = 3 years.",
+     "Three years or less is usually welcome. Five or more gets questions."
+    ]
+   },
+   "check": {
+    "question": "Why does tangible book fall at all?",
+    "answer": "The buyer pays more than the target's tangible book. The extra becomes goodwill and intangibles, which don't count, and there are deal costs."
+   }
+  },
+  {
+   "title": "Marks and sponsors",
+   "body": "At closing the target's loans are valued at today's rates. Low-rate loans are marked down, which hurts book value on day one and then comes back as extra income while the loans run off.\n\nOrdinary LBOs don't work for banks: regulators won't allow the debt. So sponsors buy minority stakes and count on growth and a better multiple.",
+   "check": {
+    "question": "A mark of $30m on loans with a five-year life: what does it add to income?",
+    "answer": "About $6m a year before tax, as the loans move back to face value. It's real accounting income but it runs out."
+   }
+  }
+ ],
+ "insurance": [
+  {
+   "title": "Paid first, claims later",
+   "body": "An insurer collects premiums today and pays claims months or years later. It earns money in two ways: charging more than it pays out, and investing the cash in between.\n\n- Loss ratio: claims / premiums earned.\n- Expense ratio: costs / premiums.\n- Combined ratio: the two added together.",
+   "example": {
+    "prompt": "Premiums $500m, claims $330m, expenses $145m. The float is $900m and earns 4%.",
+    "steps": [
+     "Combined ratio: 66% + 29% = 95%.",
+     "Underwriting profit: $25m.",
+     "Investment income: $36m.",
+     "Pre-tax profit: $61m."
+    ]
+   },
+   "check": {
+    "question": "Another insurer runs at 103%. Can it still make money?",
+    "answer": "Yes, if investment income is more than the 3% it loses on underwriting. That gets harder when interest rates are low."
+   }
+  },
+  {
+   "title": "Reserves are opinions",
+   "body": "Nobody knows today what last year's accidents will finally cost. The company estimates it and books a reserve. Too low, and profit looks good now and bad later. A string of \"adverse development\" means past profits were overstated.",
+   "check": {
+    "question": "Which is harder to reserve for: car damage or long-term injury liability?",
+    "answer": "Liability. Claims can take ten years or more to settle, so there's far more room to be wrong."
+   }
+  }
+ ],
+ "insurance-valuation": [
+  {
+   "title": "Which yardstick",
+   "body": "Like banks, insurers are valued on equity: P/E, price to book against ROE, and dividend models. Shareholders care about how much each dollar of book value earns and how reliable it is.",
+   "example": {
+    "prompt": "Book value is $1,000m, ROE is 12%, cost of equity is 10% and growth is 3%.",
+    "steps": [
+     "Fair P/B: (12 - 3) / (10 - 3) = 1.29x.",
+     "Value: about $1,290m.",
+     "If a run of storms takes ROE to 9%, fair P/B drops to 0.86x."
+    ]
+   },
+   "check": {
+    "question": "Why use an average ROE over several years?",
+    "answer": "One year depends on luck with storms and claims. An average shows what the business normally earns."
+   }
+  },
+  {
+   "title": "Life insurers and two rulebooks",
+   "body": "A life policy may run for thirty years, so today's profit says little. Embedded value adds net assets to the present value of future profit from policies already sold. It leaves out new business, so it's a cautious floor.\n\nStatutory accounts, written for regulators, are strict and limit dividends. GAAP accounts, written for investors, spread costs over the life of the policy.",
+   "check": {
+    "question": "A life insurer trades at 0.8x embedded value. What is the market saying?",
+    "answer": "It doubts the assumptions, such as investment returns, or expects new business to destroy value."
+   }
+  }
+ ],
+ "tech-overview": [
+  {
+   "title": "One label, many businesses",
+   "body": "\"Tech\" covers companies with very little in common. A useful first split is what they sell and when they get paid.\n\n- Software: subscriptions, high gross margin, few assets.\n- Internet: advertising or a cut of each sale.\n- Semiconductors: physical products, big cycles, sometimes huge factories.\n- Hardware: thin margins, stock risk.\n- IT services: people's time.\n\nPick the yardstick after the split: revenue while a company is growing fast and losing money, EBITDA or free cash flow once margins settle.",
+   "check": {
+    "question": "Why do most software companies carry little debt?",
+    "answer": "Their assets are code and people, which lenders can't seize. Many also prefer to keep cash for growth. Mature software companies owned by sponsors are the exception."
+   }
+  },
+  {
+   "title": "Preparing a deal to discuss",
+   "body": "Have two recent deals ready, in this shape: who bought whom, price, multiple, why, how it was paid for, how the market reacted, and what you think. Look the facts up the week of your interview, since they go stale.",
+   "check": {
+    "question": "Why should you prepare one deal you'd have advised against?",
+    "answer": "It shows judgment. Anyone can repeat the press release."
+   }
+  }
+ ],
+ "saas-metrics": [
+  {
+   "title": "Following recurring revenue",
+   "body": "ARR is the yearly value of subscriptions running today. Track what is added, what grows and what leaves.\n\n- Gross retention: how much of last year's ARR stayed, ignoring upsell. Can't go above 100%.\n- Net retention: the same, with upsell. Above 100% means the company grows without any new customers.",
+   "example": {
+    "prompt": "ARR starts at $100m. New customers $25m, upsell $15m, downgrades $4m, lost customers $8m.",
+    "steps": [
+     "Ending ARR: 100 + 25 + 15 - 4 - 8 = $128m.",
+     "Gross retention: (100 - 12) / 100 = 88%.",
+     "Net retention: (100 + 15 - 12) / 100 = 103%."
+    ]
+   },
+   "check": {
+    "question": "Net retention is 120% but gross retention is 75%. What is going on?",
+    "answer": "A few big customers are growing fast while many others leave. That's riskier than it looks."
+   }
+  },
+  {
+   "title": "Is a new customer worth it?",
+   "body": "Compare what a customer brings in over its life with what it cost to win.",
+   "example": {
+    "prompt": "A customer pays $12,000 a year at 80% gross margin. Churn is 10% a year and winning the customer cost $24,000.",
+    "steps": [
+     "Yearly gross profit: $9,600.",
+     "Lifetime value: 9,600 / 10% = $96,000.",
+     "LTV / CAC: 4.0x. Payback: 24,000 / 9,600 = 2.5 years.",
+     "A good ratio with a slow payback: the company needs cash to grow."
+    ]
+   },
+   "check": {
+    "question": "A company grows 50% with a -15% margin. Another grows 10% with a 28% margin. What does the Rule of 40 say?",
+    "answer": "35 and 38, so they look alike and both just miss. It says nothing about which is easier to keep up, so look at retention next."
+   }
+  }
+ ],
+ "software-models": [
+  {
+   "title": "Wide or deep",
+   "body": "Horizontal software does one job for every industry, such as payroll. Vertical software does many jobs for one industry, such as running dental offices. The first has a bigger market and more rivals. The second has fewer customers, who find it very hard to leave.",
+   "check": {
+    "question": "How does a vertical software company grow once it has most of its market?",
+    "answer": "It sells more to each customer, often payments, payroll or lending, or moves into a similar industry."
+   }
+  },
+  {
+   "title": "From licenses to subscriptions",
+   "body": "A license brings in a big payment up front. A subscription brings in a smaller one each year. When a company switches, revenue falls at first even if just as many customers sign up.",
+   "example": {
+    "prompt": "A license costs $300 with $50 a year of support. The subscription is $130 a year.",
+    "steps": [
+     "Year 1: $350 against $130.",
+     "Three years: 300 + 150 = $450 against $390.",
+     "Five years: $550 against $650. The subscription moves ahead in year four.",
+     "So watch ARR during the switch, not revenue."
+    ]
+   },
+   "check": {
+    "question": "What really makes customers stay?",
+    "answer": "Their data and daily routines live inside the product, and other tools connect to it. Habit alone is weak: a cheaper rival can break it."
+   }
+  }
+ ],
+ "software-valuation": [
+  {
+   "title": "Why the multiples are high",
+   "body": "Investors pay up for revenue that repeats, for gross margins of 70-85%, and for low CapEx. Growth helps, but plenty of fast growers without those features trade at much less.",
+   "example": {
+    "prompt": "Two companies have $100m of revenue at 6x EV / revenue. One has 80% gross margin, the other 40%.",
+    "steps": [
+     "EV / gross profit: 600 / 80 = 7.5x, and 600 / 40 = 15x.",
+     "The same revenue multiple is twice as expensive for the second one."
+    ]
+   },
+   "check": {
+    "question": "When should you switch from revenue to EBITDA multiples?",
+    "answer": "When margins are near where they'll settle. Until then EBITDA says more about spending choices than about the business."
+   }
+  },
+  {
+   "title": "Two things that flatter cash flow",
+   "body": "Customers who pay a year ahead push cash above profit through deferred revenue. Paying staff in shares keeps costs out of cash flow. The first fades when growth slows. The second is paid by shareholders through dilution.",
+   "example": {
+    "prompt": "Free cash flow is $30m on $100m of revenue. Stock pay is $18m and deferred revenue rose $8m.",
+    "steps": [
+     "Without both: 30 - 18 - 8 = $4m.",
+     "A 30% margin turns into 4%."
+    ]
+   },
+   "check": {
+    "question": "Is taking out stock pay always fair?",
+    "answer": "It's a real cost, so yes when comparing companies. Just do the same for everyone, and don't also count the future dilution."
+   }
+  }
+ ],
+ "internet": [
+  {
+   "title": "Marketplaces and take rates",
+   "body": "A marketplace connects buyers and sellers and keeps a slice. The full value of what's sold is GMV. Revenue is GMV x take rate.",
+   "example": {
+    "prompt": "$2,000m of goods are sold at a 12% take rate.",
+    "steps": [
+     "Revenue: $240m.",
+     "A shop selling the same goods itself would report $2,000m.",
+     "At 1x GMV, the marketplace trades at 8.3x revenue. Use the same base when comparing."
+    ]
+   },
+   "check": {
+    "question": "How can a marketplace raise revenue without more sales, and what's the risk?",
+    "answer": "Raise the take rate or sell ads. Push too hard and sellers leave or charge more, and buyers follow."
+   }
+  },
+  {
+   "title": "Users, attention, money",
+   "body": "For apps funded by ads: users x time spent x revenue for each unit of time. Growth in users is worth little if they stop opening the app.\n\nA network effect means each new user makes the product better for the rest. It only protects a company if users can't easily be on two networks at once.",
+   "check": {
+    "question": "Drivers often use two ride-hailing apps at once. What does that do to the network effect?",
+    "answer": "Weakens it. Neither app has the drivers to itself, so the two compete on price."
+   }
+  }
+ ],
+ "semiconductors": [
+  {
+   "title": "Who does what",
+   "body": "- Fabless companies design chips and pay others to make them. Low CapEx, high gross margin, dependent on their manufacturers.\n- Foundries make other people's chips. Enormous CapEx, need full factories.\n- Integrated makers do both.\n- Equipment companies sell the machines and follow everyone else's CapEx.",
+   "example": {
+    "prompt": "A factory has $80m of fixed costs a quarter and can make 100,000 wafers. Other costs are $400 a wafer. The price is $1,500.",
+    "steps": [
+     "At 95% full: 95,000 x 1,100 - 80m = $24.5m.",
+     "At 70% full: 70,000 x 1,100 - 80m = -$3m.",
+     "A quarter fewer wafers turned a good profit into a loss."
+    ]
+   },
+   "check": {
+    "question": "Why do foundries offer discounts to keep machines busy?",
+    "answer": "Once the factory exists, almost any price above the running cost helps to cover the fixed cost."
+   }
+  },
+  {
+   "title": "The cycle",
+   "body": "Customers over-order when chips are short, then stop ordering while they use up their stock. That makes demand look far more extreme than it is. Earnings swing with it, so the multiple looks low at the top and high at the bottom.",
+   "check": {
+    "question": "A memory maker trades at 5x earnings after a record year. Cheap?",
+    "answer": "Maybe not. If earnings halve next year, it was 10x. Use average earnings over a cycle, or price to book."
+   }
+  }
+ ],
+ "hardware-services": [
+  {
+   "title": "Hardware",
+   "body": "Selling devices means thin margins, stock that ages quickly, and a new product to get right every year. What improves the business is what comes after the sale: repairs, software, storage, supplies.",
+   "example": {
+    "prompt": "A company sells $800m of devices at 25% gross margin and $200m of services at 70%.",
+    "steps": [
+     "Gross profit: 200 + 140 = $340m.",
+     "Services are 20% of revenue and 41% of gross profit.",
+     "Next year services grow 20% and devices stay flat: gross profit is 200 + 168 = $368m, up 8% on 4% sales growth."
+    ]
+   },
+   "check": {
+    "question": "Why does services revenue earn a higher multiple?",
+    "answer": "It repeats, margins are higher, and it doesn't depend on launching a hit."
+   }
+  },
+  {
+   "title": "IT services",
+   "body": "These firms sell hours. Revenue = people x hours x share of hours billed x hourly rate. To grow, they hire. To earn more, they bill a larger share of hours, raise prices or use cheaper locations.",
+   "example": {
+    "prompt": "1,000 people, 1,800 hours a year, 75% billed, at $100.",
+    "steps": [
+     "Revenue: 1,000 x 1,800 x 0.75 x 100 = $135m.",
+     "Each extra point of billed time adds $1.8m, nearly all of it profit."
+    ]
+   },
+   "check": {
+    "question": "What would worry you in an IT services company with fast growth?",
+    "answer": "Staff leaving, one client making up too much of revenue, or prices falling because software now does part of the work."
+   }
+  }
+ ],
+ "clean-energy": [
+  {
+   "title": "From sunlight to cash",
+   "body": "Capacity is what a plant could make at full power. The capacity factor is how much of that it really makes, since the sun sets and wind drops.",
+   "example": {
+    "prompt": "A 100 MW solar farm has a 25% capacity factor and sells at $40 per MWh.",
+    "steps": [
+     "Output: 100 x 0.25 x 8,760 = 219,000 MWh.",
+     "Revenue: 219,000 x 40 = $8.8m a year.",
+     "The same capacity in offshore wind at 45% would make about 394,000 MWh."
+    ]
+   },
+   "check": {
+    "question": "A plant has a 20-year contract with a strong utility. How does that change its value?",
+    "answer": "The cash is nearly certain, so the discount rate is lower and lenders will fund more. Without the contract, power prices decide."
+   }
+  },
+  {
+   "title": "Lending against a project",
+   "body": "Project lenders look at one plant and its contracts, not a company behind it. They size the loan so that cash covers payments with room to spare.",
+   "example": {
+    "prompt": "Yearly cash flow is $6.5m and lenders need a DSCR of 1.3x.",
+    "steps": [
+     "Maximum debt payment: 6.5 / 1.3 = $5.0m a year.",
+     "At 6% over 18 years, $5.0m a year supports about $54m of debt."
+    ]
+   },
+   "check": {
+    "question": "Utilities are often called \"bond-like\". What makes them so, and what hurts them?",
+    "answer": "Regulators let them earn a set return on their assets, so profits are steady. Rising rates hurt, because their debt costs more and bonds become a better alternative."
+   }
+  }
+ ],
+ "property-basics": [
+  {
+   "title": "Income over yield",
+   "body": "A building is worth the income it makes, divided by the yield buyers want. The income is NOI: rent and other income, less empty space, less running costs. The yield is the cap rate.",
+   "example": {
+    "prompt": "A building could earn $1,200k in rent. 5% is empty. Running costs are $390k. The cap rate is 6%.",
+    "steps": [
+     "Collected: 1,200 x 0.95 = $1,140k.",
+     "NOI: 1,140 - 390 = $750k.",
+     "Value: 750 / 6% = $12.5m.",
+     "At a 6.5% cap rate it's $11.5m. Half a point took off 8%."
+    ]
+   },
+   "check": {
+    "question": "Is a 4% cap rate better than an 8% one?",
+    "answer": "Neither, by itself. 4% means buyers see safe or growing income and pay up. 8% means more risk or less growth."
+   }
+  },
+  {
+   "title": "Lease length sets the character",
+   "body": "- Hotels: a new price every night. First to fall and first to recover.\n- Flats: yearly leases, steady demand.\n- Offices, shops and warehouses: five to ten years or more, so change shows up slowly.",
+   "check": {
+    "question": "Inflation picks up. Would you rather own hotels or offices with ten-year fixed rents?",
+    "answer": "Hotels. They can raise prices tomorrow. The offices are stuck with yesterday's rent while costs rise."
+   }
+  }
+ ],
+ "development": [
+  {
+   "title": "Why build and not buy?",
+   "body": "You build when it costs less than buying something similar. Compare the yield on what you spend with the cap rate buyers would pay for the finished building.",
+   "example": {
+    "prompt": "Total cost is $40m. NOI once full will be $3.0m. Similar buildings sell at a 6% cap rate.",
+    "steps": [
+     "Yield on cost: 3.0 / 40 = 7.5%.",
+     "Finished value: 3.0 / 6% = $50m.",
+     "Profit: $10m, or 25% of cost. The 1.5-point spread is pay for construction and leasing risk."
+    ]
+   },
+   "check": {
+    "question": "What if cap rates rise to 7% before you finish?",
+    "answer": "The building is worth $42.9m and the profit shrinks to $2.9m. Small moves in cap rates can wipe out the reward."
+   }
+  },
+  {
+   "title": "Who gets the money",
+   "body": "In most deals an investor puts in most of the equity and the developer does the work. Profits go through a waterfall: capital and a preferred return go to investors first, then the developer's share grows.",
+   "example": {
+    "prompt": "Investors put in $9m and the developer $1m. After one year there is $13m to share. The preferred return is 8%, and after that profits split 80 / 20.",
+    "steps": [
+     "Capital back plus 8%: $10.8m, shared 90 / 10.",
+     "Left: $2.2m. The developer's extra 20% is $0.44m, and the other $1.76m is shared 90 / 10.",
+     "Developer: 1.08 + 0.44 + 0.176 = about $1.7m on $1m."
+    ]
+   },
+   "check": {
+    "question": "Why does the equity go in before the loan?",
+    "answer": "The bank wants the owners to lose first if the project stops halfway."
+   }
+  }
+ ],
+ "reit-basics": [
+  {
+   "title": "A company that owns buildings",
+   "body": "A REIT owns property and pays out at least 90% of its taxable income. In return, it pays little or no corporate tax. The catch is that it can't save up, so growth is paid for with new debt and new shares.",
+   "check": {
+    "question": "A REIT's share price drops far below the value of its buildings. Why is that a problem for growth?",
+    "answer": "New shares would be sold too cheaply, which hurts existing owners. It may have to sell properties instead."
+   }
+  },
+  {
+   "title": "FFO and AFFO",
+   "body": "Accounting depreciates buildings as if they wore out like trucks. Many hold their value or rise. So net income looks too low, and REITs report FFO.\n\nFFO adds back property depreciation and removes gains on sales. AFFO goes further and takes out the spending needed to keep buildings in shape.",
+   "example": {
+    "prompt": "Net income $50m, property depreciation $70m, gain on sale $15m, upkeep spending $20m, straight-line rent adjustment $5m, 100m shares.",
+    "steps": [
+     "FFO: 50 + 70 - 15 = $105m, or $1.05 a share.",
+     "AFFO: 105 - 20 - 5 = $80m, or $0.80 a share.",
+     "A dividend of $0.72 is 90% of AFFO, not 69% of FFO. Much tighter than it looked."
+    ]
+   },
+   "check": {
+    "question": "Why take out the gain on a sale?",
+    "answer": "It happened once and it isn't income from running the buildings."
+   }
+  }
+ ],
+ "reit-valuation": [
+  {
+   "title": "Net asset value",
+   "body": "Work out what the buildings would sell for, add other assets and take off what is owed. Compare it with the share price.",
+   "example": {
+    "prompt": "NOI $120m, market cap rate 6%, other assets $50m, debt $800m, 50m shares.",
+    "steps": [
+     "Property: 120 / 6% = $2,000m.",
+     "NAV: 2,000 + 50 - 800 = $1,250m, or $25 a share.",
+     "At $21, the shares trade 16% below NAV."
+    ]
+   },
+   "check": {
+    "question": "Is a 16% discount a bargain?",
+    "answer": "Perhaps. Or the market expects cap rates to rise. At 6.5%, NAV is about $21.9, and most of the discount is gone."
+   }
+  },
+  {
+   "title": "Multiples and what a discount means",
+   "body": "P / FFO and P / AFFO do the job that P/E does elsewhere. Compare within one property type, since warehouses and offices have very different growth.\n\nA REIT above NAV can issue shares, buy buildings and add value for every holder. One below NAV does better by selling buildings and buying its own shares back.",
+   "check": {
+    "question": "Two REITs trade at 18x and 11x AFFO. What do you check first?",
+    "answer": "Property type, rent growth and lease length, then debt. The gap often comes from growth in rents."
+   }
+  }
+ ],
+ "oil-gas-basics": [
+  {
+   "title": "Three businesses in a row",
+   "body": "- Upstream finds and pumps. Profit moves with the oil price.\n- Midstream moves and stores. Mostly fees for volume.\n- Downstream refines and sells. Earns the gap between crude and products.\n\nThe product is measured in barrels of oil equivalent: 6 mcf of gas has about the energy of one barrel of oil. In price, gas is usually worth far less.",
+   "example": {
+    "prompt": "Reserves are 300m barrels, production is 60,000 barrels a day, and EV is $4,500m.",
+    "steps": [
+     "Yearly production: 60,000 x 365 = 21.9m barrels.",
+     "Reserve life: 300 / 21.9 = 13.7 years.",
+     "EV per barrel in the ground: $15. EV per flowing barrel: $75,000 a day."
+    ]
+   },
+   "check": {
+    "question": "Two producers have the same reserves and one trades much higher per barrel. Why?",
+    "answer": "More oil and less gas, cheaper wells, more of the reserves already producing, or better access to pipelines."
+   }
+  },
+  {
+   "title": "Accounting for dry holes",
+   "body": "Successful efforts expenses the cost of failed wells right away. Full cost puts it on the balance sheet. The same company would show different EBITDA under each, so analysts use EBITDAX, which adds exploration cost back.",
+   "example": {
+    "prompt": "A company spends $50m on exploration, and $20m of it fails.",
+    "steps": [
+     "Successful efforts: $20m expense now.",
+     "Full cost: no expense now, more depletion later.",
+     "EBITDAX is the same under both."
+    ]
+   },
+   "check": {
+    "question": "Why does an upstream company need CapEx just to stand still?",
+    "answer": "Wells decline every year. New drilling has to replace lost production before there's any growth."
+   }
+  }
+ ],
+ "nav-mining-deals": [
+  {
+   "title": "An asset that runs out",
+   "body": "A normal DCF assumes the business goes on forever. An oil field or mine doesn't. So you forecast production until it's empty, take off the costs, discount, and stop. There is no terminal value.",
+   "example": {
+    "prompt": "A mine makes 2m ounces over four years: 0.6, 0.6, 0.5 and 0.3. It earns $500 an ounce after costs. The rate is 8%.",
+    "steps": [
+     "Cash flows: $300m, $300m, $250m, $150m.",
+     "Discounted: 278 + 257 + 198 + 110 = $843m.",
+     "Take off closing costs and net debt to get equity value."
+    ]
+   },
+   "check": {
+    "question": "Prices double. Does the value of the mine double?",
+    "answer": "It more than doubles, because costs stay the same. If the price is $1,500 and costs are $1,000, a price of $3,000 takes the margin from $500 to $2,000."
+   }
+  },
+  {
+   "title": "Risk and price decks",
+   "body": "Not all reserves are equal. Proved producing wells get full credit. Probable and possible ones get part. Give the haircut to the volume or to the rate, once.\n\nFor prices, use the futures curve for the next few years, then a flat long-run price, and always show a low case.",
+   "check": {
+    "question": "Why might a gold miner trade above its NAV when an oil producer doesn't?",
+    "answer": "Investors pay for the chance that gold rises and for new finds. Gold miners often trade at a premium for that reason."
+   }
+  }
+ ],
+ "healthcare": [
+  {
+   "title": "Valuing a drug that may fail",
+   "body": "Most drugs never get approved. So estimate sales if it works, multiply by the chance that it does, and discount. Do each drug on its own and add them up.",
+   "example": {
+    "prompt": "Peak profit would be $400m a year. The chance of approval is 25%. Launch is in 4 years, and for simplicity it earns the peak for 8 years, then nothing. The rate is 10%.",
+    "steps": [
+     "Eight years of $400m, valued at launch: 400 x 5.33 = $2,134m.",
+     "Today: 2,134 / 1.1^4 = $1,458m.",
+     "With the 25% chance: $364m.",
+     "Take off the cost of the trials still to run."
+    ]
+   },
+   "check": {
+    "question": "Why no terminal value?",
+    "answer": "When the patent ends, cheap copies appear and sales can fall 80-90%. The next drug has to be valued separately."
+   }
+  },
+  {
+   "title": "The rest of the sector",
+   "body": "- Large drug makers: steady cash, always replacing products whose patents are ending.\n- Devices: faster approvals, steady upgrades, surgeons who don't like to switch.\n- Hospitals and services: thin margins, prices set partly by the government.\n- Biotech: cash runway. How many months until the money runs out, and is there a trial result before then?",
+   "check": {
+    "question": "A biotech has $90m and spends $5m a month. Its key result is due in 15 months. When should it raise money?",
+    "answer": "It has 18 months of cash, just enough. Many would raise some now: a bad result would shut the door, and running down to three months gives investors the upper hand."
+   }
+  }
+ ],
+ "consumer-industrials": [
+  {
+   "title": "Retail",
+   "body": "Split sales growth into new stores and existing ones. Growth from existing stores is worth more, because it needs little investment.",
+   "example": {
+    "prompt": "200 stores sell $5.0m each. Next year there are 10 new ones, open for half the year on average, and existing stores grow 3%.",
+    "steps": [
+     "Existing: 200 x 5.15 = $1,030m.",
+     "New: 10 x 5.0 x 0.5 = $25m.",
+     "Total: $1,055m, up 5.5%."
+    ]
+   },
+   "check": {
+    "question": "Two retailers have the same EBITDA margin. One rents and one owns. How do you compare them?",
+    "answer": "EBITDAR, which adds rent back, set against an EV that includes the lease commitments."
+   }
+  },
+  {
+   "title": "Industrials",
+   "body": "Demand comes in waves. Orders lead, backlog follows, revenue last. A ratio of new orders to sales (book-to-bill) above 1 means the backlog is growing.\n\nFactories have big fixed costs, so profit swings more than sales.",
+   "example": {
+    "prompt": "Backlog starts at $600m. Orders are $450m and sales are $500m.",
+    "steps": [
+     "Book-to-bill: 0.9. Backlog: $550m.",
+     "Sales still look fine this year. The order book says next year will be weaker."
+    ]
+   },
+   "check": {
+    "question": "How would you grow a mature packaged food brand?",
+    "answer": "Try in order: get current buyers to buy more, raise price where the brand is strong, add sizes or flavors, enter new channels or countries, then cut costs to pay for it."
+   }
+  }
+ ],
+ "media-telecom-public": [
+  {
+   "title": "Subscribers and towers",
+   "body": "Telecom, cable and streaming come down to one line: subscribers x revenue per user, less those who leave. Networks cost a fortune to build and little to run per extra user.",
+   "example": {
+    "prompt": "10m subscribers pay $40 a month. Monthly churn is 1.5%, and 200,000 join each month.",
+    "steps": [
+     "Leaving: 150,000 a month. Net: +50,000.",
+     "Monthly revenue: $400m.",
+     "If churn rises to 2.0%, all of the growth is gone."
+    ]
+   },
+   "check": {
+    "question": "Why do tower companies trade on higher multiples than phone companies?",
+    "answer": "They rent the same tower to several carriers on long contracts with built-in rises, and a second tenant costs almost nothing."
+   }
+  },
+  {
+   "title": "Sports teams and public finance",
+   "body": "Teams sell for revenue multiples that make little sense on cash flow alone. There are few of them, media contracts are long, and many buyers want one.\n\nIn public finance, clients are cities, hospitals and transit systems. Bonds are repaid from taxes (general obligation) or from one project's income (revenue bonds), and interest is often tax-free for investors.",
+   "check": {
+    "question": "Which is usually safer: a city's general obligation bond or a revenue bond for a new toll road?",
+    "answer": "The general obligation bond. The city can raise taxes. The toll road depends on drivers showing up."
+   }
+  }
+ ],
+ "funds-activism": [
+  {
+   "title": "How fund managers are paid",
+   "body": "Managers charge a yearly fee and take a share of profit, often about 2% and 20%. Private equity funds usually must return investors' money plus about 8% a year first. After that, a catch-up lets the manager reach its full share.",
+   "example": {
+    "prompt": "A fund invests $100m and returns $200m. Ignore time and fees; the hurdle comes to $40m.",
+    "steps": [
+     "Investors get back $100m, then the $40m hurdle.",
+     "Catch-up: the manager takes everything until it has 20% of profit so far: $10m.",
+     "The last $50m splits 80 / 20: $40m and $10m.",
+     "Manager: $20m, which is 20% of the $100m profit."
+    ]
+   },
+   "check": {
+    "question": "Hedge funds often have a high-water mark. What does it do?",
+    "answer": "After a loss, the manager earns no profit share until investors are back to their previous peak."
+   }
+  },
+  {
+   "title": "Activists",
+   "body": "An activist buys a stake, usually 1-10%, and pushes for change: sell a division, return cash, replace the CEO. They look for a company doing worse than its peers for a reason that can be fixed.",
+   "example": {
+    "prompt": "A group trades at $5,000m. Unit A earns $300m at a peer multiple of 12x, and unit B earns $400m at 6x.",
+    "steps": [
+     "Sum of the parts: 3,600 + 2,400 = $6,000m.",
+     "The $1,000m gap is the activist's pitch: split them.",
+     "The company will answer with separation costs, taxes and lost synergies."
+    ]
+   },
+   "check": {
+    "question": "You advise the company. What do you do before an activist turns up?",
+    "answer": "Do the activist's analysis yourself. Fix what's fair, explain the rest to big shareholders, and know your answer on cash and board seats."
+   }
+  }
+ ],
+ "why-banking": [
+  {
+   "title": "What they want to know",
+   "body": "The question is really \"will you still be here in month nine?\" A good answer shows how the interest started, what you did to test it, and why this job fits better than nearby ones such as consulting, asset management or corporate finance.\n\n- The spark: one specific moment, in a sentence or two.\n- The proof: a class, an internship, a deal you followed, people you spoke to.\n- The fit: what you'd do daily that you enjoy.\n- The link: why now, why here.",
+   "check": {
+    "question": "Why does \"I want to learn a lot\" fall flat on its own?",
+    "answer": "Everyone says it and it fits any job. Say what you want to learn and why banking teaches it faster."
+   }
+  },
+  {
+   "title": "Facing the downside",
+   "body": "You'll be asked about the hours. Don't pretend to love them. Say you know what they are, mention who told you or when you did something similar, and say what makes it worth it to you.\n\nMoney can be part of the answer if you're asked, but not the lead.",
+   "check": {
+    "question": "Draft your first sentence. Could another candidate say exactly the same thing?",
+    "answer": "If so, it isn't specific enough. Add the detail that only you have."
+   }
+  }
+ ],
+ "why-this-firm": [
+  {
+   "title": "The swap test",
+   "body": "Put a rival's name in your answer. If it still works, it isn't an answer. \"Great culture, strong deal flow, smart people\" fits every firm on the street.\n\nThree kinds of facts pass the test:\n\n- A deal the firm did, and what was interesting about how it was done.\n- Something a named person there told you.\n- How the firm is built: size of teams, what it doesn't do, where analysts go next.",
+   "check": {
+    "question": "You've found a deal to mention. What's the follow-up you must be ready for?",
+    "answer": "\"Tell me more about it.\" Know the price, the reason, the firm's role and one thing you'd question."
+   }
+  },
+  {
+   "title": "Connect it to you",
+   "body": "A fact alone sounds like homework. Follow each one with why it matters to you: \"small teams, and I did my best work in a group of four\" beats \"you have small teams\".\n\nPrepare two links per firm, and keep a page of notes from every call, with names.",
+   "check": {
+    "question": "You've never met anyone from the firm. What do you do this week?",
+    "answer": "Email two people, ideally from your school or group, and ask for fifteen minutes. Even one conversation gives you something nobody else has."
+   }
+  }
+ ],
+ "why-this-group": [
+  {
+   "title": "Show you've looked around",
+   "body": "For any group, know a trend, a deal and a company you can talk about for two minutes each. Then know how the work differs.\n\n- Industry groups: one sector, many kinds of deals, more pitching.\n- M&A: the process and the merger math, across sectors.\n- Leveraged finance and capital markets: markets move daily, faster and shorter projects.\n- Restructuring: legal detail, negotiation, heavy modeling.",
+   "check": {
+    "question": "Why is \"I'm open to anything\" risky?",
+    "answer": "It can sound like no research. Better: name a first choice with a reason, a second, and say you'd be glad to start in either."
+   }
+  },
+  {
+   "title": "Tie it to evidence",
+   "body": "Say what you've done that points this way: a course, a family business, a job, a sector you read about for fun. If you have none, start today, since reading one company's annual report gives you more than most candidates have.",
+   "check": {
+    "question": "You're interviewing with healthcare but studied history. What's your link?",
+    "answer": "Find a true one: an illness in the news you followed, a policy you wrote about, a hospital you worked near. If there's none, say what you've read lately and what caught you."
+   }
+  }
+ ],
+ "how-banks-work": [
+  {
+   "title": "Who does what",
+   "body": "Coverage bankers know an industry and its managers. Product bankers know a type of deal. On a live deal they work together: coverage brings the client, product runs the process.\n\n- Analyst: models, slides, data, making sure it's all right.\n- Associate: checks the work, plans it, deals with the client's team.\n- VP: runs the deal day to day.\n- Director and managing director: win the business and advise the client.",
+   "check": {
+    "question": "Name the two things an analyst can do that seniors value most.",
+    "answer": "Get the numbers right the first time, and say early when something is off or late."
+   }
+  },
+  {
+   "title": "One deal from start to finish",
+   "body": "",
+   "example": {
+    "prompt": "Pitch: the team shows a company its options and how the market would see each one.",
+    "steps": [
+     "Hired: a fee is agreed, mostly paid only if the deal closes.",
+     "Prepare: model, marketing documents, buyer list.",
+     "Run it: calls, bids, questions, meetings.",
+     "Sign and close: contract, fairness opinion, approvals, money moves."
+    ]
+   },
+   "check": {
+    "question": "Why are bankers paid mostly on success, and what problem does that create?",
+    "answer": "It ties their pay to getting a deal done. It can also tempt them to push for one that shouldn't happen, which is why boards ask for independent opinions."
+   }
+  }
+ ],
+ "offers-closing": [
+  {
+   "title": "Talking about other offers",
+   "body": "Be truthful, short and warm. Name the stage, not every detail, and say where this firm stands for you. If you have a deadline, tell them early. Firms can move faster for someone they want.\n\nNever invent an offer. The industry is small, and people check.",
+   "check": {
+    "question": "You're asked, \"If we made an offer today, would you take it?\" and you're not sure. What do you say?",
+    "answer": "Tell the truth with care: say how highly you rank them and what you'd need to know to decide. Don't say yes unless you mean it."
+   }
+  },
+  {
+   "title": "Good last questions",
+   "body": "Ask what only that person can tell you. Skip anything on the website, and leave pay for after the offer.\n\n- What did you get wrong in your first few months?\n- Which recent project taught you most, and why?\n- What do your best analysts do that others don't?\n\nThen thank them, and send a two-line note within a day that mentions something you talked about.",
+   "check": {
+    "question": "The interviewer answers your first question with \"it depends\". Then what?",
+    "answer": "Follow up on it: \"On what? What was it like for you?\" A real conversation beats getting through your list."
+   }
+  }
+ ],
+ "walk-me-through": [
+  {
+   "title": "Ninety seconds, one thread",
+   "body": "This is your story, not your resume read aloud. Choose one thread that explains how each step led to the next, and drop what doesn't fit.\n\n- Start: where you're from or what you study, in one line.\n- Two turning points: what happened, what you learned, what you did next.\n- Now: why this job is the natural next step.",
+   "example": {
+    "prompt": "\"I'm a ___ student at ___. I got interested in ___ when ___.\"",
+    "steps": [
+     "\"That led me to ___, where I ___ and found that ___.\"",
+     "\"I wanted more of ___, so I ___.\"",
+     "\"That's why I'm here: ___.\"",
+     "Fill in the blanks, say it aloud, and cut it until it fits in 90 seconds."
+    ]
+   },
+   "check": {
+    "question": "What should the last sentence do?",
+    "answer": "Land on this role, and leave an obvious question you'd love to answer."
+   }
+  },
+  {
+   "title": "Every line is fair game",
+   "body": "For each line on your resume, prepare two sentences: what you did and what changed because of it. Then prepare one more level of detail, since that's where interviewers go. If you can't defend a line, take it off.",
+   "check": {
+    "question": "Pick the weakest line on your resume. What would someone ask about it?",
+    "answer": "Whatever came to mind is the question to prepare first."
+   }
+  }
+ ],
+ "past-deals": [
+  {
+   "title": "The facts for each deal",
+   "body": "Write one page per deal you list, and know it cold.\n\n- The companies and what they do.\n- Size, multiple and how it was paid for.\n- Why it happened, from both sides.\n- What you did yourself.\n- What was hard, and what you'd do differently.",
+   "check": {
+    "question": "The interviewer says, \"I think they overpaid.\" What now?",
+    "answer": "Don't fold, and don't get defensive. Say what the price implied, what would have to go right, and where you come out."
+   }
+  },
+  {
+   "title": "Confidential work",
+   "body": "If the deal isn't public, don't name it, and don't give clues that identify it. Describe it in general terms: \"a mid-sized industrial company, sell-side, about $300m\". Interviewers sometimes push to see whether you'll slip. Holding the line is the right answer.",
+   "example": {
+    "prompt": "\"It hasn't been announced, so I can't name it.\"",
+    "steps": [
+     "\"I can tell you it was a sale process for a company in ___.\"",
+     "\"My part was ___, and what I learned was ___.\""
+    ]
+   },
+   "check": {
+    "question": "You only did small tasks on a big deal. How do you describe it?",
+    "answer": "Honestly. Say exactly what you did, then show that you understood the whole deal around it. Overstating falls apart on the second question."
+   }
+  }
+ ],
+ "background-gaps": [
+  {
+   "title": "Own it, then move on",
+   "body": "Low grades, a change of major, a gap year, a missing internship: the interviewer has already seen it. Say it plainly in one sentence, give the reason without blaming anyone, and spend the rest on proof that it's behind you.",
+   "example": {
+    "prompt": "The fact: \"My second-year grades were weak.\"",
+    "steps": [
+     "The reason, briefly and only if it helps.",
+     "The proof: what you changed and what happened after.",
+     "Then stop talking. Going on makes it sound bigger."
+    ]
+   },
+   "check": {
+    "question": "What counts as proof?",
+    "answer": "Something with a result: better grades in harder classes, a course you finished, a model you built, someone who'd vouch for you."
+   }
+  },
+  {
+   "title": "A different background is material",
+   "body": "If you didn't study finance, you know something others in the room don't. Say what it is and how it helps with clients. Then show that you've done the technical work, because the doubt in their mind is whether you can catch up.",
+   "check": {
+    "question": "You studied philosophy. Turn it into one useful sentence.",
+    "answer": "For example: it trained you to find the weak step in an argument, and that's what you do when you check a model's assumptions. Then back it up with a real case of yours."
+   }
+  }
+ ],
+ "leadership": [
+  {
+   "title": "A shape for the story",
+   "body": "Use four parts: the situation, what had to be done, what you did, and how it turned out. Most people spend too long on the first. Give it two sentences and put your time into the third.",
+   "example": {
+    "prompt": "Situation (10 seconds): who, where, what was at stake.",
+    "steps": [
+     "Task (10 seconds): what you were responsible for.",
+     "Action (60 seconds): three things you did, and why you chose them.",
+     "Result (15 seconds): what changed, with a number if you have one, and what you learned."
+    ]
+   },
+   "check": {
+    "question": "Which part do interviewers dig into?",
+    "answer": "The action. They'll ask why you did it that way and what others thought. Real stories survive that and borrowed ones don't."
+   }
+  },
+  {
+   "title": "Leading without a title",
+   "body": "Some of the best stories have no title in them: you saw something nobody owned, got people to agree, and it got done. Look for times when someone followed your idea though they didn't have to.",
+   "check": {
+    "question": "Think of a time people disagreed and you got them moving. What did you do that worked?",
+    "answer": "Write that down in one line. It's the heart of your leadership story."
+   }
+  }
+ ],
+ "teamwork": [
+  {
+   "title": "Conflict stories",
+   "body": "They aren't asking whether you've ever been annoyed. They want to know what you're like at 2 a.m. with a tired team. A good story shows you found out why the other person saw it differently, before you argued your side.\n\n- Pick a disagreement about the work, not about someone's personality.\n- Give the other side's view fairly. If they sound foolish, you look worse.\n- Finish with how you worked together afterward.",
+   "check": {
+    "question": "What if you turned out to be wrong?",
+    "answer": "It can be the better story. Say what changed your mind and what you do differently now."
+   }
+  },
+  {
+   "title": "\"I\" and \"we\"",
+   "body": "Too much \"I\" sounds like you take credit. Too much \"we\" hides what you did. Use \"we\" for the goal and the result, and \"I\" for your own steps.",
+   "example": {
+    "prompt": "Weak: \"We built the model and we presented it.\"",
+    "steps": [
+     "Better: \"I built the forecast, she did the comps, and we presented it together.\""
+    ]
+   },
+   "check": {
+    "question": "A teammate isn't doing their share. What's the first step?",
+    "answer": "Talk to them alone and ask what's going on. Offer a clear split of what's left. Go to someone senior only if that fails and the deadline is at risk."
+   }
+  }
+ ],
+ "pressure-priorities": [
+  {
+   "title": "Show the system",
+   "body": "\"I work well under pressure\" means nothing without a method. Describe one that you really use.\n\n- Write everything down, with deadlines.\n- Sort by what's due and what hurts most if it's late.\n- Ask when two things clash. Don't guess.\n- Tell people early if something will slip.\n- Do the work, then check it.",
+   "example": {
+    "prompt": "Two seniors both want something by 6 p.m. Each needs four hours. It's 2 p.m.",
+    "steps": [
+     "You can finish one. Say so now, not at 5:30.",
+     "Tell both what you have, and ask which goes first.",
+     "Offer something useful: a rough version, or a later time you can keep."
+    ]
+   },
+   "check": {
+    "question": "Why is telling people early so important in banking?",
+    "answer": "They can move a deadline or add a person at 2 p.m. At 6 p.m. they can only apologize to the client."
+   }
+  },
+  {
+   "title": "Choosing the story",
+   "body": "Pick a time with a real deadline and something to lose. Name the hours or dates. Include one thing you dropped or did less well on purpose, because choosing is what the question is about.",
+   "check": {
+    "question": "What did you decide not to do in your story?",
+    "answer": "If nothing, it's a story about working hard, not about priorities. Pick another."
+   }
+  }
+ ],
+ "initiative-achievements": [
+  {
+   "title": "Make the result visible",
+   "body": "\"I improved the process\" is forgettable. \"It took three days, and now it takes four hours\" isn't. Say what it was before, what you did, what it is now, and how you know.\n\nNo number? Use something that happened: it's still in use, they asked you to do it again, someone copied it.",
+   "check": {
+    "question": "You helped raise money for a club. Turn it into one strong line.",
+    "answer": "Before, after, your part: \"They'd raised about ___ a year. I ___, and we raised ___.\" Use your real figures."
+   }
+  },
+  {
+   "title": "Five stories, many questions",
+   "body": "You don't need fifty stories. Choose five strong ones and decide which questions each can answer.",
+   "example": {
+    "prompt": "Draw a grid: stories down the side, questions across the top.",
+    "steps": [
+     "Questions: leadership, conflict, failure, pressure, initiative, achievement.",
+     "Tick what each story could cover. Look for empty columns.",
+     "Practice opening the same story in two ways, for two different questions."
+    ]
+   },
+   "check": {
+    "question": "How do you know when a story is ready?",
+    "answer": "You can tell it in under two minutes without notes, and answer three follow-ups about it."
+   }
+  }
+ ],
+ "failure-feedback": [
+  {
+   "title": "A real failure",
+   "body": "\"I work too hard\" isn't a failure, and everyone in the room knows it. Pick something that went wrong because of a choice you made, where the damage is over.\n\n- What happened, in two sentences.\n- What you got wrong. Say \"I\".\n- What you did right away to limit the harm.\n- What you do differently now, with a later case where it worked.",
+   "check": {
+    "question": "What kind of failure should you avoid using?",
+    "answer": "Anything about honesty, or a careless mistake with no lesson. Also avoid ones where the fault was really someone else's."
+   }
+  },
+  {
+   "title": "Taking feedback",
+   "body": "They want to see that you can hear something unpleasant, not argue, and change. The best proof is a specific comment you got, what you did about it, and what that same person said later.",
+   "example": {
+    "prompt": "\"My manager told me ___.\"",
+    "steps": [
+     "\"At first I felt ___.\" This is fine to admit.",
+     "\"I started to ___.\"",
+     "\"Two months later, ___.\""
+    ]
+   },
+   "check": {
+    "question": "What feedback have you heard more than once?",
+    "answer": "That's the honest one to use, as long as you can show progress on it."
+   }
+  }
+ ],
+ "situational-ethics": [
+  {
+   "title": "Mistakes and honesty",
+   "body": "Most of these questions have the same answer: tell the right person quickly, with the facts and a suggested fix. The cost of a mistake grows by the hour while it's hidden.",
+   "example": {
+    "prompt": "You find an error in a model that went to the client an hour ago.",
+    "steps": [
+     "Check it: is it real, and does it change the conclusion?",
+     "Tell your associate at once. Don't fix it quietly.",
+     "Bring the corrected version and a list of what changed.",
+     "Let them decide how to tell the client."
+    ]
+   },
+   "check": {
+    "question": "What if your associate says to ignore it?",
+    "answer": "Ask why; you may be missing something. If it's material and they still want it hidden, take it to someone more senior or to compliance."
+   }
+  },
+  {
+   "title": "Too much work, or the wrong request",
+   "body": "For workload, say what you have, how long each takes, and ask what comes first. For something improper, such as a tip about a deal or changing a number to fit, say no politely and don't act on it. Then report it.",
+   "check": {
+    "question": "A friend asks if your firm is working on a deal with a certain company. It is. What do you say?",
+    "answer": "\"I can't talk about anything at work,\" and say it every time, whatever the company. If you only say it when it's true, you've told them."
+   }
+  }
+ ],
+ "strengths-weaknesses": [
+  {
+   "title": "Weakness",
+   "body": "Choose something true, not fatal, and in progress. \"I'm bad with numbers\" ends the interview. \"I'm a perfectionist\" ends their interest.\n\n- Name it plainly.\n- Give a short case where it cost you something.\n- Say what you do about it now.\n- Say how it's going, honestly.",
+   "check": {
+    "question": "Which is better for an analyst role: \"I hold on to work too long before showing it\" or \"I miss details\"?",
+    "answer": "The first. It's real and fixable. The second is the core of the job."
+   }
+  },
+  {
+   "title": "Strengths",
+   "body": "Pick two that the job needs and that people have noticed in you. Give each one short example. A claim without a case is just an adjective.\n\nTo find them, ask three people what they'd come to you for. Their words are usually better than yours.",
+   "check": {
+    "question": "Say your top strength without using \"hard-working\", \"detail-oriented\" or \"team player\". What's left?",
+    "answer": "A description of what you actually do, which is much easier to believe."
+   }
+  }
+ ],
+ "curveballs": [
+  {
+   "title": "What they're testing",
+   "body": "There's no hidden right answer to \"what kitchen tool would you be?\" They want to see whether you can think lightly, choose, and be good company. A pause is fine. Refusing to answer isn't.\n\n- Take a breath.\n- Pick one thing.\n- Give one reason, ideally true.\n- Stop.",
+   "check": {
+    "question": "\"What would you do with $10 million?\" What makes an answer good?",
+    "answer": "It's specific and sounds like you. It can include something sensible and something fun."
+   }
+  },
+  {
+   "title": "Your interests are real questions",
+   "body": "Anything on your resume can turn into ten minutes. If you list chess, know your last game. If you list travel, have a place and a story. Interviewers often remember this part when they compare candidates.",
+   "check": {
+    "question": "What have you read, watched or made in the last month that you'd enjoy explaining?",
+    "answer": "Have one ready, and the reason you liked it. \"I've been too busy\" is the answer to avoid."
+   }
+  }
+ ],
+ "market-views": [
+  {
+   "title": "Know where things stand",
+   "body": "The morning of the interview, write down five levels and how each has moved in the last month and year: the 10-year government yield, the central bank's rate, a main stock index, oil, and a credit spread. Never quote a level from memory or an old guide. Check market levels that day.",
+   "check": {
+    "question": "You're asked for the 10-year yield and you've forgotten. What do you say?",
+    "answer": "Give an honest range and say you'd check. A confident wrong number is far worse."
+   }
+  },
+  {
+   "title": "Holding a view",
+   "body": "A view has three parts: what you think will happen, why, and what would prove you wrong. Two linked facts are enough. It doesn't have to be clever, but it has to be yours.",
+   "example": {
+    "prompt": "\"I think ___ will ___ over the next year.\"",
+    "steps": [
+     "\"First, because ___. Second, because ___.\"",
+     "\"The main risk is ___. If I saw ___, I'd change my mind.\"",
+     "Practice by writing one each week and looking back at it a month later."
+    ]
+   },
+   "check": {
+    "question": "The interviewer disagrees strongly. What are they checking?",
+    "answer": "Whether you can defend your reasoning calmly, take a good point on board, and not swing to their side just to please them."
+   }
+  }
+ ],
+ "deals-pitches": [
+  {
+   "title": "Pitching a stock",
+   "body": "Keep it to two minutes and lead with the answer. Pick a company you can explain to a friend, not the most famous one.\n\n- What it does, in one line.\n- Your call: buy or sell, and the return you expect.\n- Why the market is wrong: two reasons, with numbers.\n- Valuation: multiple now, what it should be, and why.\n- Catalyst: what makes others notice, and when.\n- Risk: what could go wrong, and why you can live with it.",
+   "example": {
+    "prompt": "A stock trades at $40 on EPS of $2.50, which is 16x. You expect EPS of $3.20 in two years, and peers trade at 18x.",
+    "steps": [
+     "Target: 3.20 x 18 = $57.60.",
+     "Upside: 44% over two years, about 20% a year.",
+     "If you're wrong: EPS stays flat and the multiple drops to 13x, so $32.50, down 19%."
+    ]
+   },
+   "check": {
+    "question": "What is the most common hole in student pitches?",
+    "answer": "No reason why the market has missed it. \"It's a great company\" is already in the price."
+   }
+  },
+  {
+   "title": "Discussing a deal",
+   "body": "Prepare one that's recent and in the right sector. Know who, how much, what multiple, how it was paid for, why, and how both share prices reacted. Then have an opinion.",
+   "check": {
+    "question": "The buyer's stock fell 8% on the news. Give two readings of that.",
+    "answer": "Investors think it overpaid or can't handle the integration. Or, in a stock deal, merger funds are shorting the buyer as part of a trade, which says little about quality."
+   }
+  }
+ ],
+ "mental-math": [
+  {
+   "title": "Break it into easy pieces",
+   "body": "Nobody expects speed records. They want a clean method, said aloud.\n\n- Round, then correct: 49 x 16 = 50 x 16 - 16 = 784.\n- Split: 17 x 24 = 17 x 20 + 17 x 4 = 340 + 68 = 408.\n- Difference of squares: 23 x 17 = 20^2 - 3^2 = 391.\n- Percentages flip: 16% of 25 is 25% of 16, which is 4.\n- Dividing by 5: double it and divide by 10.",
+   "example": {
+    "prompt": "What is 35% of 240?",
+    "steps": [
+     "10% is 24, so 30% is 72.",
+     "5% is 12.",
+     "Total: 84."
+    ]
+   },
+   "check": {
+    "question": "What is 7 / 8 as a percentage, and 5 / 6?",
+    "answer": "87.5% and 83.3%. Know the common fractions, up to twelfths if you can."
+   }
+  },
+  {
+   "title": "Rates and speeds",
+   "body": "When people or pipes work together, add how much each does per hour. When something travels at two speeds, use total distance over total time, not the average of the two speeds.",
+   "example": {
+    "prompt": "One person paints a room in 3 hours, another in 6.",
+    "steps": [
+     "Per hour: 1/3 + 1/6 = 1/2.",
+     "Together: 2 hours.",
+     "Drive 60 miles at 30 mph and back at 60 mph: 120 miles in 3 hours = 40 mph, not 45."
+    ]
+   },
+   "check": {
+    "question": "A tank fills in 4 hours and drains in 12. Both are open. How long to fill it?",
+    "answer": "1/4 - 1/12 = 1/6 an hour, so 6 hours."
+   }
+  }
+ ],
+ "probability": [
+  {
+   "title": "Count, or flip the question",
+   "body": "For small problems, list the outcomes. For \"at least one\", work out the chance of none and subtract from 1. Multiply chances only when one event doesn't affect the other.",
+   "example": {
+    "prompt": "Three dice are rolled. What's the chance of at least one six?",
+    "steps": [
+     "No six on one die: 5/6.",
+     "None on three: 125 / 216 = 58%.",
+     "At least one: 42%."
+    ]
+   },
+   "check": {
+    "question": "Two cards are drawn from a full deck. What's the chance that both are hearts?",
+    "answer": "13/52 x 12/51 = 1/17, about 5.9%. The second draw depends on the first."
+   }
+  },
+  {
+   "title": "Expected value and new information",
+   "body": "Expected value is the average if you could play many times. It isn't the whole decision: a good bet you can't afford to lose is a bad bet.\n\nWhen you learn something new, rethink the chances using only the cases that still fit.",
+   "example": {
+    "prompt": "Flip a coin: heads pays $10, tails pays $2. After the first flip you may flip once more, but then you must keep the second result.",
+    "steps": [
+     "A second flip is worth (10 + 2) / 2 = $6 on average.",
+     "So keep heads, and flip again after tails.",
+     "Value: half the time $10, half the time $6, so $8."
+    ]
+   },
+   "check": {
+    "question": "A test is 99% accurate for a condition that 1 in 1,000 people have. You test positive. Is it likely that you have it?",
+    "answer": "No. Of 1,000 people, about 1 true positive and 10 false ones, so about 9%."
+   }
+  }
+ ],
+ "riddles": [
+  {
+   "title": "Think where they can hear you",
+   "body": "A riddle is a small version of the job: an unclear problem, and someone watching how you start. Say what you know, say what you're trying, and don't go quiet.\n\n- Restate it, and ask about anything vague.\n- Try a tiny version: two coins and not nine.\n- Look for what stays the same, or work back from the end.\n- If you're stuck, say what you've ruled out.",
+   "example": {
+    "prompt": "Nine coins look alike and one is heavier. How many weighings on a balance?",
+    "steps": [
+     "Start small: with three coins, one weighing does it. Weigh two; if they balance, it's the third.",
+     "So split nine into three groups of three and weigh two groups. That finds the group.",
+     "One more weighing finds the coin. Two in total."
+    ]
+   },
+   "check": {
+    "question": "How many weighings for 27 coins?",
+    "answer": "Three. Each weighing cuts the number by a factor of three."
+   }
+  },
+  {
+   "title": "If you've heard it before",
+   "body": "Say so. Interviewers often know, and pretending to discover the answer looks worse than telling them. They'll give you another one or ask you to explain it.",
+   "check": {
+    "question": "You get an answer that seems wrong. What do you do?",
+    "answer": "Say it seems off, then check it against a simple case out loud. Catching your own mistake scores well."
+   }
+  }
+ ],
+ "market-sizing": [
+  {
+   "title": "Structure before numbers",
+   "body": "Write the chain first, get a nod, then fill it in with round numbers you can defend. Choose the side that's easier: demand (who buys, how often, at what price) or supply (how many shops, how much each sells).",
+   "example": {
+    "prompt": "How much is spent on haircuts in a city of 1 million people?",
+    "steps": [
+     "Half the people go every 5 weeks: 500,000 x 10 a year = 5m cuts at $30 = $150m.",
+     "The other half go every 3 months: 500,000 x 4 = 2m cuts at $60 = $120m.",
+     "Total: about $270m a year."
+    ]
+   },
+   "check": {
+    "question": "How would you check that from the supply side?",
+    "answer": "7m cuts a year. A hairdresser doing 8 a day for 250 days does 2,000. That needs 3,500 hairdressers, or 1 for about 290 people. Plausible."
+   }
+  },
+  {
+   "title": "Business cases",
+   "body": "For \"should we do this?\", start with what success looks like, then split profit into revenue and cost, and each of those again. Say which part matters most and why you're starting there.",
+   "example": {
+    "prompt": "A cafe wants to open two hours earlier. It would cost $90 a day in wages.",
+    "steps": [
+     "It earns about $3 on each customer after ingredients.",
+     "Break-even: 30 customers.",
+     "So the question becomes: do 30 new people pass by between 5 and 7 a.m.? Go and count them."
+    ]
+   },
+   "check": {
+    "question": "Some of those 30 would have come later anyway. How does that change it?",
+    "answer": "Only new customers count. If a third just come earlier, it needs 45 early customers to break even."
+   }
+  }
+ ]
+}

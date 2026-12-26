@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { auth } from '@/auth'
 import { ProblemSet } from '@/components/courses/ProblemSet'
+import { MyVersion } from '@/components/lessons/MyVersion'
+import { NotesPanel } from '@/components/lessons/NotesPanel'
 import { loadProblemSet } from '@/lib/courses/load'
 
 export const metadata: Metadata = { title: 'Problem set', robots: { index: false, follow: false } }
@@ -30,7 +32,10 @@ export default async function ProblemsPage({ params }: { params: Promise<{ id: s
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {lesson ? lesson.courseTitle : 'Back to the set'}
         </Link>
-        {lesson && <Link href={`/sets/${set.id}`} className="hover:text-foreground">Flashcards, quiz and games for this lesson</Link>}
+        <span className="flex gap-4">
+          {page.sections > 0 && <Link href={`/sets/${set.id}/learn`} className="hover:text-foreground">Lesson</Link>}
+          {lesson && <Link href={`/sets/${set.id}`} className="hover:text-foreground">Flashcards and quiz</Link>}
+        </span>
       </div>
 
       <header className="mb-6">
@@ -54,16 +59,25 @@ export default async function ProblemsPage({ params }: { params: Promise<{ id: s
         </section>
       )}
 
-      {problems.length === 0 ? (
-        <p className="py-10 text-sm text-muted-foreground">This set has no cards yet.</p>
-      ) : (
-        <ProblemSet problems={problems} signedIn={viewerId !== null} isOwner={page.isOwner} setId={set.id} />
+      {viewerId && (
+        <details className="mb-6 rounded-xl border border-border px-5 py-3 print:hidden" open={page.note !== '' || undefined}>
+          <summary className="cursor-pointer text-sm font-medium">{page.note ? 'Your notes' : 'Take notes'}</summary>
+          <NotesPanel setId={set.id} initial={page.note} rows={6} className="mt-3" />
+        </details>
       )}
+
+      {problems.length === 0 ? (
+        <p className="py-10 text-sm text-muted-foreground">{page.leftOut.length > 0 ? 'You have left out every problem here.' : 'This set has no cards yet.'}</p>
+      ) : (
+        <ProblemSet problems={problems} signedIn={viewerId !== null} isOwner={page.isOwner} setId={set.id} customize={viewerId !== null} />
+      )}
+
+      {viewerId && <MyVersion setId={set.id} leftOut={page.leftOut} />}
 
       {lesson && (
         <nav aria-label="Lessons" className="flex justify-between gap-4 border-t border-border pt-5 text-sm print:hidden">
-          {lesson.prev ? <Link href={`/sets/${lesson.prev.setId}/problems`} className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{lesson.prev.title}</Link> : <span />}
-          {lesson.next && <Link href={`/sets/${lesson.next.setId}/problems`} className="inline-flex items-center gap-1.5 text-right font-semibold text-primary hover:underline underline-offset-4">Next: {lesson.next.title}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>}
+          {lesson.prev ? <Link href={`/sets/${lesson.prev.setId}/learn`} className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{lesson.prev.title}</Link> : <span />}
+          {lesson.next && <Link href={`/sets/${lesson.next.setId}/learn`} className="inline-flex items-center gap-1.5 text-right font-semibold text-primary hover:underline underline-offset-4">Next: {lesson.next.title}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>}
         </nav>
       )}
     </article>

@@ -82,6 +82,7 @@ const h = vi.hoisted(() => {
     categories: [] as CategoryRow[],
     assignments: [] as AssignmentRow[],
     kltNodes: [] as NodeRow[],
+    lessonSections: [] as Record<string, unknown>[],
     users: [{ id: 'alice', handle: 'alice' }, { id: 'bob', handle: null }] as {
       id: string
       handle: string | null
@@ -119,6 +120,7 @@ const h = vi.hoisted(() => {
                 .map((a) => ({ categoryId: a.categoryId })),
             })),
           kltNodes: state.kltNodes.filter((n) => n.setId === s.id),
+          lessonSections: state.lessonSections.filter((n) => n.setId === s.id),
           categories: state.categories.filter((c) => c.setId === s.id),
         }
       }),
@@ -220,6 +222,9 @@ const h = vi.hoisted(() => {
         // than an accident of a fake that happens to preserve order.
         return [...rows].reverse().map((r) => ({ id: r.id, storageKey: r.storageKey }))
       }),
+    },
+    lessonSection: {
+      createMany: vi.fn(async ({ data }: { data: Record<string, unknown>[] }) => { state.lessonSections.push(...data) }),
     },
     setKltNode: {
       createMany: vi.fn(async ({ data }: never) => {
@@ -408,6 +413,15 @@ describe('forkSet', () => {
     const nodes = h.state.kltNodes.filter((n) => n.setId === forkId)
     expect(nodes).toHaveLength(1)
     expect(nodes[0]).toMatchObject({ kltId: 'klt1', depth: 0, color: 'violet' })
+  })
+
+  it('copies the lesson', async () => {
+    h.state.lessonSections = [{ id: 'ls1', setId: 'src', position: 0, title: 'One', body: 'Text', example: null, checkQuestion: null, checkAnswer: null }]
+    await forkSet('src')
+    const copied = h.state.lessonSections.filter((n) => n.setId === forkOf('bob').id)
+    expect(copied).toMatchObject([{ position: 0, title: 'One', body: 'Text' }])
+    expect(copied[0].id).toBeUndefined()
+    h.state.lessonSections = []
   })
 
   it('refuses a private set belonging to someone else', async () => {

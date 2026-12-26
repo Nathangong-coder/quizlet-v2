@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import type { Prisma, PrismaClient } from '@prisma/client'
 import { CATEGORY_PALETTE, normalizeCategoryName } from '@/lib/cards/categories'
+import { fromRow, type LessonsFile } from '@/lib/lessons/sections'
+import { sectionsHash, writeSections } from '@/lib/lessons/write'
 import type { SetVisibility } from '@/lib/sets/visibility'
 import type { BankFile, BankRef } from './bank'
 import { rewriteCardSide } from './card-text'
@@ -16,6 +18,8 @@ export interface ImportOptions {
   userId: string
   bank: BankFile
   curriculum: Curriculum
+  /** Teaching text by lesson key. Left out: no lesson text is touched. */
+  lessons?: LessonsFile
   coreOnly?: boolean
   dryRun?: boolean
   /** For sets this run creates. Sets that exist keep whatever the owner chose. */
@@ -33,6 +37,10 @@ export interface ImportReport {
   moved: number
   /** Questions whose newer bank answer was NOT applied over the owner's. */
   keptAnswers: string[]
+  /** Lessons whose teaching text was written or replaced. */
+  taught: number
+  /** Lessons whose newer text was NOT applied over the owner's edits. */
+  keptLessons: string[]
 }
 
 const CHUNK = 500
@@ -53,7 +61,12 @@ export function selectQuestions(bank: BankFile, coreOnly: boolean) {
   return coreOnly ? bank.questions.filter((q) => q.core) : bank.questions
 }
 
-function report(courseId: string | null, lessons: PlannedLesson[], plan: ImportPlan): ImportReport {
+interface TextPlan {
+  write: { key: string; hash: string }[]
+  kept: string[]
+}
+
+function report(courseId: string | null, lessons: PlannedLesson[], plan: ImportPlan, text: TextPlan): ImportReport {
   return {
     courseId,
     lessons: lessons.length,
@@ -64,6 +77,8 @@ function report(courseId: string | null, lessons: PlannedLesson[], plan: ImportP
     restored: plan.changes.filter((c) => c.restore).length,
     moved: plan.changes.filter((c) => c.move && !c.restore).length,
     keptAnswers: plan.changes.filter((c) => c.keptAnswer).map((c) => c.externalId),
+    taught: text.write.length,
+    keptLessons: text.kept,
   }
 }
 
@@ -75,7 +90,7 @@ export async function importCourse(prisma: PrismaClient, opts: ImportOptions): P
   const course = await prisma.course.findUnique({
     where: { userId_key: { userId, key: curriculum.key } },
     include: {
-      lessons: { include: { set: { select: { visibility: true } } } },
+      lessons: { include: { set: { select: { visibility: true, lessonSections: { orderBy: { position: 'asc' } } } } } },
       cardSources: { include: { card: { select: { setId: true, term: true, definition: true } } } },
     },
   })
@@ -113,7 +128,22 @@ export async function importCourse(prisma: PrismaClient, opts: ImportOptions): P
   for (const l of newLessons) setIdByLesson.set(l.key, randomUUID())
 
   const plan = planImport({ lessons, existing, setIdByLesson, archiveMissing: !coreOnly })
-  if (opts.dryRun) return report(course?.id ?? null, lessons, plan)
+
+  // The same rule as an answer: text that still matches the last import follows
+  // the file, and text the owner has changed is theirs.
+  const text: TextPlan = { write: [], kept: [] }
+  const rowByKey = new Map((course?.lessons ?? []).map((l) => [l.key, l]))
+  for (const l of lessons) {
+    const next = opts.lessons?.[l.key]
+    if (!next) continue
+    const hash = sectionsHash(next)
+    const old = rowByKey.get(l.key)
+    const live = old?.set.lessonSections.map(fromRow) ?? []
+    const untouched = old?.sectionsHash ? sectionsHash(live) === old.sectionsHash : live.length === 0
+    if (!untouched) { if (hash !== old!.sectionsHash) text.kept.push(l.title) }
+    else if (hash !== old?.sectionsHash) text.write.push({ key: l.key, hash })
+  }
+  if (opts.dryRun) return report(course?.id ?? null, lessons, plan, text)
 
   // A new lesson joins the course on the same terms as the rest of it, but
   // only if the rest agree; otherwise private.
@@ -164,6 +194,14 @@ export async function importCourse(prisma: PrismaClient, opts: ImportOptions): P
         const next = lessonRow(l)
         const same = (Object.keys(next) as (keyof typeof next)[]).every((k) => JSON.stringify(next[k]) === JSON.stringify(old[k]))
         if (!same) await tx.courseLesson.update({ where: { id: old.id }, data: next })
+      }
+
+      // --- teaching text -------------------------------------------------
+      for (const { key, hash } of text.write) {
+        // Matched by title, so a reworded section keeps who has read it.
+        const ids = new Map(rowByKey.get(key)?.set.lessonSections.map((s) => [s.title, s.id]))
+        await writeSections(tx, setIdByLesson.get(key)!, opts.lessons![key].map((s) => ({ ...s, id: ids.get(s.title) })))
+        await tx.courseLesson.update({ where: { courseId_key: { courseId: id, key } }, data: { sectionsHash: hash } })
       }
 
       // --- cards ---------------------------------------------------------
@@ -247,7 +285,7 @@ export async function importCourse(prisma: PrismaClient, opts: ImportOptions): P
     { maxWait: 30_000, timeout: 600_000 },
   )
 
-  return report(courseId, lessons, plan)
+  return report(courseId, lessons, plan, text)
 }
 
 /** Bank tags become the set's categories, so the existing category filters in

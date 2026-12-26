@@ -39,6 +39,8 @@ export interface StudyNoteRow {
   body: string
   analysis: StudyNoteStoredAnalysis | null
   analyzedAt: Date | null
+  /** The set these were taken beside, if any. */
+  setId: string | null
   createdAt: Date
   updatedAt: Date
 }
@@ -78,6 +80,7 @@ function toRow(row: {
   body: string
   analysis: unknown
   analyzedAt: Date | null
+  setId: string | null
   createdAt: Date
   updatedAt: Date
 }): StudyNoteRow {
@@ -90,6 +93,7 @@ const noteSelect = {
   body: true,
   analysis: true,
   analyzedAt: true,
+  setId: true,
   createdAt: true,
   updatedAt: true,
 } as const

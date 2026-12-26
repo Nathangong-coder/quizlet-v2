@@ -1,3 +1,4 @@
+import { cardsForMe, lessonsForMe } from '@/lib/lessons/mine'
 import { composeSetWhere, readableSetWhere } from '@/lib/sets/visibility'
 import { BankNoteSchema, stripGuideLabel, type BankNote, type BankRef } from './bank'
 import { askedAt, facet, matchesPractice, pickPractice, type LastResult, type PracticeFilters, type PracticeRow, type Problem } from './problems'
@@ -5,7 +6,8 @@ import { askedAt, facet, matchesPractice, pickPractice, type LastResult, type Pr
 /**
  * Reads for the course pages. A course has no visibility of its own: a lesson
  * appears to exactly the people who can read its set, and a course appears to
- * whoever can read at least one lesson.
+ * whoever can read at least one lesson. Totals count only what this learner has
+ * kept: lessons and cards they left out are out of the numbers too.
  */
 
 export interface Tally {
@@ -24,6 +26,10 @@ export interface CourseSummary extends Tally {
 }
 
 export interface CourseLessonRow extends Tally {
+  id: string
+  leftOut: boolean
+  sections: number
+  sectionsRead: number
   setId: string
   title: string
   keyIdeas: string[]
@@ -57,9 +63,9 @@ export function lastResult(p: { lastSeenAt: Date | null; reps: number } | undefi
 async function tallies(viewerId: string, setIds: string[]): Promise<Map<string, Tally>> {
   const { prisma } = await import('@/lib/db')
   const [counts, progress] = await Promise.all([
-    prisma.card.groupBy({ by: ['setId'], where: { setId: { in: setIds } }, _count: { _all: true } }),
+    prisma.card.groupBy({ by: ['setId'], where: { setId: { in: setIds }, ...cardsForMe(viewerId) }, _count: { _all: true } }),
     prisma.cardProgress.findMany({
-      where: { userId: viewerId, lastSeenAt: { not: null }, card: { setId: { in: setIds } } },
+      where: { userId: viewerId, lastSeenAt: { not: null }, card: { setId: { in: setIds }, ...cardsForMe(viewerId) } },
       select: { lastSeenAt: true, reps: true, card: { select: { setId: true } } },
     }),
   ])
@@ -85,7 +91,7 @@ export async function loadCourses(viewerId: string): Promise<CourseSummary[]> {
   const courses = await prisma.course.findMany({
     where: { lessons: { some: { set: readable } } },
     orderBy: { createdAt: 'asc' },
-    select: { id: true, title: true, description: true, userId: true, lessons: { where: { set: readable }, select: { setId: true } } },
+    select: { id: true, title: true, description: true, userId: true, lessons: { where: { set: readable, ...lessonsForMe(viewerId) }, select: { setId: true } } },
   })
   const bySet = await tallies(viewerId, courses.flatMap((c) => c.lessons.map((l) => l.setId)))
   return courses.map((c) => {
@@ -99,22 +105,33 @@ export async function loadCourse(viewerId: string, courseId: string): Promise<Co
   const readable = readableSetWhere(viewerId)
   const course = await prisma.course.findFirst({
     where: { id: courseId, lessons: { some: { set: readable } } },
-    include: { lessons: { where: { set: readable }, orderBy: { position: 'asc' }, include: { set: { select: { visibility: true } } } } },
+    include: { lessons: { where: { set: readable }, orderBy: { position: 'asc' }, include: { set: { select: { visibility: true } }, leftOutBy: { where: { userId: viewerId }, select: { userId: true } } } } },
   })
   if (!course) return null
   const setIds = course.lessons.map((l) => l.setId)
-  const [bySet, reviewed] = await Promise.all([
+  const [bySet, sections, reads, reviewed] = await Promise.all([
     tallies(viewerId, setIds),
+    prisma.lessonSection.groupBy({ by: ['setId'], where: { setId: { in: setIds } }, _count: { _all: true } }),
+    prisma.lessonSection.groupBy({ by: ['setId'], where: { setId: { in: setIds }, reads: { some: { userId: viewerId } } }, _count: { _all: true } }),
     prisma.cardSource.count({ where: { courseId, archivedAt: null, reviewedAt: { not: null }, card: { setId: { in: setIds } } } }),
   ])
+
+  const countBySet = (rows: { setId: string; _count: { _all: number } }[]) => new Map(rows.map((r) => [r.setId, r._count._all]))
+  const sectionsBySet = countBySet(sections)
+  const readsBySet = countBySet(reads)
 
   const modules: CourseModule[] = []
   for (const l of course.lessons) {
     const tally = bySet.get(l.setId)
-    if (!tally) continue // every card has been removed
+    // Nothing to study: no cards left, and nothing to read.
+    if (!tally && !sectionsBySet.has(l.setId)) continue
     let m = modules.find((x) => x.key === l.moduleKey)
     if (!m) modules.push((m = { key: l.moduleKey, title: l.moduleTitle, summary: l.moduleSummary, lessons: [] }))
-    m.lessons.push({ setId: l.setId, title: l.title, keyIdeas: l.keyIdeas, ...tally })
+    m.lessons.push({
+      id: l.id, setId: l.setId, title: l.title, keyIdeas: l.keyIdeas, leftOut: l.leftOutBy.length > 0,
+      sections: sectionsBySet.get(l.setId) ?? 0, sectionsRead: readsBySet.get(l.setId) ?? 0,
+      ...(tally ?? ZERO),
+    })
   }
   const visibilities = new Set(course.lessons.map((l) => l.set.visibility))
   const notes = BankNoteSchema.array().safeParse(course.notes ?? [])
@@ -127,12 +144,12 @@ export async function loadCourse(viewerId: string, courseId: string): Promise<Co
     modules,
     notes: notes.success ? notes.data : [],
     reviewed,
-    ...sum(modules.flatMap((m) => m.lessons)),
+    ...sum(modules.flatMap((m) => m.lessons).filter((l) => !l.leftOut)),
   }
 }
 
 /** Everything a problem needs, for cards the caller has already scoped. */
-async function loadProblems(viewerId: string | null, where: Record<string, unknown>): Promise<Problem[]> {
+export async function loadProblems(viewerId: string | null, where: Record<string, unknown>): Promise<Problem[]> {
   const { prisma } = await import('@/lib/db')
   const cards = await prisma.card.findMany({
     where,
@@ -142,6 +159,7 @@ async function loadProblems(viewerId: string | null, where: Record<string, unkno
       contentBlocks: { where: { assetId: { not: null } }, orderBy: { position: 'asc' }, select: { side: true, type: true, assetId: true, text: true } },
       progress: { where: { userId: viewerId ?? '' }, select: { lastSeenAt: true, reps: true } },
       responses: { where: { userId: viewerId ?? '' }, select: { body: true } },
+      learnerCard: { select: { userId: true } },
     },
   })
   const parents = await loadParents(cards.map((c) => c.source).filter((s) => s !== null))
@@ -170,6 +188,7 @@ async function loadProblems(viewerId: string | null, where: Record<string, unkno
     otherWordings: c.source?.variants ?? [],
     last: lastResult(c.progress[0]),
     response: c.responses[0]?.body ?? '',
+    mine: viewerId !== null && c.learnerCard?.userId === viewerId,
   }))
 }
 
@@ -206,39 +225,74 @@ export async function loadParentQuestions(setId: string): Promise<Record<string,
 
 export interface LessonLink { setId: string; title: string }
 
+export interface LessonNav {
+  courseId: string
+  courseTitle: string
+  moduleTitle: string
+  title: string
+  keyIdeas: string[]
+  prev: LessonLink | null
+  next: LessonLink | null
+}
+
+/** Where a set sits in its course, or null when it is not a lesson. The caller
+ *  has already checked that this viewer can read the set. */
+export async function loadLessonNav(viewerId: string | null, setId: string): Promise<LessonNav | null> {
+  const { prisma } = await import('@/lib/db')
+  const l = await prisma.courseLesson.findUnique({ where: { setId }, include: { course: { select: { id: true, title: true } } } })
+  if (!l) return null
+  const beside = (dir: 'next' | 'prev') =>
+    prisma.courseLesson.findFirst({
+      where: {
+        courseId: l.courseId,
+        position: dir === 'next' ? { gt: l.position } : { lt: l.position },
+        set: { AND: [readableSetWhere(viewerId), { cards: { some: {} } }] },
+        ...lessonsForMe(viewerId),
+      },
+      orderBy: { position: dir === 'next' ? 'asc' : 'desc' },
+      select: { setId: true, title: true },
+    })
+  const [prev, next] = await Promise.all([beside('prev'), beside('next')])
+  return { courseId: l.course.id, courseTitle: l.course.title, moduleTitle: l.moduleTitle, title: l.title, keyIdeas: l.keyIdeas, prev, next }
+}
+
 export interface ProblemSetPage {
   set: { id: string; title: string; description: string | null }
   isOwner: boolean
+  /** The set's cards this learner has kept, then the ones they added. */
   problems: Problem[]
-  lesson: { courseId: string; courseTitle: string; moduleTitle: string; title: string; keyIdeas: string[]; prev: LessonLink | null; next: LessonLink | null } | null
+  leftOut: { cardId: string; question: string }[]
+  sections: number
+  note: string
+  lesson: LessonNav | null
 }
 
 export async function loadProblemSet(viewerId: string | null, setId: string): Promise<ProblemSetPage | null> {
   const { prisma } = await import('@/lib/db')
   const set = await prisma.set.findFirst({
     where: composeSetWhere(viewerId, { id: setId }),
-    select: { id: true, title: true, description: true, userId: true, courseLesson: { include: { course: { select: { id: true, title: true } } } } },
+    select: {
+      id: true, title: true, description: true, userId: true,
+      _count: { select: { lessonSections: true } },
+      notes: { where: { userId: viewerId ?? '' }, select: { body: true } },
+      cards: { where: { leftOutBy: { some: { userId: viewerId ?? '' } } }, orderBy: { position: 'asc' }, select: { id: true, term: true } },
+    },
   })
   if (!set) return null
-  const l = set.courseLesson
-  const beside = (dir: 'next' | 'prev') =>
-    l
-      ? prisma.courseLesson.findFirst({
-          where: {
-            courseId: l.courseId,
-            position: dir === 'next' ? { gt: l.position } : { lt: l.position },
-            set: { AND: [readableSetWhere(viewerId), { cards: { some: {} } }] },
-          },
-          orderBy: { position: dir === 'next' ? 'asc' : 'desc' },
-          select: { setId: true, title: true },
-        })
-      : Promise.resolve(null)
-  const [problems, prev, next] = await Promise.all([loadProblems(viewerId, { setId }), beside('prev'), beside('next')])
+  const [problems, mine, lesson] = await Promise.all([
+    loadProblems(viewerId, { setId, ...cardsForMe(viewerId) }),
+    // Both ends checked: the row is theirs and so is the set the card is in.
+    viewerId ? loadProblems(viewerId, { learnerCard: { is: { userId: viewerId, besideId: setId } }, set: { userId: viewerId } }) : Promise.resolve([]),
+    loadLessonNav(viewerId, setId),
+  ])
   return {
     set: { id: set.id, title: set.title, description: set.description },
     isOwner: viewerId !== null && set.userId === viewerId,
-    problems,
-    lesson: l && { courseId: l.course.id, courseTitle: l.course.title, moduleTitle: l.moduleTitle, title: l.title, keyIdeas: l.keyIdeas, prev, next },
+    problems: [...problems, ...mine],
+    leftOut: set.cards.map((c) => ({ cardId: c.id, question: c.term })),
+    sections: set._count.lessonSections,
+    note: set.notes[0]?.body ?? '',
+    lesson,
   }
 }
 
@@ -259,7 +313,7 @@ export async function loadPractice(viewerId: string, courseId: string, filters: 
   })
   if (!course) return null
   const sources = await prisma.cardSource.findMany({
-    where: { courseId, archivedAt: null, card: { set: readable } },
+    where: { courseId, archivedAt: null, card: { ...cardsForMe(viewerId), set: { AND: [readable, { courseLesson: { is: lessonsForMe(viewerId) } }] } } },
     select: {
       cardId: true, externalId: true, parentExternalId: true, topic: true, difficulty: true, questionType: true, banks: true, core: true,
       card: { select: { progress: { where: { userId: viewerId }, select: { lastSeenAt: true, reps: true } } } },

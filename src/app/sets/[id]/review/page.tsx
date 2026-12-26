@@ -6,6 +6,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { ReviewMode } from '@/components/review/ReviewMode'
 import { cn } from '@/lib/utils'
 import { loadParentQuestions } from '@/lib/courses/load'
+import { cardsForMe } from '@/lib/lessons/mine'
 import { readableSetWhere } from '@/lib/sets/visibility'
 import { normalizeTextMarks } from '@/lib/cards/content'
 import { nowMs, type ReviewCardInput } from '@/lib/review/setup'
@@ -30,6 +31,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
     include: {
       categories: { orderBy: { name: 'asc' } },
       cards: {
+        where: cardsForMe(session.user.id),
         orderBy: { position: 'asc' },
         include: {
           progress: { where: { userId: session.user.id } },
