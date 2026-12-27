@@ -287,6 +287,7 @@ export default function ReviewSession({ cards, setId, setup = DEFAULT_REVIEW_SET
           )}
         >
           <p className="label">{showing}</p>
+          {card.partOf && showing === 'term' && <p className="max-w-prose text-xs text-muted-foreground">Sub-question of: {card.partOf}</p>}
           {blocks.length > 0 ? (
             <div className="space-y-2">
               {blocks.map((block, i) => (
@@ -294,7 +295,7 @@ export default function ReviewSession({ cards, setId, setup = DEFAULT_REVIEW_SET
               ))}
             </div>
           ) : (
-            <p className={cn('mx-auto max-w-prose', showing === 'term' ? 'text-xl font-semibold' : 'text-base')}>{showing === 'term' ? card.term : card.definition}</p>
+            <p className={cn('mx-auto max-w-prose whitespace-pre-line', showing === 'term' ? 'text-xl font-semibold' : 'text-base')}>{showing === 'term' ? card.term : card.definition}</p>
           )}
           {!flipped && <p className="text-xs text-muted-foreground">tap or press space to reveal</p>}
         </button>

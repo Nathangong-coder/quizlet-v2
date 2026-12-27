@@ -6,7 +6,7 @@
  * be provable without mounting a component or faking `usePathname`.
  *
  * SHAPE (owner, 2026-09-14, after Quizlet's rail): one section of Home ·
- * Notifications · Your library, then "Start here" — Browse, Flashcards,
+ * Notifications · Your library, then "Start here" — Browse, Courses, Flashcards,
  * Study guides, Games, Tests — each with its own icon and its own hub page.
  * Recents are gone; the diagnostic test lives under Tests, not the rail.
  * Folders and groups follow as plain name lists (no section title) with a
@@ -15,7 +15,7 @@
 
 import { isStaff } from '@/lib/auth/roles'
 
-export type RailIcon = 'home' | 'bell' | 'library' | 'compass' | 'layers' | 'scroll' | 'gamepad' | 'clipboard' | 'plus' | 'login' | 'gauge' | 'users'
+export type RailIcon = 'home' | 'bell' | 'library' | 'compass' | 'layers' | 'scroll' | 'gamepad' | 'clipboard' | 'plus' | 'login' | 'gauge' | 'users' | 'course'
 
 export interface RailItem {
   href: string
@@ -54,6 +54,7 @@ export function railSections(signedIn: boolean, role?: string | null): RailSecti
       label: 'Start here',
       items: [
         { href: '/browse', label: 'Browse', icon: 'compass' },
+        { href: '/courses', label: 'Courses', icon: 'course' },
         { href: '/flashcards', label: 'Flashcards', icon: 'layers' },
         { href: '/study-guides', label: 'Study guides', icon: 'scroll' },
         { href: '/games', label: 'Games', icon: 'gamepad' },

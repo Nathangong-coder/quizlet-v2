@@ -1,5 +1,28 @@
 # Build queue & carried-over findings
 
+**HANDOFF 2026-12-26 — QUESTION BANK, COURSES, LESSONS AND PROBLEM SETS ARE BUILT; THE REAL IMPORT IS OWED.**
+Design: `docs/superpowers/specs/2026-12-26-question-bank-courses-design.md`. Two additive migrations
+(`20261226120000_courses`: `Course`, `CourseLesson`, `CardSource`, `CardResponse`;
+`20261226230000_lessons_notes_customize`: `LessonSection`, `SectionRead`, `CardLeftOut`,
+`LessonLeftOut`, `LearnerCard`, `StudyNote.setId`), which run in `npm run build`. Second round, same
+day: lessons read one section at a time (229 sections, 155 worked examples, our own text in
+`scripts/data/ib-question-bank.lessons.json`), notes beside a set, an owner's lesson editor, and
+per-learner customizing. Third round, 2026-12-27 (migration `20261227120000_highlights`): 51 of the 115
+lessons are full interactive lectures with live models, and learners can highlight, annotate and ask AI about
+any passage (task `lesson-ask`). The other 64 keep short lessons until there is source material for them.
+**Suggested next, in order:** a daily 15-minute session (due cards + one
+unread section + a few mixed problems), timed mock interviews (Stage 4 voice), calculation drills
+with fresh numbers. Verified against a throwaway local Postgres with the real bank: 2,725 cards (2,090
+main + 635 sub), 300 core, 0 blank, 115 lessons in 21 modules; a second import changed nothing; edited
+and approved answers, retired and returning questions all behaved; owner, second account and
+signed-out visitor checked in a browser. **OWNER:** (1) deploy; (2) `npm run import:bank -- --file
+<path outside this repo> --owner <handle> --dry-run`, then without `--dry-run`; (3) the course starts
+private — "Anyone signed in" on its page opens it; (4) answers **and lesson text** are
+drafts: review them on the lesson pages. **Baselines:** `tsc` clean, lint 178, tests green except one that failed before this work
+(`.env.example holds only placeholders`, `tests/security/client-bundle.test.ts`). Local-DB trick for an
+agent with no `DATABASE_URL`: Postgres 16 is in the image, and the Neon driver only needs a small
+WebSocket-to-TCP bridge plus a `NODE_OPTIONS --require` that redirects `wss://localhost`.
+
 **HANDOFF 2026-11-17 — THE GUEST DEMO IS BUILT; THE OWNER'S LIVE GATE IS OWED.** Branch
 `guest-demo` (main checkout, off `81fb4f4`), 15 tasks, commits `d087589`…`6cbf9d3` plus this docs
 commit, **unmerged, unpushed**. Design: `docs/superpowers/specs/2026-11-17-guest-demo-design.md`

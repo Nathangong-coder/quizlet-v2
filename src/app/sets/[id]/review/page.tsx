@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
 import { ReviewMode } from '@/components/review/ReviewMode'
 import { cn } from '@/lib/utils'
+import { loadParentQuestions } from '@/lib/courses/load'
+import { cardsForMe } from '@/lib/lessons/mine'
 import { readableSetWhere } from '@/lib/sets/visibility'
 import { normalizeTextMarks } from '@/lib/cards/content'
 import { nowMs, type ReviewCardInput } from '@/lib/review/setup'
@@ -29,6 +31,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
     include: {
       categories: { orderBy: { name: 'asc' } },
       cards: {
+        where: cardsForMe(session.user.id),
         orderBy: { position: 'asc' },
         include: {
           progress: { where: { userId: session.user.id } },
@@ -55,6 +58,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
   // Spec 6: whether to show the pre-flip self-rating picker.
   const tuning = await getUserTuning(session.user.id)
 
+  const partOf = await loadParentQuestions(id)
   const categories = set.categories.map((c) => ({ id: c.id, name: c.name, color: c.color }))
   const cards: ReviewCardInput[] = set.cards.map((card) => {
     const p = card.progress[0]
@@ -73,6 +77,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
       })),
       confidence: p?.confidence ?? 5,
       starred: p?.starred ?? false,
+      partOf: partOf[card.id],
       // No progress row, or a row never scheduled: due now (getDueCards' rule).
       dueAt: p?.dueAt ? p.dueAt.getTime() : null,
       categoryIds: card.categoryAssignments.map((a) => a.categoryId),

@@ -72,6 +72,8 @@ export const AI_TASKS = [
    * runtime grader exactly as shipped is the point.
    */
   'grader-panel',
+  // A learner's question about a passage they highlighted in a lesson.
+  'lesson-ask',
 ] as const;
 
 export type AiTask = (typeof AI_TASKS)[number];
@@ -95,4 +97,5 @@ export const AI_TASK_LABELS: Record<AiTask, string> = {
   'hot-seat': 'Hot Seat interviewer (follow-up questions)',
   'form-reqs': 'Form requirements (answer-shape rules, background)',
   'grader-panel': 'Grader benchmark panel (adversary answers, background)',
+  'lesson-ask': 'Questions about a lesson',
 };

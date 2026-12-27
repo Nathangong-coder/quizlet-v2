@@ -46,6 +46,7 @@ import { gradeWithOneRetry, unknownValueOf } from '@/lib/quiz/grade-retry';
 import { gradeMaxOutputTokens } from '@/lib/analysis/output-cap';
 import { getUserTuning } from '@/lib/tuning/store';
 import { MC_TF_MAGNITUDE } from '@/lib/errors/bands';
+import { cardsForMe } from '@/lib/lessons/mine';
 import { readableSetWhere } from '@/lib/sets/visibility';
 // Used only by `discardSkippedQuizAttempt` at the bottom of this file: the
 // skipped-quiz discard reuses the erasure machinery rather than deleting rows
@@ -404,6 +405,8 @@ export async function startQuizAttempt(
       where: { id: setId, ...readableSetWhere(session.user.id) },
       include: {
         cards: {
+          // Cards this learner left out of the set are not asked.
+          where: cardsForMe(session.user.id),
           include: {
             categoryAssignments: { include: { category: true } },
             progress: { where: { userId: session.user.id } }

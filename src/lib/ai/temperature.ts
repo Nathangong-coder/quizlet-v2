@@ -70,6 +70,8 @@ const TASK_TEMPERATURE: Record<AiTask, number> = {
   'game-pieces': 0.3,
   /** An interviewer's follow-up should sound like a person, not a template — the ceiling is 0.5. */
   'hot-seat': 0.5,
+  /** Explaining a passage: the facts are fixed, the wording has a little room. */
+  'lesson-ask': 0.2,
 }
 
 /**

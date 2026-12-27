@@ -2,12 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { Gamepad2, RotateCcw, GraduationCap, ScrollText } from "lucide-react";
+import { BookOpen, Gamepad2, ListOrdered, RotateCcw, GraduationCap, ScrollText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ActivityTileProps {
   id: string;
   userId?: string;
+  /** A lesson to read, or (for the owner of a set without one) to write. */
+  learn?: 'read' | 'write' | null;
 }
 
 interface Tile {
@@ -30,6 +32,14 @@ const TILE_SURFACE =
   "bg-card text-foreground border-border shadow-[var(--shadow-sm)] hover:border-primary/60 hover:shadow-[var(--shadow-md)]";
 
 const TILES: Tile[] = [
+  {
+    // Every card as a numbered problem with the answer held back; prints with
+    // an answer key. Readable by anyone who can read the set.
+    label: "Problem set",
+    href: (id) => `/sets/${id}/problems`,
+    icon: ListOrdered,
+    requiresAuth: false,
+  },
   {
     // The games hub, not Match directly. Match keeps its old route and is the
     // first card on the hub, so `/sets/[id]/match` deep links still work.
@@ -60,10 +70,17 @@ const TILES: Tile[] = [
   },
 ];
 
-export function ActivityTiles({ id, userId }: ActivityTileProps) {
+export function ActivityTiles({ id, userId, learn = null }: ActivityTileProps) {
+  const lesson: Tile = {
+    label: learn === 'write' ? 'Write a lesson' : 'Learn',
+    href: (setId) => `/sets/${setId}/learn${learn === 'write' ? '/edit' : ''}`,
+    icon: BookOpen,
+    requiresAuth: false,
+  };
+  const tiles = learn ? [lesson, ...TILES] : TILES;
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
-      {TILES.map((tile) => {
+    <div className={cn("grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6", learn ? "lg:grid-cols-6" : "lg:grid-cols-5")}>
+      {tiles.map((tile) => {
         const isLocked = tile.requiresAuth && !userId;
 
         // A locked tile is not a link. It used to render as one and then

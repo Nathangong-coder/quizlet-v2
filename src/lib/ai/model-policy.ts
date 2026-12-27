@@ -115,6 +115,8 @@ export const POLICED_TASKS: readonly AiTask[] = [
   // The benchmark panel is persisted and fixed: every grader change is measured
   // against it, so a model that cannot hold a schema would fix a bad instrument.
   'grader-panel',
+  // The answer is saved beside the learner's highlight and studied from.
+  'lesson-ask',
 ]
 
 export function isPolicedTask(task: AiTask): boolean {

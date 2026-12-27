@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { toast } from 'sonner'
-import { Check, Copy, Globe, Link2, Lock, Share2 } from 'lucide-react'
+import { Check, Copy, Globe, Link2, Lock, Share2, Users } from 'lucide-react'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { buttonVariants } from '@/components/ui/button'
 import { setSetVisibility } from '@/actions/sets'
@@ -25,12 +25,14 @@ import { cn } from '@/lib/utils'
  */
 const OPTIONS: Record<SetVisibility, { label: string; hint: string; icon: typeof Lock }> = {
   private: { label: 'Only me', hint: 'Nobody else can open this set.', icon: Lock },
+  members: { label: 'Anyone signed in, with the link', hint: 'They need an account here. Signed-out visitors cannot open it.', icon: Users },
   link: { label: 'Anyone with the link', hint: 'They can view and study it, not edit it.', icon: Link2 },
   public: { label: 'Public, listed in Browse', hint: 'Credited to your handle. Anyone can study it or copy it.', icon: Globe },
 }
 
 const SAVED_MESSAGE: Record<SetVisibility, string> = {
   private: 'This set is now private',
+  members: 'Anyone signed in with the link can now see this set',
   link: 'Anyone with the link can now see this set',
   public: 'This set is now listed in Browse',
 }

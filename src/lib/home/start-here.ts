@@ -1,4 +1,5 @@
 import { readableSetWhere } from '@/lib/sets/visibility'
+import { NOT_A_COURSE_SET } from '@/lib/courses/where'
 
 /**
  * The "Start here" hub pages (Flashcards, Study guides, Games, Tests) all
@@ -23,7 +24,9 @@ export async function loadStartSets(userId: string, limit = 24): Promise<StartSe
   const { loadRecentSets } = await import('@/lib/sets/recents')
   const [own, recent] = await Promise.all([
     prisma.set.findMany({
-      where: { userId },
+      // Course lessons are reached from their course; one opened lately still
+      // shows, through `recent` below.
+      where: { userId, ...NOT_A_COURSE_SET },
       orderBy: { updatedAt: 'desc' },
       take: limit,
       select: { id: true, title: true, subject: true, user: { select: { handle: true } }, _count: { select: { cards: true } } },

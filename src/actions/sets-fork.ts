@@ -31,6 +31,7 @@ export async function forkSet(setId: string): Promise<ActionResult<{ setId: stri
       user: { select: { handle: true } },
       categories: true,
       kltNodes: true,
+      lessonSections: { orderBy: { position: 'asc' } },
       cards: {
         orderBy: { position: 'asc' },
         include: {
@@ -43,6 +44,11 @@ export async function forkSet(setId: string): Promise<ActionResult<{ setId: stri
   // Not-found rather than forbidden, like every other read path in this app: a
   // distinguishable error confirms to a stranger that a set id is real.
   if (!source) return { success: false, error: 'Set not found' }
+  // A copy is the forker's own set, to publish as they like. "Signed-in only"
+  // that anyone could copy and make public in two clicks would mean nothing.
+  if (source.visibility === 'members' && source.userId !== viewerId) {
+    return { success: false, error: 'This set can be studied here but not copied.' }
+  }
 
   // Every asset actually REACHABLE from a content block — deliberately not
   // `CardAsset.setId`, which records where an asset was UPLOADED rather than
@@ -207,6 +213,15 @@ export async function forkSet(setId: string): Promise<ActionResult<{ setId: stri
         }),
       ),
     )
+
+    if (source.lessonSections.length) {
+      await prisma.lessonSection.createMany({
+        data: source.lessonSections.map((s) => ({
+          setId: created.id, position: s.position, title: s.title, body: s.body,
+          example: s.example ?? undefined, checkQuestion: s.checkQuestion, checkAnswer: s.checkAnswer,
+        })),
+      })
+    }
 
     // The concept tree carries VERBATIM. `SetKltNode` points at a GLOBAL `Klt`
     // and stores only placement, so there is no id to remap — and the

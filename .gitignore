@@ -35,3 +35,10 @@ litellm.log
 
 # scripts/verify-klt-rebuild.ts baseline snapshot — real KlpState rows, never committed
 /tmp/klt-rebuild-verify/
+
+# The interview question bank is private (material from paid guides) and this
+# repo is public. Import it from outside the repo: npm run import:bank
+ib_question_bank*
+IB_question_bank*
+IB_Question_Bank*
+IB_merge_log*

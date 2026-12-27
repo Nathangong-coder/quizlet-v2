@@ -29,9 +29,11 @@ interface TermsListProps {
   progressMap: Map<string, Progress>;
   userId?: string;
   setId: string;
+  /** cardId -> the main question this card is a part of (imported cards). */
+  partOf?: Record<string, string>;
 }
 
-export function TermsList({ cards, progressMap, userId, setId }: TermsListProps) {
+export function TermsList({ cards, progressMap, userId, setId, partOf = {} }: TermsListProps) {
   const [isCompact, setIsCompact] = useState(false);
 
   return (
@@ -64,6 +66,9 @@ export function TermsList({ cards, progressMap, userId, setId }: TermsListProps)
                 <p className="text-xs text-muted-foreground mb-1 uppercase tracking-wide">
                   Term
                 </p>
+                {partOf[card.id] && (
+                  <p className="mb-1 text-xs text-muted-foreground">Sub-question of: {partOf[card.id]}</p>
+                )}
                 {termBlocks.length > 0 ? (
                   <div className="space-y-2">
                     {termBlocks.map((block, i) => (

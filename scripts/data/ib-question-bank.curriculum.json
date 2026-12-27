@@ -1,0 +1,1303 @@
+{
+  "key": "ib-question-bank",
+  "title": "Investment banking interviews",
+  "description": "Accounting to restructuring, in the order that makes each lesson easier than it would be on its own. Each lesson teaches in short sections, then gives you problems to work.",
+  "modules": [
+    {
+      "key": "accounting",
+      "title": "Accounting",
+      "subject": "accounting",
+      "summary": "The three statements, and what every common transaction does to them.",
+      "lessons": [
+        {
+          "key": "three-statements",
+          "title": "How the three statements link",
+          "keyIdeas": [
+            "Net income is the bridge: it starts the cash flow statement and ends up in retained earnings. Ending cash is the last link back to the balance sheet.",
+            "For any walkthrough, go in the same order every time: income statement, cash flow, balance sheet, then say that it balances and why.",
+            "Profit is not cash. The gap is timing (accruals), non-cash charges, and anything that skips the income statement, such as CapEx or debt principal."
+          ],
+          "questions": ["acc-0001", "acc-0005", "acc-0006", "acc-0018", "acc-0027", "acc-0029", "acc-0032", "acc-0035", "acc-0066", "acc-0072", "acc-0092", "acc-0107", "acc-0082", "acc-0101", "acc-0095", "acc-0098", "acc-0065", "acc-1756", "acc-0030", "acc-0080", "acc-0114", "acc-0068", "acc-0116", "acc-0024"]
+        },
+        {
+          "key": "working-capital",
+          "title": "Working capital and the cash cycle",
+          "keyIdeas": [
+            "An operating asset going up uses cash; an operating liability going up provides it.",
+            "Cash conversion cycle = days inventory + days receivable - days payable. Shorter means less cash tied up in growth.",
+            "Negative working capital can be a strength (customers pay first) or a warning (suppliers aren't being paid). Ask which one it is."
+          ],
+          "questions": ["acc-0003", "acc-0007", "acc-0067", "acc-0090", "acc-0091", "acc-0097", "acc-0113", "acc-0026", "acc-0015", "acc-0025", "acc-0036", "acc-0054", "acc-0031", "acc-0055", "acc-0070", "acc-0073", "acc-0136", "acc-0135", "acc-1758", "acc-0038"]
+        },
+        {
+          "key": "revenue-recognition",
+          "title": "Revenue recognition and deferred revenue",
+          "keyIdeas": [
+            "Revenue is booked when it is earned, not when cash arrives. Cash first creates a liability; delivery first creates a receivable.",
+            "Deferred revenue is a promise to deliver. It turns into revenue over time with no new cash.",
+            "When you walk through a prepayment, treat day one and the later delivery as two separate events."
+          ],
+          "questions": ["acc-0009", "acc-0010", "acc-0011", "acc-0034", "acc-0050", "acc-0076", "acc-0100", "acc-0134", "acc-0147", "acc-1763", "acc-1859", "acc-1860", "acc-1862", "acc-1863"]
+        },
+        {
+          "key": "inventory",
+          "title": "Inventory, FIFO and LIFO",
+          "keyIdeas": [
+            "Buying inventory costs cash but not profit. The expense arrives as COGS when the goods are sold.",
+            "With rising costs, LIFO puts the newest, highest costs into COGS: lower profit, lower tax, older inventory values. IFRS does not allow it.",
+            "Beginning inventory + purchases - COGS = ending inventory. Most inventory calculations are this line rearranged."
+          ],
+          "questions": ["acc-0044", "acc-0057", "acc-0042", "acc-0013", "acc-0104", "acc-0161", "acc-0162", "acc-0163", "acc-0159"]
+        },
+        {
+          "key": "depreciation-capex",
+          "title": "Depreciation, PP&E and CapEx",
+          "keyIdeas": [
+            "Depreciation lowers pre-tax income, so net income falls by D x (1 - tax rate). Add back the full D, and cash rises by D x tax rate.",
+            "Ending net PP&E = beginning + CapEx - depreciation - book value of assets sold.",
+            "Capitalizing a cost moves it from today's income statement to future years. EBITDA looks better at once; total cash spent is the same."
+          ],
+          "questions": ["acc-0002", "acc-0021", "acc-0028", "acc-0037", "acc-0039", "acc-0040", "acc-0052", "acc-0058", "acc-0062", "acc-0079", "acc-0086", "acc-0089", "acc-0099", "acc-0109", "acc-0121", "acc-0122", "acc-0124", "acc-0126", "acc-0127", "acc-0128", "acc-0130", "acc-0132", "acc-0012", "acc-1882", "acc-1883", "acc-0156", "acc-0160", "acc-1864"]
+        },
+        {
+          "key": "asset-sales-writedowns",
+          "title": "Asset sales, write-downs and impairments",
+          "keyIdeas": [
+            "Gain or loss = sale price - book value. Take it out of operating cash flow and show the whole sale price in investing.",
+            "A write-down is a non-cash loss: cash only changes if it saves tax now. Check whether it is deductible.",
+            "After a write-down, future depreciation is lower, so later profits look better."
+          ],
+          "questions": ["acc-0041", "acc-0051", "acc-0081", "acc-0102", "acc-0103", "acc-0108", "acc-0110", "acc-0123", "acc-0125", "acc-0129", "acc-0131", "acc-0137", "acc-0143", "acc-0148", "acc-0157", "acc-0158", "acc-1885", "acc-1886", "acc-1866", "acc-1884"]
+        },
+        {
+          "key": "capital-returns",
+          "title": "Debt, dividends, buybacks and share issues",
+          "keyIdeas": [
+            "Raising or returning capital shows up in financing cash flow. Only the interest reaches the income statement; principal and dividends never do.",
+            "PIK interest is an expense with no cash: add it back and add it to the debt balance.",
+            "Retained earnings roll forward: beginning + net income - dividends = ending."
+          ],
+          "questions": ["acc-0004", "acc-0014", "acc-0016", "acc-0017", "acc-0019", "acc-0023", "acc-0033", "acc-0049", "acc-0063", "acc-0074", "acc-0106", "acc-0111", "acc-0139", "acc-0140", "acc-0144", "acc-0149", "acc-1757", "acc-1760", "acc-1868", "acc-1881", "acc-0117"]
+        },
+        {
+          "key": "deferred-taxes",
+          "title": "Deferred taxes and NOLs",
+          "keyIdeas": [
+            "Deferred taxes come from timing: book tax and cash tax differ this year and reverse later.",
+            "Paid less cash tax than book tax so far: a DTL. Paid more, or have losses to use: a DTA.",
+            "An NOL creates a DTA. Using it lowers cash taxes, not book taxes."
+          ],
+          "questions": ["acc-0043", "acc-0048", "acc-0061", "acc-0093", "acc-0094", "acc-0096", "acc-0115", "acc-0138", "acc-0151", "acc-0155"]
+        },
+        {
+          "key": "leases-stakes",
+          "title": "Leases, stakes in other companies and stock pay",
+          "keyIdeas": [
+            "Ownership decides the method: under about 20% is an investment, 20-50% is usually the equity method, and over 50% is full consolidation with a noncontrolling interest.",
+            "Under US GAAP an operating lease is one straight-line rent expense; a finance lease splits into depreciation and interest, which lifts EBITDA.",
+            "Stock-based pay costs no cash but it does cost shareholders, through dilution."
+          ],
+          "questions": ["acc-0047", "acc-0060", "acc-0146", "acc-0165", "acc-0133", "acc-0142", "acc-0164", "acc-1873", "acc-1867", "acc-0145", "acc-0078", "acc-0150"]
+        },
+        {
+          "key": "profitability-ratios",
+          "title": "EBITDA, margins and returns",
+          "keyIdeas": [
+            "EBITDA is a rough proxy for operating cash. It ignores CapEx, working capital, interest and tax, so ask what it hides in each industry.",
+            "Operating leverage: with more fixed cost, a change in revenue moves profit by a larger percentage, both ways.",
+            "ROE = margin x asset turnover x leverage. Split it to see whether a high ROE comes from the business or from debt."
+          ],
+          "questions": ["acc-0008", "acc-0020", "acc-0022", "acc-0046", "acc-0053", "acc-0059", "acc-0064", "acc-0069", "acc-0075", "acc-0077", "acc-0083", "acc-0084", "acc-0085", "acc-0087", "acc-0088", "acc-0112", "acc-0118", "acc-0119", "acc-1759", "acc-1761", "acc-1870", "acc-1872", "acc-1874", "acc-1869", "acc-1766"]
+        },
+        {
+          "key": "forecasting",
+          "title": "Forecasting and quality of earnings",
+          "keyIdeas": [
+            "Forecast from drivers (price x volume, customers x spend, days of receivables), not from last year plus a percentage.",
+            "Separate fixed from variable costs before you grow them with revenue.",
+            "When a number looks odd, ask what changed in the policy, the estimate or the timing before you ask what changed in the business."
+          ],
+          "questions": ["acc-0045", "acc-0056", "acc-0071", "acc-0105", "acc-0120", "acc-1762", "acc-1765", "acc-1861", "acc-1865"]
+        },
+        {
+          "key": "multi-step-statements",
+          "title": "Multi-step statement problems",
+          "keyIdeas": [
+            "Take one event at a time, and finish the tax effect before you move on.",
+            "Keep a running list of three numbers: pre-tax income, cash, and each balance you have touched.",
+            "Check that the balance sheet balances after every step, not just at the end."
+          ],
+          "questions": ["acc-0141", "acc-0152", "acc-0153", "acc-0154", "acc-1764", "acc-0166", "acc-1875", "acc-1876", "acc-1877", "acc-1878", "acc-1879", "acc-1880"]
+        }
+      ]
+    },
+    {
+      "key": "enterprise-value",
+      "title": "Enterprise and equity value",
+      "subject": "valuation",
+      "summary": "What a company is worth, to whom, and how to move between the two numbers.",
+      "lessons": [
+        {
+          "key": "ev-concepts",
+          "title": "What the two values mean",
+          "keyIdeas": [
+            "Equity value belongs to shareholders. Enterprise value is the core business to everyone who funded it: shareholders, lenders and preferred holders.",
+            "Match the metric to the owner: anything before interest (revenue, EBITDA, EBIT) goes with EV; anything after interest (net income) goes with equity value.",
+            "Cash is subtracted because a buyer gets it, and because it isn't part of the operating business."
+          ],
+          "questions": ["evv-0167", "evv-0168", "evv-1768", "evv-0169", "evv-1770", "evv-0174", "evv-0175", "evv-0176", "evv-0179", "evv-0172", "evv-0186", "evv-0211", "evv-0189"]
+        },
+        {
+          "key": "ev-bridge",
+          "title": "Building the bridge",
+          "keyIdeas": [
+            "EV = equity value - non-core assets + claims held by anyone other than common shareholders.",
+            "Test each item with two questions: is it a claim that must be paid before common shareholders, and is its income already in the metric I'm using?",
+            "Be consistent: if you add an item to EV, the metric below must include its earnings."
+          ],
+          "questions": ["evv-0173", "evv-0185", "evv-0188", "evv-0198", "evv-0201", "evv-0204", "evv-0206", "evv-0208", "evv-0209", "evv-0210", "evv-0216", "evv-1893", "evv-1897", "evv-0180", "evv-0194"]
+        },
+        {
+          "key": "ev-changes",
+          "title": "What changes equity value and enterprise value",
+          "keyIdeas": [
+            "Raising capital and holding the cash leaves EV unchanged. EV moves when operating assets change.",
+            "Equity value moves when shareholders' claim changes: issuing stock, buybacks, dividends.",
+            "Work through it in order: what happened to net operating assets, then to cash and debt, then to equity."
+          ],
+          "questions": ["evv-0177", "evv-0181", "evv-0182", "evv-0184", "evv-0187", "evv-0190", "evv-0191", "evv-0192", "evv-1771", "evv-0193", "evv-0199", "evv-0200", "evv-1776", "evv-1894", "evv-1895", "evv-1896"]
+        },
+        {
+          "key": "diluted-shares",
+          "title": "Diluted shares, options and convertibles",
+          "keyIdeas": [
+            "Treasury stock method: in-the-money options are exercised and the company uses the cash to buy back shares at today's price.",
+            "If the strike is above the share price, the option adds no shares.",
+            "A convertible in the money counts as shares, not debt. Never count it as both."
+          ],
+          "questions": ["evv-1767", "evv-1769", "evv-1772", "evv-0202", "evv-0203", "evv-0213", "evv-0214", "evv-1871"]
+        },
+        {
+          "key": "ev-solve-for",
+          "title": "Solve-for problems",
+          "keyIdeas": [
+            "Write the chain first: EBITDA x multiple = EV, EV - net debt = equity value, equity value / shares = price.",
+            "For P/E problems, get to net income through interest and tax before you touch the multiple.",
+            "Say units out loud. Most mistakes here are a dropped net debt or millions mixed with billions."
+          ],
+          "questions": ["evv-0170", "evv-0171", "evv-0178", "evv-0183", "evv-0195", "evv-0196", "evv-0197", "evv-1773", "evv-1774", "evv-1775", "evv-0205", "evv-0207", "evv-0212", "evv-0215", "evv-0217", "evv-1887", "evv-1888", "evv-1889", "evv-1890", "evv-1891", "evv-1892", "evv-1898"]
+        }
+      ]
+    },
+    {
+      "key": "valuation",
+      "title": "Valuation and multiples",
+      "subject": "valuation",
+      "summary": "Choosing a method, reading a multiple, and explaining why two companies trade apart.",
+      "lessons": [
+        {
+          "key": "valuation-methods",
+          "title": "The main methods and when to use them",
+          "keyIdeas": [
+            "Relative methods (comps, precedents) say what others pay. Intrinsic methods (DCF, LBO) say what the cash flows support.",
+            "Precedents often come out above comps because buyers pay a control premium, but the order is a tendency, not a rule.",
+            "Show a range and explain which method you trust most for this company."
+          ],
+          "questions": ["val-0218", "val-0227", "val-0234", "val-0261", "val-0286", "val-0241", "val-0223", "val-0237", "val-0269", "val-0262", "val-0285", "val-1906", "val-1907", "val-1908", "val-0268", "val-1782", "val-1905", "val-0305", "val-1904"]
+        },
+        {
+          "key": "choosing-multiples",
+          "title": "Choosing and reading a multiple",
+          "keyIdeas": [
+            "A multiple is shorthand for growth, risk and how much profit turns into cash.",
+            "EV/EBITDA ignores CapEx, EV/EBIT counts it through depreciation, and P/E also reflects debt and tax.",
+            "A negative or tiny denominator makes a multiple meaningless. Move up the income statement or use another method."
+          ],
+          "questions": ["val-1777", "val-0230", "val-0239", "val-0240", "val-0244", "val-0246", "val-0257", "val-0264", "val-0265", "val-0276", "val-0280", "val-0281", "val-0288", "val-0242", "val-1778", "val-1779", "val-0292", "val-0275", "val-0313", "val-0226", "val-0224", "val-0256"]
+        },
+        {
+          "key": "comps-precedents",
+          "title": "Comps and precedent transactions",
+          "keyIdeas": [
+            "Pick peers by business, growth, margin and size, in that order of importance for most sectors.",
+            "Put everyone on the same basis: calendarize year ends, remove one-off items, use diluted shares.",
+            "An outlier is a question to answer, not a row to delete by reflex."
+          ],
+          "questions": ["val-0220", "val-0233", "val-0235", "val-0238", "val-0248", "val-0260", "val-0266", "val-0267", "val-0284", "val-0300", "val-0307", "val-0314", "val-0320", "val-1780", "val-1781", "val-1783", "val-0311"]
+        },
+        {
+          "key": "why-multiples-differ",
+          "title": "Why companies trade at different multiples",
+          "keyIdeas": [
+            "Start with growth, margins, returns on capital, risk and cash conversion. One of them usually explains the gap.",
+            "Same EV/EBITDA but different P/E points to what sits between them: D&A, interest and tax.",
+            "A cheaper multiple isn't a better buy. Ask what the market is worried about."
+          ],
+          "questions": ["val-0228", "val-0255", "val-0258", "val-0259", "val-0263", "val-0271", "val-0277", "val-0279", "val-0287", "val-0289", "val-0290", "val-0291", "val-0293", "val-0295", "val-0297", "val-0299", "val-0303", "val-0309", "val-0312", "val-0318", "val-0319", "val-0321", "val-0323", "val-0315", "val-1903", "val-0310"]
+        },
+        {
+          "key": "private-early-stage",
+          "title": "Private, early-stage and unusual companies",
+          "keyIdeas": [
+            "Private company values usually take a discount for illiquidity, and the accounts need owner-related costs normalized.",
+            "With no profits, value the path to profit: users or revenue now, a multiple later, discounted back at a high rate.",
+            "Post-money = pre-money + new investment. The new investor's stake is investment / post-money."
+          ],
+          "questions": ["val-0221", "val-0229", "val-0231", "val-0232", "val-0243", "val-0247", "val-0250", "val-0253", "val-0283", "val-0296", "val-0316", "val-0317", "val-0272", "val-0273", "val-0254"]
+        },
+        {
+          "key": "valuation-math",
+          "title": "Leverage, rates, tax and inflation effects",
+          "keyIdeas": [
+            "A debt-funded buyback raises EPS when the after-tax cost of debt is below the earnings yield (1 / P/E).",
+            "Higher discount rates hurt long-dated cash flows most, which is why growth stocks fall more.",
+            "EBITDA margin = (EV/revenue) / (EV/EBITDA). Small identities like this solve many quick questions."
+          ],
+          "questions": ["val-0219", "val-0225", "val-0236", "val-0245", "val-0298", "val-0301", "val-0302", "val-0306", "val-0308", "val-0322", "val-1899", "val-1900", "val-1909", "val-1910", "val-1911"]
+        },
+        {
+          "key": "investor-judgment",
+          "title": "Judging a business like an investor",
+          "keyIdeas": [
+            "A good company and a good investment differ by the price paid.",
+            "Stocks move on the gap between results and expectations, not on results alone.",
+            "Take a position, give two reasons, then name the fact that would change your mind."
+          ],
+          "questions": ["val-0222", "val-0249", "val-0251", "val-0252", "val-0270", "val-0274", "val-0278", "val-0282", "val-0294", "val-0304", "val-1901", "val-1902"]
+        }
+      ]
+    },
+    {
+      "key": "dcf",
+      "title": "DCF",
+      "subject": "valuation",
+      "summary": "Cash flows, discount rates and terminal value, from a first walkthrough to edge cases.",
+      "lessons": [
+        {
+          "key": "dcf-walkthrough",
+          "title": "The walkthrough and the intuition",
+          "keyIdeas": [
+            "Project unlevered free cash flow, discount at WACC, add a discounted terminal value: that is EV. Bridge to equity value and divide by diluted shares.",
+            "Perpetuity value = cash flow / r, or next year's cash flow / (r - g) if it grows.",
+            "Cash that comes sooner is worth more, even when the totals match."
+          ],
+          "questions": ["dcf-0324", "dcf-0332", "dcf-0327", "dcf-0349", "dcf-1784", "dcf-0343", "dcf-0347", "dcf-0373", "dcf-0396", "dcf-0398", "dcf-0405", "dcf-0408", "dcf-0382", "dcf-0395", "dcf-0412", "dcf-0422", "dcf-0379", "dcf-0374"]
+        },
+        {
+          "key": "free-cash-flow",
+          "title": "Building free cash flow",
+          "keyIdeas": [
+            "Unlevered FCF = EBIT x (1 - tax) + D&A - CapEx - increase in working capital.",
+            "Unlevered comes before interest and belongs to all investors, so it pairs with WACC. Levered comes after debt service and pairs with cost of equity.",
+            "For \"which matters more\", convert each change into after-tax cash and compare."
+          ],
+          "questions": ["dcf-0335", "dcf-0339", "dcf-0353", "dcf-0359", "dcf-0367", "dcf-0371", "dcf-0372", "dcf-0376", "dcf-0383", "dcf-0386", "dcf-0403", "dcf-0404", "dcf-0407", "dcf-0414", "dcf-0424", "dcf-0437", "dcf-1786", "dcf-1787", "dcf-1790", "dcf-0387", "dcf-0394", "dcf-0400", "dcf-1923"]
+        },
+        {
+          "key": "cost-of-equity",
+          "title": "Cost of equity",
+          "keyIdeas": [
+            "CAPM: cost of equity = risk-free rate + beta x equity risk premium.",
+            "It is an opportunity cost: what shareholders could earn elsewhere for the same risk. Nobody sends an invoice for it.",
+            "Match the risk-free rate to the currency and length of the cash flows, usually a 10-year government bond."
+          ],
+          "questions": ["dcf-0326", "dcf-0333", "dcf-0337", "dcf-0338", "dcf-0336", "dcf-0355", "dcf-0364", "dcf-0366", "dcf-0380", "dcf-0381", "dcf-1785", "dcf-0399", "dcf-0417", "dcf-0446"]
+        },
+        {
+          "key": "beta",
+          "title": "Beta",
+          "keyIdeas": [
+            "Beta measures how a stock moves with the market, not its total risk. Pure chance has a beta of zero.",
+            "Unlevered beta = levered beta / (1 + (1 - tax) x debt / equity). Multiply back to relever.",
+            "Unlever peers to compare businesses, then relever at your company's capital structure."
+          ],
+          "questions": ["dcf-0330", "dcf-0331", "dcf-0334", "dcf-0340", "dcf-0342", "dcf-0357", "dcf-0378", "dcf-0391", "dcf-0392", "dcf-0393", "dcf-0415", "dcf-0471", "dcf-1791"]
+        },
+        {
+          "key": "wacc",
+          "title": "WACC: building it",
+          "keyIdeas": [
+            "Weights use market values. Cost of debt is after tax because interest is deductible.",
+            "Debt is cheaper because it is paid first, but more of it raises the cost of both debt and equity.",
+            "That is why WACC falls, flattens, then rises as leverage grows."
+          ],
+          "questions": ["dcf-0325", "dcf-0328", "dcf-0329", "dcf-0344", "dcf-0351", "dcf-0354", "dcf-0358", "dcf-0365", "dcf-0375", "dcf-0385", "dcf-0411", "dcf-0421", "dcf-0423", "dcf-0449", "dcf-0420", "dcf-0466"]
+        },
+        {
+          "key": "wacc-cases",
+          "title": "WACC: harder cases",
+          "keyIdeas": [
+            "Use the discount rate of the project's risk, not the parent's.",
+            "If the capital structure will change, use a target mix, or let WACC change by year.",
+            "When a claim sounds odd (\"debt costs more than equity\"), check who gets paid first."
+          ],
+          "questions": ["dcf-0389", "dcf-0416", "dcf-0418", "dcf-0419", "dcf-0429", "dcf-0434", "dcf-0444", "dcf-0450", "dcf-0451", "dcf-0455", "dcf-0463", "dcf-0467", "dcf-1789", "dcf-1924"]
+        },
+        {
+          "key": "terminal-value",
+          "title": "Terminal value",
+          "keyIdeas": [
+            "Two routes: next year's FCF / (WACC - g), or final-year EBITDA x exit multiple. Use each to check the other.",
+            "Keep long-term growth at or below long-run GDP growth. Above that, the company would one day be bigger than the economy.",
+            "Normalize the final year: CapEx should at least cover depreciation if the business keeps growing."
+          ],
+          "questions": ["dcf-0341", "dcf-0352", "dcf-0356", "dcf-0360", "dcf-0361", "dcf-0368", "dcf-0369", "dcf-0370", "dcf-0384", "dcf-0397", "dcf-0402", "dcf-0425", "dcf-0426", "dcf-0433", "dcf-0438", "dcf-0456", "dcf-0469", "dcf-0470", "dcf-0472", "dcf-1788", "dcf-1912", "dcf-1913", "dcf-1916"]
+        },
+        {
+          "key": "dcf-sensitivities",
+          "title": "Sensitivities and sanity checks",
+          "keyIdeas": [
+            "Discount rate and terminal assumptions usually move value more than any single year's line item.",
+            "If the answer looks wrong, check terminal value share, growth against WACC, then units and net debt.",
+            "When the DCF disagrees with the market, first ask which assumption the market does not share."
+          ],
+          "questions": ["dcf-0346", "dcf-0348", "dcf-0363", "dcf-0377", "dcf-0388", "dcf-0390", "dcf-0401", "dcf-0413", "dcf-0427", "dcf-0439", "dcf-0441", "dcf-0459", "dcf-1914", "dcf-1922", "dcf-0406", "dcf-0457", "dcf-1792", "dcf-0468"]
+        },
+        {
+          "key": "dcf-variants",
+          "title": "Levered DCF, dividend models and timing",
+          "keyIdeas": [
+            "Keep the pairing: unlevered cash flow and WACC give EV; levered cash flow or dividends and cost of equity give equity value.",
+            "Mid-year discounting assumes cash arrives through the year, so value goes up.",
+            "Forecast until the company reaches a steady state, however many years that takes."
+          ],
+          "questions": ["dcf-0350", "dcf-0362", "dcf-0428", "dcf-0436", "dcf-0440", "dcf-0431", "dcf-0345", "dcf-0430", "dcf-0452"]
+        },
+        {
+          "key": "dcf-special-cases",
+          "title": "Special cases and adjustments",
+          "keyIdeas": [
+            "Put risk in one place: either in the cash flows or in the discount rate, not in both.",
+            "Value NOLs, stakes and one-off assets separately, then add them, instead of bending the main forecast.",
+            "For cyclical companies, base the terminal year on a mid-cycle level, not a peak or trough."
+          ],
+          "questions": ["dcf-0409", "dcf-0410", "dcf-0432", "dcf-0435", "dcf-0442", "dcf-0443", "dcf-0445", "dcf-0447", "dcf-0448", "dcf-0453", "dcf-0454", "dcf-0458", "dcf-0460", "dcf-0461", "dcf-0462", "dcf-0464", "dcf-0465", "dcf-1915", "dcf-1917", "dcf-1918", "dcf-1919", "dcf-1920", "dcf-1921", "dcf-1925"]
+        }
+      ]
+    },
+    {
+      "key": "mergers",
+      "title": "Mergers and acquisitions",
+      "subject": "mergers-acquisitions",
+      "summary": "Why deals happen, how they are run, paid for and modeled.",
+      "lessons": [
+        {
+          "key": "why-deals",
+          "title": "Why companies buy, merge and split",
+          "keyIdeas": [
+            "Good reasons to buy: growth, cost savings, a capability, or a price below what it's worth to you. Bad ones: size for its own sake, pride, or copying a rival.",
+            "Buyers pay a premium because control has value and holders need a reason to sell.",
+            "Most failed deals trace back to overpaying, poor integration, or synergies that never arrived."
+          ],
+          "questions": ["mna-0473", "mna-0475", "mna-0477", "mna-0499", "mna-0509", "mna-0511", "mna-0520", "mna-0521", "mna-0525", "mna-0527", "mna-0528", "mna-0536", "mna-0539", "mna-1796", "mna-1944", "mna-1945", "mna-1946", "mna-0500", "mna-0481", "mna-0479", "mna-0534"]
+        },
+        {
+          "key": "deal-process",
+          "title": "Running a process and advising clients",
+          "keyIdeas": [
+            "Sell-side: prepare, contact buyers, first bids, diligence and management meetings, final bids, sign, close.",
+            "A broad auction can raise price; a narrow one protects speed and secrecy. Say which the client values.",
+            "Certainty of closing is part of the price. A slightly lower bid with cash and no conditions can win."
+          ],
+          "questions": ["mna-0476", "mna-0489", "mna-0498", "mna-0502", "mna-0508", "mna-0512", "mna-0524", "mna-0538", "mna-0506", "mna-0531", "mna-1948", "mna-1949", "mna-1950", "mna-1951", "mna-1956", "mna-1957", "mna-0490", "mna-0491", "mna-0523", "mna-1794", "mna-0492", "mna-0529"]
+        },
+        {
+          "key": "synergies",
+          "title": "Synergies",
+          "keyIdeas": [
+            "Cost synergies are easier to control and flow through at a high margin. Revenue synergies need customers to act, and carry their own costs.",
+            "Value of synergies = after-tax yearly savings x a multiple (or / discount rate), less the cost to get them.",
+            "Breakeven synergies are the pre-tax savings that bring EPS dilution to zero."
+          ],
+          "questions": ["mna-0474", "mna-0478", "mna-0487", "mna-0496", "mna-0503", "mna-0542", "mna-0557", "mna-1937", "mna-1938", "mna-1939", "mna-1940", "mna-1941", "mna-0588"]
+        },
+        {
+          "key": "financing-deals",
+          "title": "Paying with cash, debt or stock",
+          "keyIdeas": [
+            "After-tax cost of cash = lost interest x (1 - t). Cost of debt = rate x (1 - t). Cost of stock = 1 / buyer's P/E.",
+            "Stock shares the risk with the seller; cash keeps all the upside and all the risk with the buyer.",
+            "A fixed exchange ratio fixes the shares and lets value move. A floating one does the reverse."
+          ],
+          "questions": ["mna-0483", "mna-0519", "mna-0522", "mna-0518", "mna-0551", "mna-0572", "mna-0554", "mna-0540", "mna-1795", "mna-1930", "mna-0582", "mna-0591", "mna-1955", "mna-0599", "mna-0480", "mna-1934", "mna-0555"]
+        },
+        {
+          "key": "accretion-concepts",
+          "title": "Accretion and dilution: the ideas",
+          "keyIdeas": [
+            "A deal is accretive when the target's earnings yield (at the price paid) beats the blended after-tax cost of what you pay with.",
+            "In an all-stock deal, a buyer with the higher P/E gets accretion.",
+            "Accretion is arithmetic, not value. A deal can add to EPS and still destroy value."
+          ],
+          "questions": ["mna-0482", "mna-0484", "mna-0501", "mna-0517", "mna-0546", "mna-0548", "mna-0556", "mna-0564", "mna-0579", "mna-0581", "mna-0584", "mna-0590", "mna-0594", "mna-0541", "mna-0533"]
+        },
+        {
+          "key": "accretion-math",
+          "title": "Accretion and dilution: the math",
+          "keyIdeas": [
+            "Pro forma net income = buyer + target + after-tax synergies - after-tax interest and lost interest - after-tax new amortization.",
+            "Pro forma shares = buyer's shares + new shares issued. New shares = stock paid / buyer's share price.",
+            "Do the shortcut with P/Es first, so you know the sign before you compute the answer."
+          ],
+          "questions": ["mna-0495", "mna-0550", "mna-0568", "mna-1797", "mna-1798", "mna-0592", "mna-0593", "mna-1926", "mna-1927", "mna-1928", "mna-1929", "mna-1931", "mna-1932", "mna-1933", "mna-0535", "mna-1958"]
+        },
+        {
+          "key": "merger-model",
+          "title": "Inside the merger model",
+          "keyIdeas": [
+            "Order: price and financing, purchase price allocation, combine the statements, then EPS and credit ratios.",
+            "Sensitize the inputs under negotiation: price, mix of cash and stock, and synergies.",
+            "If accretion looks too good, look for missing amortization, missing interest or full-year synergies in Year 1."
+          ],
+          "questions": ["mna-0488", "mna-0504", "mna-0514", "mna-0515", "mna-0532", "mna-0537", "mna-0553", "mna-0558", "mna-0562", "mna-0567", "mna-0569", "mna-0571", "mna-0578", "mna-1935", "mna-1936"]
+        },
+        {
+          "key": "purchase-accounting",
+          "title": "Goodwill, purchase accounting and deal taxes",
+          "keyIdeas": [
+            "Goodwill = price - (book equity - old goodwill + write-ups - new DTL).",
+            "In a stock deal, write-ups are not deductible for tax, which creates a DTL equal to write-up x tax rate.",
+            "Asset deals step up the tax basis, so buyers like them; sellers often prefer stock deals to avoid double tax and leftover liabilities."
+          ],
+          "questions": ["mna-0485", "mna-0505", "mna-0516", "mna-0530", "mna-0549", "mna-0552", "mna-0559", "mna-0560", "mna-0561", "mna-0565", "mna-0573", "mna-0574", "mna-0575", "mna-0580", "mna-0585", "mna-0595", "mna-0596", "mna-1793", "mna-0486"]
+        },
+        {
+          "key": "deal-terms",
+          "title": "Price, terms and judgment",
+          "keyIdeas": [
+            "Headline price is only part of the deal: working capital targets, earnouts, escrows and conditions all move real value.",
+            "An earnout bridges a valuation gap by paying for results the seller believes in and the buyer doubts.",
+            "A deal spread is the market's estimate of the chance and timing of closing."
+          ],
+          "questions": ["mna-0493", "mna-0494", "mna-0497", "mna-0507", "mna-0510", "mna-0513", "mna-0543", "mna-0544", "mna-0545", "mna-0547", "mna-0563", "mna-0566", "mna-0570", "mna-0577", "mna-0583", "mna-0587", "mna-0597", "mna-0598", "mna-0526", "mna-1942", "mna-1943", "mna-1947", "mna-1952", "mna-1953", "mna-1954", "mna-0586", "mna-0576", "mna-0589"]
+        }
+      ]
+    },
+    {
+      "key": "lbo",
+      "title": "LBOs and private equity",
+      "subject": "lbo-private-equity",
+      "summary": "How a buyout is built, what drives returns, and how sponsors think.",
+      "lessons": [
+        {
+          "key": "lbo-basics",
+          "title": "How an LBO works",
+          "keyIdeas": [
+            "Buy with a lot of debt, use the company's own cash to repay it, sell in about five years, and keep the equity gain.",
+            "Sources must equal uses. Uses include the purchase price, refinanced debt, fees and minimum cash.",
+            "Leverage raises returns because the sponsor puts in less equity, but it also raises the chance of losing all of it."
+          ],
+          "questions": ["lbo-0600", "lbo-0601", "lbo-0606", "lbo-0608", "lbo-0613", "lbo-0616", "lbo-0618", "lbo-0620", "lbo-0632", "lbo-0633", "lbo-0639", "lbo-0645", "lbo-0646", "lbo-0604", "lbo-0602", "lbo-1801", "lbo-0642", "lbo-0626"]
+        },
+        {
+          "key": "lbo-candidates",
+          "title": "Picking and improving companies",
+          "keyIdeas": [
+            "Look for steady cash flow, low CapEx, a strong position, room to improve, and a clear exit.",
+            "Strategics can often pay more because of synergies. Sponsors win on speed, certainty and management incentives.",
+            "Good ways to create value: pricing, cost, add-ons at lower multiples, and better management."
+          ],
+          "questions": ["lbo-0607", "lbo-0609", "lbo-0629", "lbo-0643", "lbo-0648", "lbo-0654", "lbo-0655", "lbo-0624", "lbo-0635", "lbo-0636", "lbo-0647", "lbo-1970", "lbo-1981", "lbo-1972", "lbo-0680", "lbo-1979", "lbo-0628", "lbo-0625"]
+        },
+        {
+          "key": "lbo-debt",
+          "title": "The debt package",
+          "keyIdeas": [
+            "From cheapest to dearest: revolver, term loans, senior notes, subordinated notes, mezzanine. Cost rises as security falls.",
+            "Test debt two ways: leverage (debt / EBITDA) and coverage ((EBITDA - CapEx) / interest).",
+            "Loans can usually be repaid early; high-yield bonds often have call protection."
+          ],
+          "questions": ["lbo-0615", "lbo-0617", "lbo-0623", "lbo-0660", "lbo-0663", "lbo-0665", "lbo-0641", "lbo-1960", "lbo-1961", "lbo-1962", "lbo-1963", "lbo-1964", "lbo-1965", "lbo-1966", "lbo-1967", "lbo-1968", "lbo-1984", "lbo-1985", "lbo-1986", "lbo-1799", "lbo-0657", "lbo-0675", "lbo-0684", "lbo-0688", "lbo-0690"]
+        },
+        {
+          "key": "irr-moic",
+          "title": "IRR and MOIC",
+          "keyIdeas": [
+            "Rules of thumb: 2x in five years is about 15%, 2.5x about 20%, 3x about 25%. 2x in three years is about 26%.",
+            "IRR rewards speed; MOIC rewards size. Holding longer usually lowers IRR even as MOIC grows.",
+            "To compare two deals, ask what the money earns after the shorter one ends."
+          ],
+          "questions": ["lbo-0603", "lbo-0612", "lbo-0621", "lbo-0622", "lbo-0630", "lbo-0637", "lbo-0640", "lbo-0651", "lbo-0652", "lbo-0653", "lbo-0661", "lbo-0682", "lbo-0693", "lbo-0695", "lbo-0696", "lbo-1973", "lbo-1974", "lbo-1971", "lbo-0672", "lbo-0676", "lbo-0677", "lbo-1975"]
+        },
+        {
+          "key": "paper-lbo",
+          "title": "Paper LBOs and returns math",
+          "keyIdeas": [
+            "Five lines get you there: entry EV, entry equity, exit EV, exit net debt, exit equity. Then MOIC, then IRR.",
+            "Cumulative debt paydown = total free cash flow after interest and tax. Round as you go.",
+            "To work backward, start at required exit equity = entry equity x (1 + IRR)^years."
+          ],
+          "questions": ["lbo-0664", "lbo-0668", "lbo-0669", "lbo-0656", "lbo-0658", "lbo-0659", "lbo-0698", "lbo-0699", "lbo-0700", "lbo-0701", "lbo-0702", "lbo-1802", "lbo-1803", "lbo-1804", "lbo-1976", "lbo-1977", "lbo-1983", "lbo-0687", "lbo-0691", "lbo-0650", "lbo-1959"]
+        },
+        {
+          "key": "value-creation-exits",
+          "title": "Value creation, exits and recaps",
+          "keyIdeas": [
+            "Returns come from EBITDA growth, multiple change and debt paydown. Be able to split a deal into all three.",
+            "Do not rely on multiple expansion. Assume you exit at or below the entry multiple.",
+            "A dividend recap returns cash early, which helps IRR, but adds debt and does little for MOIC."
+          ],
+          "questions": ["lbo-0605", "lbo-0611", "lbo-0614", "lbo-0619", "lbo-0627", "lbo-0631", "lbo-0634", "lbo-0662", "lbo-0666", "lbo-0667", "lbo-0673", "lbo-0674", "lbo-0692", "lbo-0689", "lbo-0694", "lbo-1978", "lbo-1969", "lbo-1982", "lbo-0644", "lbo-1980"]
+        },
+        {
+          "key": "pe-advanced",
+          "title": "Fund structures and advanced topics",
+          "keyIdeas": [
+            "DPI is cash already returned; TVPI adds the paper value still held. Early funds show low DPI and often negative returns (the J-curve).",
+            "A continuation fund lets a manager keep an asset longer, but the manager is on both sides, so the price needs outside checks.",
+            "An LBO sets a floor price: the most a sponsor can pay and still reach its target return."
+          ],
+          "questions": ["lbo-0638", "lbo-0649", "lbo-0670", "lbo-0671", "lbo-0678", "lbo-0679", "lbo-0681", "lbo-0683", "lbo-0685", "lbo-0686", "lbo-0697", "lbo-1800", "lbo-0610"]
+        }
+      ]
+    },
+    {
+      "key": "markets",
+      "title": "Markets and general finance",
+      "subject": "markets-trading",
+      "summary": "Rates, bonds, stocks, options and the economy.",
+      "lessons": [
+        {
+          "key": "risk-return",
+          "title": "Time value, risk and return",
+          "keyIdeas": [
+            "NPV = present value of what you get minus what you pay. Take projects above zero at the right discount rate.",
+            "Diversification removes company-specific risk, not market risk. That is why only market risk earns a premium.",
+            "Real return is about nominal return minus inflation."
+          ],
+          "questions": ["mkt-0703", "mkt-0727", "mkt-0736", "mkt-0754", "mkt-0753", "mkt-0710", "mkt-0712", "mkt-0709", "mkt-0735", "mkt-0752", "mkt-0751", "mkt-0772", "mkt-1808", "mkt-0706", "mkt-0729", "mkt-0786", "mkt-0792"]
+        },
+        {
+          "key": "bonds-rates",
+          "title": "Bonds, yields and interest rates",
+          "keyIdeas": [
+            "Bond prices and yields move in opposite directions, and longer bonds move more.",
+            "An inverted curve means the market expects lower short rates ahead, often because it expects a slowdown.",
+            "Compare a tax-free yield with a taxable one by dividing it by (1 - tax rate)."
+          ],
+          "questions": ["mkt-0730", "mkt-0731", "mkt-0741", "mkt-0742", "mkt-0761", "mkt-0764", "mkt-0708", "mkt-0756", "mkt-0763", "mkt-0781", "mkt-1805", "mkt-1809", "mkt-1813", "mkt-1814", "mkt-2012", "mkt-2019", "mkt-0769", "mkt-1819", "mkt-0782", "mkt-0762", "mkt-0760"]
+        },
+        {
+          "key": "stocks-trading",
+          "title": "Stocks and trading",
+          "keyIdeas": [
+            "A price already reflects what people expect. Only new information should move it.",
+            "Always judge a return against a benchmark and the risk taken.",
+            "A short seller's gain is capped at 100%, and the loss is not capped."
+          ],
+          "questions": ["mkt-0704", "mkt-0711", "mkt-0707", "mkt-0715", "mkt-0716", "mkt-0717", "mkt-0718", "mkt-0719", "mkt-0739", "mkt-0744", "mkt-0745", "mkt-0746", "mkt-0747", "mkt-0770", "mkt-0771", "mkt-0725", "mkt-0713", "mkt-0758", "mkt-0791", "mkt-0789", "mkt-1810", "mkt-0720"]
+        },
+        {
+          "key": "derivatives-fx",
+          "title": "Options, derivatives and currencies",
+          "keyIdeas": [
+            "Options gain value from time and volatility. Interest rates and dividends matter less.",
+            "Put-call parity: call - put = stock - present value of the strike.",
+            "Forward exchange rates come from the gap in interest rates. They are not forecasts."
+          ],
+          "questions": ["mkt-0705", "mkt-0734", "mkt-0740", "mkt-0748", "mkt-0749", "mkt-0750", "mkt-0757", "mkt-0766", "mkt-0779", "mkt-0794", "mkt-0795", "mkt-0796", "mkt-0797", "mkt-0798", "mkt-0799", "mkt-0800", "mkt-0801", "mkt-0802", "mkt-1806", "mkt-1811", "mkt-1812", "mkt-1818", "mkt-1820"]
+        },
+        {
+          "key": "economy-policy",
+          "title": "Central banks, crises and the economy",
+          "keyIdeas": [
+            "Central banks set short rates and use bond buying to influence long ones. Governments use taxes and spending.",
+            "Trace any event the same way: inflation, then rates, then company costs and demand, then prices.",
+            "2008 in one chain: loose lending, securitization, high leverage, falling house prices, then a loss of trust between banks."
+          ],
+          "questions": ["mkt-0733", "mkt-0737", "mkt-0732", "mkt-0790", "mkt-0793", "mkt-0767", "mkt-0773", "mkt-0787", "mkt-1816", "mkt-2010", "mkt-2013", "mkt-2014", "mkt-0775", "mkt-0765", "mkt-0743", "mkt-0784"]
+        },
+        {
+          "key": "institutions-investing",
+          "title": "Banks, funds and client questions",
+          "keyIdeas": [
+            "Equity investors ask how much they could make. Credit investors ask how they could fail to be repaid.",
+            "For client questions, start with goals, time horizon and risk tolerance before any product.",
+            "Firepower = (target leverage x combined EBITDA) - existing net debt."
+          ],
+          "questions": ["mkt-0726", "mkt-0728", "mkt-0738", "mkt-0759", "mkt-0777", "mkt-0780", "mkt-0783", "mkt-0785", "mkt-0776", "mkt-0774", "mkt-0788", "mkt-2009", "mkt-2011", "mkt-2015", "mkt-2016", "mkt-2018"]
+        },
+        {
+          "key": "business-economics",
+          "title": "Business and economics basics",
+          "keyIdeas": [
+            "A budget is a plan you commit to; a forecast is your latest best guess.",
+            "Elasticity says how much demand moves when price or income moves.",
+            "For buy-or-rent questions, compare full costs over the same period, including the return on the cash you tie up."
+          ],
+          "questions": ["mkt-0721", "mkt-0722", "mkt-0723", "mkt-0714", "mkt-0724", "mkt-1807", "mkt-1815", "mkt-1817", "mkt-0755", "mkt-0768", "mkt-0778", "mkt-2017"]
+        }
+      ]
+    },
+    {
+      "key": "capital-markets",
+      "title": "Capital markets and leveraged finance",
+      "subject": "corporate-finance",
+      "summary": "How companies raise debt and equity, and how lenders think.",
+      "lessons": [
+        {
+          "key": "raising-capital",
+          "title": "Debt or equity: raising capital",
+          "keyIdeas": [
+            "Debt is cheaper and keeps ownership, but must be repaid on schedule. Equity is dearer and flexible.",
+            "Seniority order: secured loans, unsecured senior, subordinated, preferred, common. Cost rises as you go down.",
+            "Match the money to the use: long assets with long funding."
+          ],
+          "questions": ["ecm-1057", "ecm-1060", "ecm-1062", "ecm-1068", "ecm-1074", "ecm-1106", "ecm-1116", "ecm-1125", "ecm-1126", "ecm-1132", "ecm-1136", "ecm-1147", "ecm-1066", "ecm-2008", "ecm-1103", "ecm-1079", "ecm-1134", "ecm-1058"]
+        },
+        {
+          "key": "bond-yields",
+          "title": "Bond prices and yields",
+          "keyIdeas": [
+            "Quick yield to maturity: (coupon + (par - price) / years) / average of par and price.",
+            "Below par, YTM is above the current yield, which is above the coupon. Above par, the order flips.",
+            "Yield = risk-free rate + spread. The spread pays for default risk and poor liquidity."
+          ],
+          "questions": ["ecm-1064", "ecm-1069", "ecm-1070", "ecm-1073", "ecm-1083", "ecm-1086", "ecm-1097", "ecm-1100", "ecm-1105", "ecm-1113", "ecm-1114", "ecm-1138", "ecm-1155", "ecm-1830"]
+        },
+        {
+          "key": "bond-features",
+          "title": "Duration, calls and other bond features",
+          "keyIdeas": [
+            "Duration is roughly the % price change for a one-point change in yield. Long maturities and low coupons have more of it.",
+            "A call option helps the issuer, so callable bonds pay more. A put helps the holder, so puttable bonds pay less.",
+            "Yield to worst is the lowest yield across every date the bond could be repaid."
+          ],
+          "questions": ["ecm-1081", "ecm-1087", "ecm-1101", "ecm-1119", "ecm-1137", "ecm-1140", "ecm-1141", "ecm-1145", "ecm-1165"]
+        },
+        {
+          "key": "levfin-covenants",
+          "title": "Loans, high yield and covenants",
+          "keyIdeas": [
+            "Loans: secured, floating, can be repaid early, tighter covenants. High-yield bonds: usually unsecured, fixed, call protected, looser covenants.",
+            "Maintenance covenants are tested every quarter. Incurrence covenants only when the company takes an action, such as adding debt.",
+            "Look at cushion: how far can EBITDA fall before a covenant breaks?"
+          ],
+          "questions": ["ecm-1059", "ecm-1071", "ecm-1082", "ecm-1099", "ecm-1075", "ecm-1094", "ecm-1144", "ecm-1159", "ecm-1148", "ecm-1150", "ecm-2003", "ecm-1110", "ecm-1131", "ecm-1142", "ecm-1146", "ecm-1127", "ecm-1164", "ecm-1093"]
+        },
+        {
+          "key": "credit-analysis",
+          "title": "Credit analysis and ratings",
+          "keyIdeas": [
+            "Start with leverage, coverage and free cash flow after debt service, then ask how stable they are.",
+            "The downside case matters most to a lender, because a lender's upside is capped.",
+            "Losing investment grade narrows the pool of buyers, so one notch can move cost more than the numbers suggest."
+          ],
+          "questions": ["ecm-1061", "ecm-1063", "ecm-1065", "ecm-1072", "ecm-1080", "ecm-1084", "ecm-1095", "ecm-1123", "ecm-1124", "ecm-1128", "ecm-1133", "ecm-1157", "ecm-1158", "ecm-2007", "ecm-1832", "ecm-1120", "ecm-1092", "ecm-1108", "ecm-1163", "ecm-1135", "ecm-1143"]
+        },
+        {
+          "key": "ipos",
+          "title": "IPOs and follow-on offerings",
+          "keyIdeas": [
+            "Steps: pick banks, file with the regulator, roadshow, build the book, price, trade, stabilize.",
+            "Primary shares bring the company money; secondary shares only pay existing holders.",
+            "IPOs are priced at a discount to reward investors for risk. A huge first-day jump is money left on the table."
+          ],
+          "questions": ["ecm-1067", "ecm-1076", "ecm-1078", "ecm-1085", "ecm-1089", "ecm-1090", "ecm-1091", "ecm-1102", "ecm-1104", "ecm-1107", "ecm-1109", "ecm-1111", "ecm-1112", "ecm-1115", "ecm-1121", "ecm-1122", "ecm-1130", "ecm-1129", "ecm-2004", "ecm-2005", "ecm-2006"]
+        },
+        {
+          "key": "convertibles-spacs",
+          "title": "Convertibles, warrants and SPACs",
+          "keyIdeas": [
+            "Convertible = bond + call option on the stock. The issuer pays a lower coupon and gives up some upside.",
+            "Conversion price = par / shares per bond. Conversion value = shares per bond x stock price.",
+            "In a SPAC, look at redemptions, the sponsor's shares and warrants to find the real dilution."
+          ],
+          "questions": ["ecm-1077", "ecm-1088", "ecm-1096", "ecm-1098", "ecm-1117", "ecm-1118", "ecm-1139", "ecm-1149", "ecm-1151", "ecm-1152", "ecm-1153", "ecm-1154", "ecm-1156", "ecm-1160", "ecm-1161", "ecm-1162", "ecm-1831"]
+        }
+      ]
+    },
+    {
+      "key": "restructuring",
+      "title": "Restructuring and distressed",
+      "subject": "corporate-finance",
+      "summary": "What happens when a company can't pay, and who gets what.",
+      "lessons": [
+        {
+          "key": "distress-options",
+          "title": "Signs of distress and the options",
+          "keyIdeas": [
+            "Liquidity means running out of cash. Solvency means owing more than the business is worth. The fix differs.",
+            "Out of court is faster and cheaper but needs lenders to agree. In court is slower but can bind holdouts.",
+            "A 13-week cash flow model shows how long the company has. Start there."
+          ],
+          "questions": ["rx-1168", "rx-1169", "rx-1171", "rx-1172", "rx-1173", "rx-1175", "rx-1179", "rx-1184", "rx-1188", "rx-1189", "rx-1196", "rx-1198", "rx-1199", "rx-1202", "rx-1833", "rx-1988", "rx-1990", "rx-1998", "rx-1215", "rx-1180", "rx-1185", "rx-1996", "rx-1997", "rx-2002", "rx-1224"]
+        },
+        {
+          "key": "bankruptcy-process",
+          "title": "Bankruptcy and distressed sales",
+          "keyIdeas": [
+            "Chapter 7 is a liquidation. Chapter 11 is a reorganization: the doors stay open while a plan is agreed.",
+            "Absolute priority: DIP and administrative claims, secured, unsecured, then equity. Each level is paid in full before the next gets anything.",
+            "A Section 363 sale is quick and passes assets largely free of old claims, so buyers pay for certainty."
+          ],
+          "questions": ["rx-1166", "rx-1167", "rx-1176", "rx-1987", "rx-1989", "rx-1991", "rx-1992", "rx-1999", "rx-1201", "rx-1214", "rx-1222", "rx-1223", "rx-2000", "rx-1178", "rx-1181", "rx-1183", "rx-1186", "rx-1206", "rx-1182"]
+        },
+        {
+          "key": "distressed-valuation",
+          "title": "Valuing distressed companies",
+          "keyIdeas": [
+            "Compare two values: as a going concern and in liquidation. The higher one guides the plan.",
+            "Normalize first: strip out one-off costs and problems a buyer would fix.",
+            "With negative or tiny earnings, lean on asset values, revenue, or a recovery-year multiple."
+          ],
+          "questions": ["rx-1170", "rx-1174", "rx-1177", "rx-1187", "rx-1193", "rx-1195", "rx-1197", "rx-1204", "rx-1205", "rx-1207", "rx-1208"]
+        },
+        {
+          "key": "recovery-waterfalls",
+          "title": "Recovery waterfalls",
+          "keyIdeas": [
+            "Run the waterfall: value the business, pay senior claims first, and stop when value runs out.",
+            "The fulcrum security is the one partly covered. It usually becomes the new equity.",
+            "Recovery % = value reaching the class / its claim."
+          ],
+          "questions": ["rx-1191", "rx-1192", "rx-1200", "rx-1203", "rx-1209", "rx-1211", "rx-1834", "rx-1835", "rx-1993", "rx-1994"]
+        },
+        {
+          "key": "creditor-strategy",
+          "title": "Creditor strategy and distressed investing",
+          "keyIdeas": [
+            "Creditors can be ranked by contract, by lien, by which entity owes them, and by maturity.",
+            "Read the documents: unrestricted subsidiaries, drop-downs and uptiers all move value away from lenders who were not careful.",
+            "Before you buy distressed debt, know your recovery in the bad case and who controls the process."
+          ],
+          "questions": ["rx-1190", "rx-1194", "rx-1210", "rx-1212", "rx-1213", "rx-1216", "rx-1217", "rx-1218", "rx-1219", "rx-1220", "rx-1221", "rx-1225", "rx-1226", "rx-1995", "rx-2001"]
+        }
+      ]
+    },
+    {
+      "key": "fig",
+      "title": "Banks and insurance (FIG)",
+      "subject": "valuation",
+      "summary": "Why financial companies need their own statements, ratios and models.",
+      "lessons": [
+        {
+          "key": "bank-basics",
+          "title": "How banks make money",
+          "keyIdeas": [
+            "A bank's raw material is money: net interest income = yield on assets - cost of funding.",
+            "The provision is the expense on the income statement; the allowance is the reserve on the balance sheet. A later charge-off draws the reserve down, so profit is only hit once.",
+            "Growth is limited by capital and deposits, not by demand alone."
+          ],
+          "questions": ["fig-0980", "fig-0977", "fig-0992", "fig-0993", "fig-0996", "fig-0999", "fig-1000", "fig-1006", "fig-1010", "fig-1011", "fig-1014", "fig-1034", "fig-1053", "fig-1054", "fig-1823", "fig-2030", "fig-2032"]
+        },
+        {
+          "key": "bank-capital",
+          "title": "Bank capital and regulation",
+          "keyIdeas": [
+            "CET1 ratio = common equity after deductions / risk-weighted assets. Riskier loans need more capital.",
+            "Capital protects against losses; liquidity protects against withdrawals. A bank needs both.",
+            "Capital above the minimum can fund loans, deals, dividends or buybacks."
+          ],
+          "questions": ["fig-0979", "fig-0986", "fig-1008", "fig-1013", "fig-1017", "fig-1021", "fig-1022", "fig-1025", "fig-1027", "fig-1028", "fig-1041", "fig-1043"]
+        },
+        {
+          "key": "bank-valuation",
+          "title": "Valuing banks and asset managers",
+          "keyIdeas": [
+            "Interest is an operating item for a bank, so EV and unlevered free cash flow don't work. Use P/TBV, P/E and dividend discount models.",
+            "P/TBV is about (ROTCE - g) / (cost of equity - g). A bank earning just its cost of equity trades near 1.0x.",
+            "Dividends in the model are whatever is left after holding enough capital for growth."
+          ],
+          "questions": ["fig-0978", "fig-0981", "fig-0989", "fig-0997", "fig-0998", "fig-1009", "fig-1015", "fig-1019", "fig-1038", "fig-1039", "fig-1042", "fig-1048", "fig-1049", "fig-1050", "fig-1052", "fig-1056", "fig-1825", "fig-2027", "fig-2028", "fig-2029", "fig-2031"]
+        },
+        {
+          "key": "bank-deals",
+          "title": "Bank mergers and investing in banks",
+          "keyIdeas": [
+            "Judge a bank deal on EPS accretion, tangible book dilution, earn-back time and capital after closing.",
+            "Regulators limit debt on banks, so sponsors take minority stakes and rely on growth and multiple change.",
+            "Loan marks at closing hit book value first, then partly come back as income."
+          ],
+          "questions": ["fig-0987", "fig-0988", "fig-1001", "fig-1002", "fig-1003", "fig-1004", "fig-1005", "fig-1007", "fig-1018", "fig-1029", "fig-1030", "fig-1031", "fig-1044", "fig-1045", "fig-1046", "fig-1047", "fig-1051", "fig-1829"]
+        },
+        {
+          "key": "insurance",
+          "title": "How insurers work",
+          "keyIdeas": [
+            "Combined ratio = loss ratio + expense ratio. Below 100% means the insurer makes money before investment income.",
+            "Premiums come first and claims later. The money held in between (the float) earns the investment income.",
+            "Reserves are estimates. Setting them too low flatters profit today and hurts it later."
+          ],
+          "questions": ["fig-0982", "fig-0984", "fig-0985", "fig-0994", "fig-0995", "fig-1012", "fig-1016", "fig-1024", "fig-1032", "fig-1035", "fig-1036", "fig-1055", "fig-1822", "fig-1826"]
+        },
+        {
+          "key": "insurance-valuation",
+          "title": "Valuing insurers",
+          "keyIdeas": [
+            "Use P/BV against ROE, P/E and dividend discount models. EV multiples don't fit.",
+            "Life policies last for decades, so embedded value (net assets + the value of business already written) matters.",
+            "Statutory accounts protect policyholders and decide dividends; GAAP accounts are for investors."
+          ],
+          "questions": ["fig-0983", "fig-0990", "fig-0991", "fig-1020", "fig-1023", "fig-1026", "fig-1033", "fig-1037", "fig-1040", "fig-1824", "fig-1827", "fig-1828"]
+        }
+      ]
+    },
+    {
+      "key": "technology",
+      "title": "Technology, media and power",
+      "subject": "valuation",
+      "summary": "Software, chips, internet, hardware and clean energy.",
+      "lessons": [
+        {
+          "key": "tech-overview",
+          "title": "Tech sector overview and deals",
+          "keyIdeas": [
+            "Match the multiple to the stage: revenue for high growth, EBITDA or free cash flow once margins settle.",
+            "Software and internet carry little debt because their assets are people and code; hardware and chips behave more like industrials.",
+            "For \"recent deal\" questions, prepare your own: buyer, price, multiple, reason, and your view."
+          ],
+          "questions": ["tech-0832", "tech-0833", "tech-0834", "tech-0835", "tech-0836", "tech-0837", "tech-0838", "tech-0839", "tech-0840", "tech-0841", "tech-0842", "tech-0843", "tech-0844", "tech-0845", "tech-0846", "tech-0847", "tech-0848", "tech-0849", "tech-0850", "tech-0851", "tech-0852", "tech-0853", "tech-0854", "tech-0855", "tech-0856", "tech-0857", "tech-0858"]
+        },
+        {
+          "key": "saas-metrics",
+          "title": "SaaS metrics",
+          "keyIdeas": [
+            "Ending ARR = beginning + new + upsell - churn and downgrades. Net retention leaves out new customers; gross retention also leaves out upsell.",
+            "LTV = yearly gross profit per customer / churn. Compare it with CAC, and check the payback period too.",
+            "Rule of 40: growth % + margin % of 40 or more. It can hide weak retention or heavy stock pay."
+          ],
+          "questions": ["tech-0930", "tech-0934", "tech-0935", "tech-0938", "tech-0942", "tech-0943", "tech-0944", "tech-0945", "tech-0946", "tech-0951", "tech-0952", "tech-0955", "tech-0956", "tech-0957", "tech-0958", "tech-0959", "tech-0960", "tech-0962", "tech-0970", "tech-0975"]
+        },
+        {
+          "key": "software-models",
+          "title": "Software business models",
+          "keyIdeas": [
+            "Horizontal software sells one tool to every industry; vertical software sells many tools to one. Vertical is smaller but stickier.",
+            "Moving from licenses to subscriptions lowers revenue and profit first and raises both later.",
+            "Ask what makes a customer stay: data, workflow, integrations, or just habit."
+          ],
+          "questions": ["tech-0931", "tech-0932", "tech-0933", "tech-0936", "tech-0939", "tech-0947", "tech-0950", "tech-0954", "tech-0961", "tech-0963", "tech-0964", "tech-0971", "tech-0972", "tech-0974", "tech-2044", "tech-2048", "tech-2049"]
+        },
+        {
+          "key": "software-valuation",
+          "title": "Valuing software companies",
+          "keyIdeas": [
+            "Subscriptions get high multiples for predictable revenue, high gross margin and low CapEx, not for growth alone.",
+            "Upfront billing lifts cash above profit through deferred revenue. That help shrinks when growth slows.",
+            "Treat stock pay as a real cost when you compare free cash flow margins."
+          ],
+          "questions": ["tech-0937", "tech-0940", "tech-0941", "tech-0948", "tech-0949", "tech-0953", "tech-0965", "tech-0966", "tech-0967", "tech-0968", "tech-0969", "tech-0973", "tech-0976", "tech-2046", "tech-2047"]
+        },
+        {
+          "key": "internet",
+          "title": "Internet, marketplaces and payments",
+          "keyIdeas": [
+            "Marketplace revenue = GMV x take rate. Don't compare it with a retailer that books the full sale.",
+            "User businesses: users x engagement x revenue per user. Ask which of the three is growing.",
+            "Network effects are real only if the product gets better for each user as others join, and leaving is costly."
+          ],
+          "questions": ["tech-0883", "tech-0884", "tech-0885", "tech-0886", "tech-0887", "tech-0888", "tech-0889", "tech-0890", "tech-0891", "tech-0892", "tech-0893", "tech-0894", "tech-0895", "tech-0896", "tech-0897", "tech-0898", "tech-0899", "tech-0900", "tech-1821", "tech-2045"]
+        },
+        {
+          "key": "semiconductors",
+          "title": "Semiconductors",
+          "keyIdeas": [
+            "Fabless firms design, foundries build, integrated makers do both. Margins and CapEx follow from that.",
+            "Fabs are mostly fixed cost, so utilization drives profit.",
+            "The sector is cyclical: a low multiple on peak earnings can be expensive."
+          ],
+          "questions": ["tech-0901", "tech-0902", "tech-0903", "tech-0904", "tech-0905", "tech-0906", "tech-0907", "tech-0908", "tech-0909", "tech-0910", "tech-0911", "tech-0912", "tech-0913", "tech-0914", "tech-0915", "tech-0916", "tech-0917", "tech-0918", "tech-0919", "tech-0920", "tech-0921", "tech-0922", "tech-0923", "tech-0924", "tech-0925", "tech-0926", "tech-0927", "tech-0928", "tech-0929"]
+        },
+        {
+          "key": "hardware-services",
+          "title": "Hardware and IT services",
+          "keyIdeas": [
+            "Hardware has thin margins, inventory risk and product cycles. Recurring services raise its multiple.",
+            "IT services revenue = billable people x hours x utilization x rate. Growth needs hiring.",
+            "Long outsourcing contracts are worth more than project work because you can see the revenue coming."
+          ],
+          "questions": ["tech-0859", "tech-0860", "tech-0861", "tech-0862", "tech-0863", "tech-0864", "tech-0865", "tech-0866", "tech-0867", "tech-0868", "tech-0869", "tech-0870", "tech-0871", "tech-0872", "tech-0873", "tech-0874", "tech-0875", "tech-0876", "tech-0877", "tech-0878", "tech-0879", "tech-0880", "tech-0881", "tech-0882"]
+        },
+        {
+          "key": "clean-energy",
+          "title": "Clean energy, utilities and infrastructure",
+          "keyIdeas": [
+            "Yearly output = capacity (MW) x capacity factor x 8,760 hours.",
+            "A long power contract makes cash flow bond-like, so lenders fund more of it. Merchant plants carry price risk.",
+            "DSCR = cash flow available for debt service / debt service. Project lenders size debt off it, much as corporate lenders use Debt / EBITDA."
+          ],
+          "questions": ["tech-0803", "tech-0804", "tech-0805", "tech-0806", "tech-0807", "tech-0808", "tech-0809", "tech-0810", "tech-0811", "tech-0812", "tech-0813", "tech-0814", "tech-0815", "tech-0816", "tech-0817", "tech-0818", "tech-0819", "tech-0820", "tech-0821", "tech-0822", "tech-0823", "tech-0824", "tech-0825", "tech-0826", "tech-0827", "tech-0828", "tech-0829", "tech-0830", "tech-0831"]
+        }
+      ]
+    },
+    {
+      "key": "real-estate",
+      "title": "Real estate and REITs",
+      "subject": "valuation",
+      "summary": "Properties, developments and the companies that own them.",
+      "lessons": [
+        {
+          "key": "property-basics",
+          "title": "Properties, NOI and cap rates",
+          "keyIdeas": [
+            "Property value = NOI / cap rate. A lower cap rate means a higher price for the same income.",
+            "NOI stops before debt, tax, and usually before large capital costs.",
+            "Shorter leases mean more risk and more upside: hotels reprice nightly, offices every five to ten years."
+          ],
+          "questions": ["re-1227", "re-1228", "re-1229", "re-1232", "re-1233", "re-1236", "re-1240", "re-1241", "re-1243", "re-1244", "re-1247", "re-1252", "re-1253", "re-1254", "re-1255", "re-1261", "re-1248", "re-1239", "re-2041", "re-2042", "re-2043", "re-1836", "re-1837", "re-1273", "re-1259", "re-1260", "re-1270"]
+        },
+        {
+          "key": "development",
+          "title": "Development, renovation and waterfalls",
+          "keyIdeas": [
+            "Development profit comes from the gap between yield on cost (NOI / total cost) and the market cap rate.",
+            "Equity goes in first, then the construction loan is drawn as costs are paid, with interest added to the balance.",
+            "In a waterfall, investors get their preferred return first, then the developer's share steps up."
+          ],
+          "questions": ["re-1234", "re-1242", "re-1246", "re-1256", "re-1257", "re-1258", "re-1264", "re-1267", "re-1274", "re-1277", "re-1838", "re-1840"]
+        },
+        {
+          "key": "reit-basics",
+          "title": "How REITs work",
+          "keyIdeas": [
+            "REITs avoid corporate tax by paying out most of their taxable income, so they fund growth with new debt and equity.",
+            "FFO = net income + real estate depreciation - gains on sales. AFFO also takes out upkeep spending and straight-line rent.",
+            "Buildings are depreciated in the accounts even when their market value is rising."
+          ],
+          "questions": ["re-1230", "re-1235", "re-1237", "re-1238", "re-1262", "re-1265", "re-1268", "re-1275", "re-1276"]
+        },
+        {
+          "key": "reit-valuation",
+          "title": "Valuing REITs",
+          "keyIdeas": [
+            "NAV = value of properties at market cap rates + other assets - liabilities. Compare it with the share price.",
+            "P/FFO and P/AFFO replace P/E.",
+            "A REIT trading above NAV can issue shares and grow; one trading below should sell property or buy back stock."
+          ],
+          "questions": ["re-1231", "re-1245", "re-1249", "re-1250", "re-1251", "re-1263", "re-1266", "re-1269", "re-1271", "re-1272", "re-1839", "re-1841", "re-2039", "re-2040"]
+        }
+      ]
+    },
+    {
+      "key": "energy",
+      "title": "Oil, gas, mining and power",
+      "subject": "valuation",
+      "summary": "Valuing companies whose main asset runs out.",
+      "lessons": [
+        {
+          "key": "oil-gas-basics",
+          "title": "Reserves, metrics and accounting",
+          "keyIdeas": [
+            "Upstream moves with prices, midstream earns fees, downstream earns the spread. Risk and multiples follow.",
+            "EBITDAX adds back exploration cost, so companies using successful efforts and full cost can be compared.",
+            "Reserve life = proved reserves / yearly production."
+          ],
+          "questions": ["oil-1280", "oil-1288", "oil-1289", "oil-1290", "oil-1291", "oil-1292", "oil-1294", "oil-1298", "oil-1299", "oil-1303", "oil-1305", "oil-1307", "oil-1309", "oil-1310", "oil-1316", "oil-1286", "oil-1285", "oil-1287", "oil-1297"]
+        },
+        {
+          "key": "nav-mining-deals",
+          "title": "NAV models, mining and power plants",
+          "keyIdeas": [
+            "A NAV model runs production to zero, so there is no terminal value.",
+            "Use the forward curve for near years and a flat long-term price after, then test other prices.",
+            "Riskier reserves get a lower recovery factor or a higher discount rate, not both."
+          ],
+          "questions": ["oil-1278", "oil-1279", "oil-1281", "oil-1282", "oil-1283", "oil-1284", "oil-1293", "oil-1295", "oil-1296", "oil-1300", "oil-1301", "oil-1302", "oil-1304", "oil-1306", "oil-1308", "oil-1311", "oil-1312", "oil-1313", "oil-1314", "oil-1315", "oil-2033", "oil-2034", "oil-2035", "oil-2036", "oil-2037", "oil-2038"]
+        }
+      ]
+    },
+    {
+      "key": "industries",
+      "title": "Other industry groups",
+      "subject": "valuation",
+      "summary": "Healthcare, consumer, industrials, media and the public sector.",
+      "lessons": [
+        {
+          "key": "healthcare",
+          "title": "Healthcare",
+          "keyIdeas": [
+            "Value a drug pipeline by probability: peak sales x chance of approval, discounted, drug by drug.",
+            "Drug value ends at patent expiry, so a normal terminal value is usually wrong.",
+            "Cash runway against the next trial result drives when a biotech should raise money."
+          ],
+          "questions": ["hc-1317", "hc-1318", "hc-1319", "hc-1320", "hc-1321", "hc-1322", "hc-1323", "hc-1324", "hc-1325", "hc-1326", "hc-1327", "hc-1328", "hc-2020", "hc-2021", "hc-2022", "hc-2023", "hc-2024", "hc-2025", "hc-2026"]
+        },
+        {
+          "key": "consumer-industrials",
+          "title": "Consumer, retail and industrials",
+          "keyIdeas": [
+            "Retail: stores x sales per store, same-store growth, margin, and lease costs (hence EBITDAR).",
+            "Industrials: orders, backlog, utilization and where you are in the cycle.",
+            "For \"how would you grow it\" cases: volume, price, new products, new places, then cost."
+          ],
+          "questions": ["con-1329", "con-1330", "con-1331", "con-1332", "con-1334", "con-1335", "con-1337", "con-1338", "con-1339", "con-1340", "con-1341", "con-1342", "con-1343", "con-1344", "con-1345", "con-1346", "con-1842", "con-1843", "con-1844", "con-1845", "con-2050", "con-2051", "con-2052", "con-2053", "con-2054", "con-2055"]
+        },
+        {
+          "key": "media-telecom-public",
+          "title": "Media, telecom, sports and public finance",
+          "keyIdeas": [
+            "Telecom and towers are capital-heavy with steady contracts; media depends on audience and content cost.",
+            "Subscribers x revenue per user x (1 - churn) is the base of most forecasts here.",
+            "Scarce assets such as sports teams sell on rarity as much as on cash flow."
+          ],
+          "questions": ["con-1333", "con-1336", "pub-1347", "pub-1348", "med-2056", "med-2057", "med-2058", "med-2059", "med-2060", "med-2061", "med-2062"]
+        }
+      ]
+    },
+    {
+      "key": "funds-activism",
+      "title": "Funds, activists and secondaries",
+      "subject": "lbo-private-equity",
+      "summary": "How investors on the other side of the table work.",
+      "lessons": [
+        {
+          "key": "funds-activism",
+          "title": "Private capital, activism and hedge funds",
+          "keyIdeas": [
+            "Fund terms: a yearly management fee, then a hurdle return to investors, a catch-up, and a share of profits (carry).",
+            "Activists look for weak returns, spare cash, a messy portfolio or poor governance. The best defense is fixing those first.",
+            "For a hedge fund idea, give expected value: each outcome x its probability, and what would prove you wrong."
+          ],
+          "questions": ["pca-2063", "pca-2064", "pca-2065", "pca-2066", "pca-2067", "pca-2068", "pca-2069", "pca-2070", "act-2071", "act-2072", "act-2073", "act-2074", "act-2075", "act-2076", "hf-2077", "hf-2085", "hf-2086", "hf-2087", "hf-2088", "hf-2089", "hf-2090"]
+        }
+      ]
+    },
+    {
+      "key": "fit",
+      "title": "Fit and motivation",
+      "subject": "management-strategy",
+      "summary": "Why this career, this firm, and you.",
+      "lessons": [
+        {
+          "key": "why-banking",
+          "title": "Why banking",
+          "keyIdeas": [
+            "Give it a beginning, a middle and an end: the spark, the proof you went and tested it, and the link to this seat.",
+            "Show that you know the bad parts of the job and say why you still want it."
+          ],
+          "questions": ["why-1351", "why-1359", "why-1365", "why-1366", "why-1367", "why-1369", "why-1370", "why-1372", "why-1375", "why-1376", "why-1378", "why-1380", "why-1383", "why-1392", "why-1394", "why-1395", "why-1396", "why-1400", "why-1417", "why-1427", "why-1429", "why-1432", "why-1426", "why-1399", "why-1401"]
+        },
+        {
+          "key": "why-this-firm",
+          "title": "Why this firm",
+          "keyIdeas": [
+            "One fact that is only true of this firm beats five that fit every bank. A named deal or a person you spoke with works well.",
+            "Link each fact to something you have done or want to learn."
+          ],
+          "questions": ["why-1349", "why-1350", "why-1356", "why-1360", "why-1368", "why-1371", "why-1377", "why-1381", "why-1391", "why-1409", "why-1412", "why-1419", "why-1425", "why-1434"]
+        },
+        {
+          "key": "why-this-group",
+          "title": "Why this group",
+          "keyIdeas": [
+            "Know one trend, one recent deal and one company in the group's space.",
+            "Say what the group's work is like, and why that kind of work suits you."
+          ],
+          "questions": ["why-1352", "why-1357", "why-1358", "why-1361", "why-1362", "why-1363", "why-1379", "why-1384", "why-1386", "why-1388", "why-1389", "why-1398", "why-1410", "why-1413", "why-1423", "why-1430"]
+        },
+        {
+          "key": "how-banks-work",
+          "title": "What bankers do and how banks work",
+          "keyIdeas": [
+            "Coverage groups own the client relationship; product groups own the execution.",
+            "Explain the job through one deal: who does what from pitch to close."
+          ],
+          "questions": ["why-1354", "why-1373", "why-1374", "why-1385", "why-1393", "why-1404", "why-1405", "why-1406", "why-1407", "why-1408", "why-1414", "why-1421", "why-1422", "why-1428", "why-1431", "why-1390"]
+        },
+        {
+          "key": "offers-closing",
+          "title": "Offers, logistics and closing questions",
+          "keyIdeas": [
+            "Be honest about other processes and brief about them. Interviewers check.",
+            "Have three questions ready that you could not have answered from the website."
+          ],
+          "questions": ["why-1353", "why-1355", "why-1364", "why-1382", "why-1387", "why-1397", "why-1402", "why-1403", "why-1411", "why-1415", "why-1416", "why-1418", "why-1420", "why-1424", "why-1433", "why-1846"]
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "title": "Your story and experience",
+      "subject": "management-strategy",
+      "summary": "Your resume, your past deals and your background.",
+      "lessons": [
+        {
+          "key": "walk-me-through",
+          "title": "Your resume and story",
+          "keyIdeas": [
+            "Ninety seconds: where you started, two turning points, and why you are here today.",
+            "Every line on your resume needs a result you can explain in two sentences."
+          ],
+          "questions": ["story-1435", "story-1437", "story-1441", "story-1443", "story-1451", "story-1458", "story-1463", "story-1484", "story-1485", "story-1486", "story-1490", "story-1491", "story-1492", "team-1498", "chal-1534"]
+        },
+        {
+          "key": "past-deals",
+          "title": "Past deals and internships",
+          "keyIdeas": [
+            "For each deal, know the companies, size, multiple, reason, your part, and what you would have done differently.",
+            "Never share confidential details. Say so, and describe the work in general terms."
+          ],
+          "questions": ["story-1436", "story-1440", "story-1444", "story-1445", "story-1447", "story-1448", "story-1449", "story-1452", "story-1455", "story-1456", "story-1465", "story-1469", "story-1470", "story-1471", "story-1472", "story-1475", "story-1476", "story-1481", "story-1480", "story-1479", "story-1466", "story-1487", "story-1496"]
+        },
+        {
+          "key": "background-gaps",
+          "title": "School, background and gaps",
+          "keyIdeas": [
+            "Own the weak spot in one sentence, then give proof that it won't be a problem.",
+            "Turn a non-finance background into something the team lacks."
+          ],
+          "questions": ["story-1438", "story-1439", "story-1442", "story-1446", "story-1450", "story-1453", "story-1454", "story-1457", "story-1459", "story-1460", "story-1461", "story-1462", "story-1464", "story-1467", "story-1468", "story-1473", "story-1474", "story-1477", "story-1478", "story-1482", "story-1483", "story-1488", "story-1489", "story-1493", "story-1494", "story-1495"]
+        }
+      ]
+    },
+    {
+      "key": "behavioral",
+      "title": "Behavioral stories",
+      "subject": "management-strategy",
+      "summary": "Stories to prepare once and use many times.",
+      "lessons": [
+        {
+          "key": "leadership",
+          "title": "Leadership",
+          "keyIdeas": [
+            "Use STAR: situation, task, action, result. Spend most of the time on your action.",
+            "Leadership without a title counts, and often makes the better story."
+          ],
+          "questions": ["team-1500", "team-1502", "team-1503", "team-1506", "team-1509", "team-1514", "team-1517", "team-1518", "team-1519", "team-1522", "team-1523"]
+        },
+        {
+          "key": "teamwork",
+          "title": "Teamwork and conflict",
+          "keyIdeas": [
+            "In conflict stories, show that you understood the other side before you tried to win.",
+            "Say \"we\" for the result and \"I\" for what you did."
+          ],
+          "questions": ["team-1497", "team-1499", "team-1501", "team-1504", "team-1505", "team-1507", "team-1508", "team-1510", "team-1511", "team-1512", "team-1513", "team-1515", "team-1516", "team-1520", "team-1521", "team-1524"]
+        },
+        {
+          "key": "pressure-priorities",
+          "title": "Pressure, priorities and deadlines",
+          "keyIdeas": [
+            "Show the method: list, rank by deadline and impact, tell people early, then do the work.",
+            "Pick a story with a real cost to failing."
+          ],
+          "questions": ["chal-1525", "chal-1526", "chal-1531", "chal-1535", "chal-1536", "chal-1537", "chal-1539", "chal-1541", "chal-1545", "chal-1547", "chal-1548", "chal-1550", "chal-1847", "chal-1540", "chal-1549", "chal-1557"]
+        },
+        {
+          "key": "initiative-achievements",
+          "title": "Achievements, initiative and problem solving",
+          "keyIdeas": [
+            "Put a number on the result where you can, and say what it was before.",
+            "One strong story can answer several of these. Map five stories to all the questions here."
+          ],
+          "questions": ["chal-1527", "chal-1530", "chal-1532", "chal-1533", "chal-1538", "chal-1542", "chal-1543", "chal-1544", "chal-1546", "chal-1551", "chal-1552", "chal-1554", "chal-1555", "chal-1558", "chal-1559", "chal-1561", "chal-1562", "chal-1564", "chal-1565", "chal-1566", "chal-1567"]
+        },
+        {
+          "key": "failure-feedback",
+          "title": "Mistakes, failure and feedback",
+          "keyIdeas": [
+            "Pick a real failure, own it quickly, and spend most of the answer on what you changed.",
+            "Finish with proof that the change worked."
+          ],
+          "questions": ["chal-1528", "chal-1529", "chal-1568", "chal-1569", "chal-1570", "chal-1571", "chal-1572", "chal-1573", "chal-1574", "chal-1858", "chal-1553", "chal-1556", "chal-1560", "chal-1563"]
+        },
+        {
+          "key": "situational-ethics",
+          "title": "Situational and ethics questions",
+          "keyIdeas": [
+            "Tell the truth early and to the right person. Hiding a mistake is always worse than the mistake.",
+            "For workload questions: clarify the need, offer options with times, and let the senior person choose."
+          ],
+          "questions": ["sit-1575", "sit-1576", "sit-1577", "sit-1578", "sit-1579", "sit-1580", "sit-1581", "sit-1582", "sit-1583", "sit-1584", "sit-1585", "sit-1586", "sit-1587", "sit-1588", "sit-1589", "sit-1590", "sit-1591", "sit-1592", "sit-1593", "sit-1594", "sit-1595", "sit-1596", "sit-1597", "sit-1598", "sit-1848"]
+        }
+      ]
+    },
+    {
+      "key": "personality",
+      "title": "Personality and curveballs",
+      "subject": "management-strategy",
+      "summary": "Who you are when the script runs out.",
+      "lessons": [
+        {
+          "key": "strengths-weaknesses",
+          "title": "Strengths, weaknesses and how you work",
+          "keyIdeas": [
+            "Choose a real weakness that isn't central to the job, and show what you are doing about it.",
+            "Back each strength with one short example."
+          ],
+          "questions": ["str-1646", "str-1647", "str-1604", "str-1607", "str-1615", "str-1616", "str-1618", "str-1619", "str-1621", "str-1625", "str-1627", "str-1629", "str-1631", "str-1632", "str-1636", "str-1638", "str-1640", "str-1642", "str-1645", "str-1648", "fit-1649", "fit-1650", "str-1850", "str-1600", "str-1606", "str-1613"]
+        },
+        {
+          "key": "curveballs",
+          "title": "Curveballs and interests",
+          "keyIdeas": [
+            "They are testing whether people would enjoy working late with you. Be specific and relaxed.",
+            "Take a second to think, pick one answer, and give one reason."
+          ],
+          "questions": ["str-1599", "str-1601", "str-1602", "str-1603", "str-1605", "str-1608", "str-1609", "str-1610", "str-1611", "str-1612", "str-1614", "str-1617", "str-1620", "str-1622", "str-1623", "str-1624", "str-1626", "str-1628", "str-1630", "str-1633", "str-1634", "str-1635", "str-1637", "str-1639", "str-1641", "str-1643", "str-1644", "str-1849", "str-1851", "str-1852"]
+        }
+      ]
+    },
+    {
+      "key": "markets-pitches",
+      "title": "Markets, deals and stock pitches",
+      "subject": "markets-trading",
+      "summary": "Opinions you must be able to defend on the day.",
+      "lessons": [
+        {
+          "key": "market-views",
+          "title": "Talking about markets",
+          "keyIdeas": [
+            "Look up today's levels before you walk in: the 10-year, the policy rate, the big indices and oil.",
+            "Give a view, the reason, and the risk to your view."
+          ],
+          "questions": ["deal-1652", "deal-1653", "deal-1655", "deal-1656", "deal-1657", "deal-1658", "deal-1659", "deal-1661", "deal-1668", "deal-1669", "deal-1670", "deal-1672", "deal-1674", "deal-1675", "deal-1678", "deal-1682", "deal-1683", "deal-1684", "deal-1685", "deal-1686", "deal-1688"]
+        },
+        {
+          "key": "deals-pitches",
+          "title": "Deals, companies and stock pitches",
+          "keyIdeas": [
+            "Pitch order: what it does, your call, why the market is wrong, valuation, catalysts, risks.",
+            "For a deal: who, how much, what multiple, why, how it was paid for, and whether you agree."
+          ],
+          "questions": ["deal-1651", "deal-1654", "deal-1660", "deal-1662", "deal-1663", "deal-1664", "deal-1665", "deal-1666", "deal-1667", "deal-1671", "deal-1673", "deal-1676", "deal-1677", "deal-1679", "deal-1680", "deal-1681", "deal-1687", "deal-1689", "deal-1690", "deal-1691"]
+        }
+      ]
+    },
+    {
+      "key": "brainteasers",
+      "title": "Brainteasers and market sizing",
+      "subject": "statistics-probability",
+      "summary": "Mental math, odds, riddles and estimates.",
+      "lessons": [
+        {
+          "key": "mental-math",
+          "title": "Mental math and quick calculations",
+          "keyIdeas": [
+            "Split hard products: 18 x 22 = 20^2 - 2^2.",
+            "For work and speed problems, add rates, not times."
+          ],
+          "questions": ["bt-1692", "bt-1693", "bt-1696", "bt-1853", "bt-1854", "bt-1855", "bt-1699", "bt-1702", "bt-1703", "bt-1704", "bt-1713", "bt-1729", "bt-1730", "bt-1733", "bt-1740", "bt-1748", "bt-1856", "bt-2078", "bt-2079", "bt-2080", "bt-2082", "bt-1700", "bt-1705"]
+        },
+        {
+          "key": "probability",
+          "title": "Probability and expected value",
+          "keyIdeas": [
+            "\"At least one\" is easier as 1 minus the chance of none.",
+            "Expected value = each outcome x its probability. Then say whether you would take the risk."
+          ],
+          "questions": ["bt-1694", "bt-1708", "bt-1710", "bt-1711", "bt-1712", "bt-1716", "bt-1721", "bt-1723", "bt-1736", "bt-1737", "bt-1738", "bt-1739", "bt-1741", "bt-1742", "bt-1751", "bt-1752", "bt-1753", "bt-1755", "bt-1728", "bt-2081"]
+        },
+        {
+          "key": "riddles",
+          "title": "Logic puzzles and riddles",
+          "keyIdeas": [
+            "Think aloud. They are marking the method, not only the answer.",
+            "Try a smaller version of the puzzle first."
+          ],
+          "questions": ["bt-1695", "bt-1697", "bt-1701", "bt-1706", "bt-1714", "bt-1715", "bt-1719", "bt-1722", "bt-1724", "bt-1726", "bt-1731", "bt-1734", "bt-1735", "bt-1745", "bt-1749", "bt-1750", "bt-1754", "bt-2084"]
+        },
+        {
+          "key": "market-sizing",
+          "title": "Market sizing and business cases",
+          "keyIdeas": [
+            "Structure first: population x share who buy x times a year x price. Then fill in round numbers.",
+            "End with a sanity check against something you know."
+          ],
+          "questions": ["bt-1698", "bt-1707", "bt-1709", "bt-1717", "bt-1718", "bt-1720", "bt-1725", "bt-1727", "bt-1732", "bt-1743", "bt-1744", "bt-1746", "bt-1747", "bt-1857", "bt-2083"]
+        }
+      ]
+    }
+  ]
+}

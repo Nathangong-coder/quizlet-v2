@@ -129,7 +129,7 @@ export default async function SetViewsLayout({
             editor.
           */}
           <ShareButton setId={id} visibility={toSetVisibility(set.visibility)} isOwner={isOwner} />
-          {!isOwner && viewerId && <ForkButton setId={id} />}
+          {!isOwner && viewerId && set.visibility !== 'members' && <ForkButton setId={id} />}
           {isOwner && (
             <>
               <Link

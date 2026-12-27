@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  SET_VISIBILITIES, READABLE_VISIBILITIES, toSetVisibility, canReadSet,
+  SET_VISIBILITIES, READABLE_VISIBILITIES, ANONYMOUS_VISIBILITIES, toSetVisibility, canReadSet,
   readableSetWhere, listableSetWhere, composeSetWhere,
 } from '@/lib/sets/visibility'
 
@@ -9,7 +9,7 @@ const OTHER = 'user-other'
 
 describe('SET_VISIBILITIES', () => {
   it('pins the vocabulary the Prisma column documents', () => {
-    expect([...SET_VISIBILITIES]).toEqual(['private', 'link', 'public'])
+    expect([...SET_VISIBILITIES]).toEqual(['private', 'members', 'link', 'public'])
   })
 
   it('READABLE_VISIBILITIES is exactly the non-private members', () => {
@@ -74,6 +74,15 @@ describe('canReadSet', () => {
     expect(canReadSet(pub, null)).toBe(true)
   })
 
+  it('opens a members set to anyone signed in and to nobody else', () => {
+    const members = { userId: OWNER, visibility: 'members' }
+    expect(canReadSet(members, OWNER)).toBe(true)
+    expect(canReadSet(members, OTHER)).toBe(true)
+    // Also what keeps its media out of the shared CDN cache:
+    // /api/assets/[id] asks canReadSet(set, null).
+    expect(canReadSet(members, null)).toBe(false)
+  })
+
   it('treats an unrecognised stored visibility as private', () => {
     expect(canReadSet({ userId: OWNER, visibility: 'garbage' }, OTHER)).toBe(false)
     expect(canReadSet({ userId: OWNER, visibility: 'garbage' }, OWNER)).toBe(true)
@@ -109,7 +118,8 @@ describe('readableSetWhere', () => {
     // the query to every set in the database, silently, while still returning
     // plausible results.
     const frag = readableSetWhere(null)
-    expect(frag).toEqual({ visibility: { in: READABLE_VISIBILITIES } })
+    expect(frag).toEqual({ visibility: { in: [...ANONYMOUS_VISIBILITIES] } })
+    expect([...ANONYMOUS_VISIBILITIES]).toEqual(['link', 'public'])
     expect(frag).not.toHaveProperty('OR')
   })
 

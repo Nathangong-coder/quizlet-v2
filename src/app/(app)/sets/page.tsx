@@ -13,6 +13,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { SignInButton } from '@/components/auth/SignInButton'
 import { loadSetStudySummaries } from '@/lib/sets/study-summary'
+import { NOT_A_COURSE_SET } from '@/lib/courses/where'
 import { QUIZ_HISTORY_WHERE } from '@/lib/quiz/history'
 import { AvatarMark } from '@/components/shell/AvatarMark'
 
@@ -67,8 +68,11 @@ export default async function SetsPage({
     )
   }
 
+  // A search reaches course lessons too; the plain list leaves them to /courses.
+  const listed = q ? {} : NOT_A_COURSE_SET
   const setWhere: Prisma.SetWhereInput = {
     userId: session.user.id,
+    ...listed,
   }
 
   // A leaf narrows to itself, a group to its leaves, an unknown value to
@@ -94,7 +98,7 @@ export default async function SetsPage({
     ]
   }
 
-  const [user, sets, folders, practiceTests, studyGuides, subjectRows] = await Promise.all([
+  const [user, sets, folders, practiceTests, studyGuides, subjectRows, courses] = await Promise.all([
     prisma.user.findUnique({ where: { id: session.user.id }, select: { id: true, name: true, handle: true, image: true, avatarUrl: true } }),
     prisma.set.findMany({ where: setWhere, orderBy: [{ updatedAt: 'desc' }, { title: 'asc' }], take: 200, select: { id: true, title: true, description: true, subject: true, createdAt: true, updatedAt: true, _count: { select: { cards: true } } } }),
     prisma.folder.findMany({ where: { userId: session.user.id, ...(q ? { OR: [{ name: { contains: q, mode: 'insensitive' } }, { description: { contains: q, mode: 'insensitive' } }] } : {}) }, orderBy: [{ updatedAt: 'desc' }, { name: 'asc' }], take: 200, select: { id: true, name: true, description: true, createdAt: true, updatedAt: true, _count: { select: { sets: true, notes: true, postmortems: true, children: true } } } }),
@@ -103,7 +107,8 @@ export default async function SetsPage({
     // Counts under the FULL scope (owner's sets, no subject filter), so the
     // chips still show the other subjects once one is chosen — a facet count
     // that drops to zero the moment you pick it is no facet at all.
-    prisma.set.groupBy({ by: ['subject'], where: { userId: session.user.id, subject: { not: null } }, _count: { _all: true } }),
+    prisma.set.groupBy({ by: ['subject'], where: { userId: session.user.id, subject: { not: null }, ...listed }, _count: { _all: true } }),
+    type === 'sets' && !q ? prisma.course.findMany({ where: { userId: session.user.id }, orderBy: { createdAt: 'asc' }, select: { id: true, title: true, _count: { select: { lessons: true } } } }) : [],
   ])
   const subjectCounts = countSubjects(subjectRows.map((r) => ({ subject: r.subject, count: r._count._all })))
 
@@ -156,6 +161,13 @@ export default async function SetsPage({
 
       {type === 'sets' && Object.keys(subjectCounts).length > 0 && (
         <SubjectFilterBar current={subject} basePath="/sets" otherParams={{ type, sort: sort !== 'recent' ? sort : undefined, q: q || undefined }} counts={subjectCounts} />
+      )}
+
+      {courses.length > 0 && (
+        <p className="text-sm text-muted-foreground">
+          Course lessons are kept with their course:{' '}
+          {courses.map((c, i) => <span key={c.id}>{i > 0 && ', '}<Link href={`/courses/${c.id}`} className="text-primary underline-offset-4 hover:underline">{c.title}</Link> ({c._count.lessons} lessons)</span>)}
+        </p>
       )}
 
       {activeRows.length === 0 ? <div className="flex min-h-[32vh] flex-col items-center justify-center rounded-2xl border border-dashed border-border px-6 py-16 text-center"><div className="rounded-full bg-muted p-3 text-muted-foreground"><Plus className="h-6 w-6" aria-hidden="true" /></div><h2 className="mt-4 text-xl font-semibold">{emptyMessage(type, q)}</h2><p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{type === 'sets' ? 'Start building your knowledge with a focused flashcard set.' : 'When you add something here, it will appear in this quiet library view.'}</p>{type === 'sets' && <Link href="/sets/new" className={cn(buttonVariants(), 'mt-6')}>Create a set</Link>}</div> : <ul className="border-t border-border/70">{activeRows.map((row) => <LibraryRow key={row.href} {...row} />)}</ul>}

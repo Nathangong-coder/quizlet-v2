@@ -32,7 +32,7 @@ export function CookieBanner() {
         <div
           role="region"
           aria-label="Cookie choices"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-xl border border-border bg-card p-4 text-sm shadow-[var(--shadow-md)] sm:inset-x-6 sm:bottom-6"
+          className="print:hidden fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-xl border border-border bg-card p-4 text-sm shadow-[var(--shadow-md)] sm:inset-x-6 sm:bottom-6"
         >
           <p className="font-medium">Cookies, briefly.</p>
           <p className="mt-1 text-muted-foreground">
