@@ -84,9 +84,13 @@ export type { WriteFormReqsBuildInput } from './write-form-reqs';
 
 export { WRITE_GRADER_PANEL_PROMPT } from './write-grader-panel';
 export { REVIEW_PANEL_GRADE_PROMPT } from './review-panel-grade';
+export { LESSON_ASK_PROMPT } from './lesson-ask';
+export type { LessonAskBuildInput } from './lesson-ask';
+
 export { SUPERVISE_DEFINITION_PROMPT } from './supervise-definition';
 export type { WriteGraderPanelBuildInput } from './write-grader-panel';
 
+import { LESSON_ASK_PROMPT } from './lesson-ask';
 import { MULTIPLE_CHOICE_PROMPT } from './multiple-choice';
 import { GRADE_SHORT_ANSWER_PROMPT } from './grade-short-answer';
 import { ANNOTATION_PROMPT } from './annotation';
@@ -134,4 +138,5 @@ export const PROMPT_REGISTRY = {
   [WRITE_GRADER_PANEL_PROMPT.id]: WRITE_GRADER_PANEL_PROMPT,
   [REVIEW_PANEL_GRADE_PROMPT.id]: REVIEW_PANEL_GRADE_PROMPT,
   [SUPERVISE_DEFINITION_PROMPT.id]: SUPERVISE_DEFINITION_PROMPT,
+  [LESSON_ASK_PROMPT.id]: LESSON_ASK_PROMPT,
 } as const;

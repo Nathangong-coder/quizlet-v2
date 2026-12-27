@@ -38,6 +38,8 @@ export const TASK_PROVIDER_PREFERENCE: Record<AiTask, readonly string[]> = {
   distractors: ['zai', 'deepseek', 'google'],
   'game-pieces': ['zai', 'deepseek', 'google'],
   'hot-seat': ['zai', 'deepseek', 'google'],
+  // Teaching a concept correctly is a judgment task, though it reads as writing.
+  'lesson-ask': ['deepseek', 'zai', 'google'],
   autocomplete: ['zai', 'deepseek', 'google'],
 }
 

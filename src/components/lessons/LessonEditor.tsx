@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -9,7 +9,10 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { LessonEditPage } from '@/lib/lessons/load'
+import { parseLecture } from '@/lib/lessons/markup'
+import { MODELS } from '@/lib/lessons/models'
 import { MAX_SECTIONS, notesToSections, type Section } from '@/lib/lessons/sections'
+import { Lecture } from './Lecture'
 
 interface Draft {
   key: number
@@ -110,7 +113,7 @@ export function LessonEditor({ page }: { page: LessonEditPage }) {
             </div>
             <div className="space-y-4">
               <Field label="Title"><Input value={d.title} maxLength={160} onChange={(e) => set(i, { title: e.target.value })} /></Field>
-              <Field label="Text" hint="Leave a blank line between paragraphs. Start a line with - for a bullet."><Textarea rows={6} maxLength={12_000} value={d.body} onChange={(e) => set(i, { body: e.target.value })} /></Field>
+              <Body draft={d} n={i + 1} onChange={(body) => set(i, { body })} />
               <details open={d.prompt !== '' || d.steps !== '' || undefined}>
                 <summary className="cursor-pointer text-sm font-medium">Worked example</summary>
                 <div className="mt-3 space-y-4">
@@ -139,6 +142,65 @@ export function LessonEditor({ page }: { page: LessonEditPage }) {
       </div>
     </div>
   )
+}
+
+const BLOCKS: { label: string; text: string }[] = [
+  { label: 'Subheading', text: '### A subheading' },
+  { label: 'Table', text: '| Term | Meaning |\n| First | What it means |\n| Second | What it means |' },
+  { label: 'Formula', text: '= Result = this + that' },
+  { label: 'What to remember', text: ':::remember\n- The first thing to keep\n- The second thing\n:::' },
+  { label: 'Small detail', text: ':::detail A detail people miss\nExplain it here.\n:::' },
+  { label: 'Common mistake', text: ':::mistake\nWhat people get wrong, and why.\n:::' },
+  { label: 'How to say it', text: ':::say\n"A short answer you could give out loud."\n:::' },
+  { label: 'Question with a hidden answer', text: ':::reveal Your question?\nThe answer.\n:::' },
+  { label: 'Worked steps', text: ':::steps The problem to solve.\nThe first step.\nThe second step.\n:::' },
+  { label: 'Multiple choice', text: ':::choice Your question?\n- A wrong answer\n* The right answer\n- Another wrong answer\n> Why the right answer is right.\n:::' },
+  { label: 'Number to work out', text: ':::number What is 25% of 200?\nanswer 50\n> 200 x 25% = 50.\n:::' },
+]
+
+/** The section's text, with ready-made blocks to insert and a preview. */
+function Body({ draft, n, onChange }: { draft: Draft; n: number; onChange: (body: string) => void }) {
+  const box = useRef<HTMLTextAreaElement>(null)
+  // Where the owner last was in the text. A box nobody has clicked in reports 0.
+  const cursor = useRef<number | null>(null)
+  const [preview, setPreview] = useState(false)
+
+  function insert(text: string) {
+    const at = cursor.current ?? draft.body.length
+    const before = draft.body.slice(0, at).trimEnd()
+    const after = draft.body.slice(at).trimStart()
+    onChange([before, text, after].filter(Boolean).join('\n\n'))
+    // Select what was added, so it can be typed over.
+    const start = before ? before.length + 2 : 0
+    requestAnimationFrame(() => { box.current?.focus(); box.current?.setSelectionRange(start, start + text.length) })
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <label htmlFor={`body-${draft.key}`} className="label mr-auto">Text</label>
+        {!preview && (
+          <select value="" aria-label={`Insert into section ${n}`} className="h-8 rounded-[4px] border border-input bg-card px-2 text-sm" onChange={(e) => insert(e.target.value)}>
+            <option value="">Insert…</option>
+            {BLOCKS.map((b) => <option key={b.label} value={b.text}>{b.label}</option>)}
+            <optgroup label="Live model">
+              {Object.entries(MODELS).map(([key, m]) => <option key={key} value={`:::model ${key}\nWhat to try with it.\n:::`}>{m.title}</option>)}
+            </optgroup>
+          </select>
+        )}
+        <Button size="sm" variant="outline" aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? 'Keep writing' : 'Preview'}</Button>
+      </div>
+      {preview
+        ? <div className="rounded-lg border border-border bg-background p-4"><Preview body={draft.body} /></div>
+        : <Textarea id={`body-${draft.key}`} ref={box} rows={10} maxLength={12_000} value={draft.body} onChange={(e) => onChange(e.target.value)} onSelect={(e) => { cursor.current = e.currentTarget.selectionEnd }} />}
+      <p className="text-xs text-muted-foreground">Leave a blank line between paragraphs. Start a line with - for a bullet. Put ** around words to make them bold.</p>
+    </div>
+  )
+}
+
+function Preview({ body }: { body: string }) {
+  const { blocks } = useMemo(() => parseLecture(body), [body])
+  return blocks.length > 0 ? <Lecture blocks={blocks} /> : <p className="text-sm text-muted-foreground">Nothing written yet.</p>
 }
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {

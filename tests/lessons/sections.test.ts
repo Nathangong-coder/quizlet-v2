@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CurriculumSchema } from '@/lib/courses/curriculum'
-import { canonical, fromRow, LessonsFileSchema, MAX_SECTIONS, notesToSections, SectionSchema, toBlocks } from '@/lib/lessons/sections'
+import { parseLecture, type Block } from '@/lib/lessons/markup'
+import { findModel, startOf } from '@/lib/lessons/models'
+import { canonical, fromRow, LessonsFileSchema, MAX_SECTIONS, notesToSections, SectionSchema } from '@/lib/lessons/sections'
 
 const json = (f: string) => JSON.parse(readFileSync(join(process.cwd(), 'scripts/data', f), 'utf8'))
 
@@ -14,10 +16,30 @@ describe('the committed lessons', () => {
     expect(Object.keys(lessons).sort()).toEqual([...keys].sort())
   })
 
-  it('gives every section a quick check and a title of its own within its lesson', () => {
-    for (const [key, sections] of Object.entries(lessons)) {
-      expect(new Set(sections.map((s) => s.title)).size, key).toBe(sections.length)
-      for (const s of sections) expect(s.check, `${key}: ${s.title}`).toBeTruthy()
+  const every = (blocks: readonly Block[]): Block[] => blocks.flatMap((b) => [b, ...('body' in b ? every(b.body) : [])])
+  const parsed = Object.entries(lessons).flatMap(([key, sections]) => sections.map((s) => ({ key, where: `${key}: ${s.title}`, body: s.body, check: s.check, blocks: every(parseLecture(s.body, s).blocks) })))
+
+  it('gives every section something to do and a title of its own within its lesson', () => {
+    for (const [key, sections] of Object.entries(lessons)) expect(new Set(sections.map((s) => s.title)).size, key).toBe(sections.length)
+    for (const s of parsed) expect(s.blocks.some((b) => ['reveal', 'steps', 'choice', 'number', 'model'].includes(b.kind)), s.where).toBe(true)
+  })
+
+  it('has no half-written block, unknown model or stray mark', () => {
+    for (const s of parsed) {
+      const opened = s.body.match(/^:::\w+/gm)?.length ?? 0
+      expect(s.body.match(/^:::$/gm)?.length ?? 0, s.where).toBe(opened)
+      const made = s.blocks.filter((b) => ['note', 'reveal', 'steps', 'choice', 'number', 'model'].includes(b.kind)).length
+      expect(made - (s.check ? 1 : 0) - (parseLecture('', lessons[s.key].find((x) => x.body === s.body)!).blocks.filter((b) => b.kind === 'steps').length), s.where).toBe(opened)
+      expect(parseLecture(s.body).text, s.where).not.toMatch(/\*\*|:::|^#/m)
+      for (const b of s.blocks) {
+        if (b.kind === 'choice' || b.kind === 'number') expect(b.why, s.where).toBeTruthy()
+        if (b.kind !== 'model') continue
+        const model = findModel(b.model)
+        expect(model, `${s.where}: ${b.model}`).toBeTruthy()
+        // A start value the model would ignore is a typo.
+        const set = startOf(model!, b.start)
+        for (const [k, v] of Object.entries(b.start)) expect(k === model!.choice?.key ? set.pick : String(set.n[k]), `${s.where}: ${k}`).toBe(v)
+      }
     }
   })
 })
@@ -33,11 +55,6 @@ describe('sections', () => {
     expect(canonical([fromRow({ ...row, example: { steps: ['1'], prompt: 'P' } })])).toBe(canonical([fromRow({ ...row, example: { prompt: 'P', steps: ['1'] } })]))
   })
 
-  it('reads paragraphs and bullets, and leaves markup as text', () => {
-    expect(toBlocks('One\nstill one\n\n- a\n- <b>b</b>\nTwo')).toEqual([
-      { kind: 'p', text: 'One still one' }, { kind: 'ul', items: ['a', '<b>b</b>'] }, { kind: 'p', text: 'Two' },
-    ])
-  })
 })
 
 describe('notesToSections', () => {

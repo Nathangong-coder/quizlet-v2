@@ -3,9 +3,8 @@ import { z } from 'zod'
 /**
  * A lesson: short sections read one at a time. Pure and client-safe.
  *
- * The text is plain, not Markdown: a blank line starts a paragraph and "- "
- * starts a bullet. That is all a lesson needs, and it means an owner can write
- * one in a textarea and nothing they type can turn into HTML.
+ * The text is plain with a few marks (markup.ts), so an owner can write one in
+ * a textarea and nothing they type can turn into HTML.
  */
 
 export const MAX_SECTIONS = 30
@@ -49,23 +48,6 @@ export function fromRow(r: SectionRow): Section {
 /** One string per lesson, whatever order Postgres returns a JSON column's keys in. */
 export function canonical(sections: readonly Section[]): string {
   return JSON.stringify(sections.map((s) => [s.title, s.body, s.example ? [s.example.prompt, ...s.example.steps] : null, s.check ? [s.check.question, s.check.answer] : null]))
-}
-
-export type Block = { kind: 'p'; text: string } | { kind: 'ul'; items: string[] }
-
-export function toBlocks(body: string): Block[] {
-  const out: Block[] = []
-  for (const line of body.split('\n').map((l) => l.trim())) {
-    const last = out[out.length - 1]
-    if (line === '') { out.push({ kind: 'p', text: '' }); continue }
-    if (/^[-•*]\s+/.test(line)) {
-      const item = line.replace(/^[-•*]\s+/, '')
-      if (last?.kind === 'ul') last.items.push(item)
-      else out.push({ kind: 'ul', items: [item] })
-    } else if (last?.kind === 'p' && last.text !== '') last.text += ` ${line}`
-    else out.push({ kind: 'p', text: line })
-  }
-  return out.filter((b) => b.kind === 'ul' || b.text !== '')
 }
 
 /**

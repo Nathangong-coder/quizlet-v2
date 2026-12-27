@@ -8,10 +8,10 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 
 /** Add your own card beside a set. Only you see it. */
-export function AddCard({ setId, answer = '', onDone }: { setId: string; answer?: string; onDone: () => void }) {
+export function AddCard({ setId, question = '', answer = '', onDone }: { setId: string; question?: string; answer?: string; onDone: () => void }) {
   const id = useId()
   const router = useRouter()
-  const [q, setQ] = useState('')
+  const [q, setQ] = useState(question)
   const [a, setA] = useState(answer)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')

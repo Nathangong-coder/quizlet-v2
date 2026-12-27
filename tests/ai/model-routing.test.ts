@@ -33,7 +33,7 @@ import { AI_TASKS, AI_TASK_LABELS } from '@/lib/ai/model-routing'
  * never be the model that wrote what it grades.
  */
 describe('AI_TASKS', () => {
-  it('contains exactly the thirteen expected task names', () => {
+  it('contains exactly the fourteen expected task names', () => {
     expect(AI_TASKS).toEqual([
       'grade',
       'plan',
@@ -48,6 +48,7 @@ describe('AI_TASKS', () => {
       'hot-seat',
       'form-reqs',
       'grader-panel',
+      'lesson-ask',
     ])
   })
 

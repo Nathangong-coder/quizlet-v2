@@ -145,6 +145,7 @@ model User {
   courses            Course[]
   cardResponses      CardResponse[]
   sectionReads       SectionRead[]
+  highlights         Highlight[]
   cardsLeftOut       CardLeftOut[]
   lessonsLeftOut     LessonLeftOut[]
   learnerCards       LearnerCard[]
@@ -277,6 +278,7 @@ model Set {
   courseArchive       Course?             @relation("CourseArchive")
   /// The set's lesson: teaching text read one section at a time.
   lessonSections      LessonSection[]
+  highlights          Highlight[]
   notes               StudyNote[]
   learnerCards        LearnerCard[]
   createdAt           DateTime            @default(now())
@@ -2412,7 +2414,7 @@ model LessonSection {
   set           Set           @relation(fields: [setId], references: [id], onDelete: Cascade)
   position      Int
   title         String
-  /// Plain text: blank line = new paragraph, "- " = bullet.
+  /// Plain text with a few marks (src/lib/lessons/markup.ts). Never HTML.
   body          String        @db.Text
   /// { prompt, steps: string[] } - a worked example, shown one step at a time.
   example       Json?
@@ -2421,8 +2423,46 @@ model LessonSection {
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
   reads         SectionRead[]
+  highlights    Highlight[]
 
   @@index([setId, position])
+}
+
+/// A passage one learner marked in a lesson, with their own note on it.
+/// Private. `start`/`quote`/`lead` are how it is found again after the lesson is
+/// edited (src/lib/lessons/anchor.ts). If the owner removes the section, the
+/// highlight and its note stay with the set: they are the learner's work.
+model Highlight {
+  id        String            @id @default(cuid())
+  userId    String
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  setId     String
+  set       Set               @relation(fields: [setId], references: [id], onDelete: Cascade)
+  sectionId String?
+  section   LessonSection?    @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  start     Int
+  quote     String            @db.Text
+  lead      String
+  color     String            @default("yellow")
+  note      String            @default("") @db.Text
+  createdAt DateTime          @default(now())
+  answers   HighlightAnswer[]
+
+  @@index([userId, setId])
+  @@index([setId])
+  @@index([sectionId])
+}
+
+/// A question the learner asked about a highlight, and the AI's answer.
+model HighlightAnswer {
+  id          String    @id @default(cuid())
+  highlightId String
+  highlight   Highlight @relation(fields: [highlightId], references: [id], onDelete: Cascade)
+  question    String    @db.Text
+  answer      String    @db.Text
+  createdAt   DateTime  @default(now())
+
+  @@index([highlightId, createdAt])
 }
 
 /// This learner has finished this section. Not study memory: reading is not

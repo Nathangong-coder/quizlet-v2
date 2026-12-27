@@ -7,7 +7,10 @@ Design: `docs/superpowers/specs/2026-12-26-question-bank-courses-design.md`. Two
 `LessonLeftOut`, `LearnerCard`, `StudyNote.setId`), which run in `npm run build`. Second round, same
 day: lessons read one section at a time (229 sections, 155 worked examples, our own text in
 `scripts/data/ib-question-bank.lessons.json`), notes beside a set, an owner's lesson editor, and
-per-learner customizing. **Suggested next, in order:** a daily 15-minute session (due cards + one
+per-learner customizing. Third round, 2026-12-27 (migration `20261227120000_highlights`): 51 of the 115
+lessons are full interactive lectures with live models, and learners can highlight, annotate and ask AI about
+any passage (task `lesson-ask`). The other 64 keep short lessons until there is source material for them.
+**Suggested next, in order:** a daily 15-minute session (due cards + one
 unread section + a few mixed problems), timed mock interviews (Stage 4 voice), calculation drills
 with fresh numbers. Verified against a throwaway local Postgres with the real bank: 2,725 cards (2,090
 main + 635 sub), 300 core, 0 blank, 115 lessons in 21 modules; a second import changed nothing; edited

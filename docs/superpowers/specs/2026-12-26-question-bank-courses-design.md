@@ -101,3 +101,32 @@ is copied.
   learner's own key. To author one properly: `npm run author-klps -- --set <id>`.
 - The library and the Start here pickers leave course sets out (`NOT_A_COURSE_SET`); search finds them.
 - A card the owner deletes in the set builder comes back on the next import. Retire it in the bank.
+
+## Lectures, live models, highlights and questions (2026-12-27)
+
+The owner's third ask: in-depth, lecture-style lessons in the spirit of the BIWS/IBIG guides, but
+interactive and better organized, with highlighting, annotation and asking about a passage.
+
+- **Text.** The 51 lessons in accounting, enterprise value, valuation, DCF, M&A and LBO are now full
+  lectures (about 50,000 words): a big picture, what to remember, fine details, common mistakes, how to say
+  it, worked steps and checks. The guides were used for coverage only. **They are paid and this repo is
+  public: every passage, number and example here is our own, and no guide text may be committed.** An
+  eight-word overlap scan against them found only stock phrases. The other 64 lessons keep their short text;
+  no guide was supplied for those topics.
+- **Format.** `Section.body` is still plain text. `parseLecture` (`src/lib/lessons/markup.ts`, pure) reads
+  `###`, tables, `=` formulas, numbered lists and `:::` blocks (`remember`, `detail`, `mistake`, `say`,
+  `reveal`, `steps`, `choice`, `number`, `model`). A block it cannot read stays on the page as text, so an
+  owner's typing never vanishes. HTML is never interpreted.
+- **Live models** (`src/lib/lessons/models.ts`, pure; `LiveModel.tsx`): 23 small calculators, from the three
+  statements to an LBO. Tests check that the balance sheet balances for every event and that shortcuts agree
+  with the long way. Checks and models score nothing and never write to study memory.
+- **Recap.** The last step collects every `remember` and `detail` block, so there is no second copy.
+- **Highlights** (`Highlight`, `HighlightAnswer`): private to the learner. Every rendered span carries its
+  offset in the section's plain text; an anchor is `start + quote + 32 characters of lead`
+  (`src/lib/lessons/anchor.ts`). The server re-cuts the quote from its own copy of the lesson. If an edit
+  moves the words, the highlight follows them; if it removes them, or the section, the highlight stays
+  in the list marked "No longer in the lesson" (`sectionId` is `SetNull`), because the note on it is the
+  learner's own.
+- **Asking** is the AI task `lesson-ask` on the learner's own credentials. The prompt gets the passage, its
+  section and the last four questions on it, and no learner profile. At most 20 questions a highlight and
+  500 highlights a set.
