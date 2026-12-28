@@ -1,9 +1,40 @@
 import { describe, it, expect } from 'vitest';
+import { utils, version, write } from 'xlsx';
 import {
   looksLikeCardTable,
+  parseSpreadsheet,
   rowsToCSV,
   sniffAssetKind,
 } from '@/lib/cards/spreadsheet';
+
+describe('parseSpreadsheet', () => {
+  const file = (bookType: 'xlsx' | 'biff8' | 'csv') => {
+    const book = utils.book_new();
+    const sheet = utils.aoa_to_sheet([
+      ['Term', 'Definition'],
+      ['WACC', ' Weighted "average", cost '],
+      [null, null],
+      ['Shares', 1234.5],
+    ]);
+    utils.book_append_sheet(book, sheet, 'Cards');
+    return Buffer.from(write(book, { type: 'buffer', bookType }));
+  };
+
+  it.each(['xlsx', 'biff8', 'csv'] as const)('reads a %s file, trimmed, without blank rows', (type) => {
+    expect(parseSpreadsheet(file(type), '').rows).toEqual([
+      ['Term', 'Definition'],
+      ['WACC', 'Weighted "average", cost'],
+      ['Shares', '1234.5'],
+    ]);
+  });
+
+  // npm's `xlsx` stops at 0.18.5, which has two open advisories. Reinstalling
+  // it by name would quietly swap the vendored fixed copy back out.
+  it('uses a release with the security fixes', () => {
+    const [major, minor, patch] = version.split('.').map(Number);
+    expect(major * 1e6 + minor * 1e3 + patch).toBeGreaterThanOrEqual(20_002);
+  });
+});
 
 describe('looksLikeCardTable', () => {
   it('returns true for a 2-column term/definition table', () => {

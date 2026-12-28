@@ -23,11 +23,13 @@ drafts: review them on the lesson pages. **Baselines:** `tsc` clean, lint 178, t
 agent with no `DATABASE_URL`: Postgres 16 is in the image, and the Neon driver only needs a small
 WebSocket-to-TCP bridge plus a `NODE_OPTIONS --require` that redirects `wss://localhost`.
 
-**Dependency security update (2026-12-28).** `npm audit` 53 -> 9 (0 critical): Next 16.5.3, next-auth
+**Dependency security update (2026-12-28).** `npm audit` 53 -> 4 (0 critical): Next 16.5.3, next-auth
 beta.32, Prisma 7.10.1, zod 4.6.7. **Lint baseline is now 185**: the new Next config adds
-`no-location-assign-relative-destination`, which flags 7 existing lines. **Still open:** `xlsx` has no
-fixed npm release (it parses users' uploads), `@vercel/blob` needs its 3.x major, and the Prisma CLI's
-own chain. `npm audit fix` crashes on this lockfile under npm 10 (`edgesOut`); `npx npm@11` works.
+`no-location-assign-relative-destination`, which flags 7 existing lines. **`xlsx` is
+vendored** (`vendor/xlsx-0.20.3.tgz`, from cdn.sheetjs.com): npm's own copy stops at the vulnerable
+0.18.5, so never `npm install xlsx`. `@vercel/blob` is on 3.x (Node 22+). **Still open:** 4 in the
+Prisma CLI's own chain. **Known bug, older than this:** a UTF-8 CSV without a BOM reads accents wrong.
+`npm audit fix` crashes on this lockfile under npm 10 (`edgesOut`); `npx npm@11` works.
 
 **HANDOFF 2026-11-17 — THE GUEST DEMO IS BUILT; THE OWNER'S LIVE GATE IS OWED.** Branch
 `guest-demo` (main checkout, off `81fb4f4`), 15 tasks, commits `d087589`…`6cbf9d3` plus this docs
