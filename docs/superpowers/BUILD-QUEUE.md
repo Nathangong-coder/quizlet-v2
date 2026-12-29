@@ -28,7 +28,8 @@ beta.32, Prisma 7.10.1, zod 4.6.7. **Lint baseline is now 185**: the new Next co
 `no-location-assign-relative-destination`, which flags 7 existing lines. **`xlsx` is
 vendored** (`vendor/xlsx-0.20.3.tgz`, from cdn.sheetjs.com): npm's own copy stops at the vulnerable
 0.18.5, so never `npm install xlsx`. `@vercel/blob` is on 3.x (Node 22+). **Still open:** 4 in the
-Prisma CLI's own chain. **Known bug, older than this:** a UTF-8 CSV without a BOM reads accents wrong.
+Prisma CLI's own chain. CSV accents are
+fixed too: text files are re-encoded before `xlsx` sees them (`src/lib/cards/spreadsheet.ts`).
 `npm audit fix` crashes on this lockfile under npm 10 (`edgesOut`); `npx npm@11` works.
 
 **HANDOFF 2026-11-17 — THE GUEST DEMO IS BUILT; THE OWNER'S LIVE GATE IS OWED.** Branch

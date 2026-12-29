@@ -28,6 +28,31 @@ describe('parseSpreadsheet', () => {
     ]);
   });
 
+  const accents = 'Café,naïve € “quoted” it’s';
+  it.each([
+    ['UTF-8', Buffer.from(accents)],
+    ['UTF-8 with a mark', Buffer.from(`\uFEFF${accents}`)],
+    ['UTF-16', Buffer.from(`\uFEFF${accents}`, 'utf16le')],
+    // What Excel on Windows writes for plain "CSV".
+    ['Windows-1252', Buffer.from('Caf\xe9,na\xefve \x80 \x93quoted\x94 it\x92s', 'latin1')],
+  ])('reads accents and symbols in a %s CSV', (_name, csv) => {
+    expect(parseSpreadsheet(csv, 'text/csv').rows).toEqual([['Café', 'naïve € “quoted” it’s']]);
+  });
+
+  it('keeps characters outside Windows-1252, and accents in an xlsx', () => {
+    expect(parseSpreadsheet(Buffer.from('日本,😀'), 'text/csv').rows).toEqual([['日本', '😀']]);
+    const book = utils.book_new();
+    utils.book_append_sheet(book, utils.aoa_to_sheet([['Café', '日本 €']]), 'Cards');
+    const xlsx = Buffer.from(write(book, { type: 'buffer', bookType: 'xlsx' }));
+    expect(parseSpreadsheet(xlsx, '').rows).toEqual([['Café', '日本 €']]);
+  });
+
+  it('reads only its own bytes from a pooled Buffer, and an empty file as no rows', () => {
+    const pooled = Buffer.from('junk,a,b,junk').subarray(5, 8);
+    expect(parseSpreadsheet(pooled, 'text/csv').rows).toEqual([['a', 'b']]);
+    expect(parseSpreadsheet(Buffer.alloc(0), 'text/csv').rows).toEqual([]);
+  });
+
   // npm's `xlsx` stops at 0.18.5, which has two open advisories. Reinstalling
   // it by name would quietly swap the vendored fixed copy back out.
   it('uses a release with the security fixes', () => {

@@ -13,13 +13,31 @@ export interface CardTableDetection {
 }
 
 /**
+ * A CSV does not say which encoding it uses, and `xlsx` guesses Latin-1 unless
+ * the file starts with a byte-order mark: "Café" became "CafÃ©", and the € and
+ * curly quotes in Excel's own Windows CSVs vanished. So text is re-encoded as
+ * UTF-8 with a mark. Passed through untouched: binary formats and UTF-16 (both
+ * contain zero bytes), and plain ASCII, which needs no help.
+ */
+function markTextAsUtf8(bytes: Uint8Array): Uint8Array {
+  if (bytes.includes(0) || bytes.every((byte) => byte < 128)) return bytes;
+  let text: string;
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    text = new TextDecoder('windows-1252').decode(bytes);
+  }
+  return new TextEncoder().encode(`\uFEFF${text}`);
+}
+
+/**
  * Parse a spreadsheet file (XLSX or CSV) into a 2D array of strings.
  * @param buffer File buffer (arraybuffer or Buffer)
  * @param mimeType MIME type (e.g., 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' for xlsx, 'text/csv' for csv)
  */
 export function parseSpreadsheet(buffer: Buffer | ArrayBuffer, mimeType: string): ParsedSpreadsheet {
-  const arrayBuffer = buffer instanceof Buffer ? buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) : buffer;
-  const workbook = read(arrayBuffer, { type: 'array' });
+  const bytes = markTextAsUtf8(new Uint8Array(buffer));
+  const workbook = read(bytes, { type: 'array' });
   const sheetName = workbook.SheetNames[0];
   if (!sheetName) throw new Error('No sheets found in spreadsheet');
 
