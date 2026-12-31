@@ -225,7 +225,10 @@ export default function ReviewSession({ cards, setId, setup = DEFAULT_REVIEW_SET
                 const o = session.outcomes?.[id]
                 return c ? (
                   <li key={id} className="flex items-center justify-between gap-3">
-                    <span className="truncate">{c.term}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate">{c.term}</span>
+                      {c.taughtIn && <Link href={c.taughtIn.href} className="text-xs text-primary underline-offset-4 hover:underline">Read: {c.taughtIn.title}</Link>}
+                    </span>
                     {o && <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{o.startConfidence} → {o.endConfidence}</span>}
                   </li>
                 ) : null
@@ -324,6 +327,10 @@ export default function ReviewSession({ cards, setId, setup = DEFAULT_REVIEW_SET
         </Button>
       </div>
 
+      {/* A new tab, so looking something up does not end the review. */}
+      {flipped && card.taughtIn && (
+        <p className="text-center text-sm"><Link href={card.taughtIn.href} target="_blank" rel="noopener" className="text-primary underline-offset-4 hover:underline">Not sure why? Read: {card.taughtIn.title}</Link></p>
+      )}
       <p className="text-center text-xs text-muted-foreground">{flipped ? 'Was it there before you flipped?' : 'Flip the card before answering'}</p>
     </div>
   )

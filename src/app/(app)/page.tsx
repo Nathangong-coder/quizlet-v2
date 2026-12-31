@@ -7,6 +7,8 @@ import { RecommendedStrip } from '@/components/home/RecommendedStrip'
 import { JumpBackStrip } from '@/components/home/JumpBackStrip'
 import { RecentItems } from '@/components/home/RecentItems'
 import { redirect } from 'next/navigation'
+import { ContinueCourse } from '@/components/home/ContinueCourse'
+import { loadContinue } from '@/lib/courses/continue'
 import { Section, SectionHeader, SectionBody } from '@/components/ui/section'
 
 /**
@@ -29,9 +31,10 @@ export default async function Home() {
   // needs anyway.
   if (!session?.user?.id) redirect('/login')
 
-  const [recentItems, recommended] = await Promise.all([
+  const [recentItems, recommended, lesson] = await Promise.all([
     loadHomeRecentItems(session.user.id, 8, readableSetWhere(session.user.id)),
     loadRecommendations(session.user.id),
+    loadContinue(session.user.id),
   ])
   const hasRecommended = recommended.recommendations.length > 0 || recommended.emptyReason !== null
 
@@ -45,6 +48,7 @@ export default async function Home() {
   }
 
   return <div>
+    {lesson && <ContinueCourse lesson={lesson} />}
     <Section className="mt-8" rule={false}>
       <SectionHeader title="Jump Back In" />
       <SectionBody><JumpBackStrip items={recentItems.slice(0, 4)} /></SectionBody>

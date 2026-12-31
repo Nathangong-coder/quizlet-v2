@@ -38,6 +38,8 @@ function code(path: string): string {
  * property of the file, not of the function.
  */
 const ENFORCED_PATHS = [
+  'src/lib/lessons/load.ts',
+  'src/lib/courses/continue.ts',
   'src/app/(app)/sets/[id]/(views)/page.tsx',
   'src/app/(app)/sets/[id]/(views)/layout.tsx',
   'src/app/(app)/sets/[id]/(views)/knowledge/page.tsx',

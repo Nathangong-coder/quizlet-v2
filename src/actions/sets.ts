@@ -467,8 +467,9 @@ export async function setSetVisibility(
     // toggling visibility twice.
     const existing = await prisma.set.findFirst({
       where: { id: setId, userId: session.user.id },
-      select: { publishedAt: true },
+      select: { publishedAt: true, deckOfId: true },
     })
+    if (existing?.deckOfId) return { success: false, error: 'These cards are shared along with their lesson. Change who can see the lesson.' }
 
     const data: { visibility: SetVisibility; publishedAt?: Date } = { visibility: parsed }
     if (parsed === 'public' && existing && existing.publishedAt === null) {
@@ -482,6 +483,8 @@ export async function setSetVisibility(
     // Not-found rather than unauthorized: the same reason every read path
     // 404s. A distinguishable error confirms the set exists.
     if (updated.count === 0) return { success: false, error: 'Set not found' }
+    // Its lesson's cards follow it, but are never listed in Browse by themselves.
+    await prisma.set.updateMany({ where: { deckOfId: setId, userId: session.user.id }, data: { visibility: parsed === 'public' ? 'link' : parsed } })
 
     // The set may now be listed somewhere new (or have vanished from it), so
     // the directory and the homepage are invalidated alongside the set itself.

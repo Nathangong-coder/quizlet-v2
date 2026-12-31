@@ -23,6 +23,12 @@ drafts: review them on the lesson pages. **Baselines:** `tsc` clean, lint 178, t
 agent with no `DATABASE_URL`: Postgres 16 is in the image, and the Neon driver only needs a small
 WebSocket-to-TCP bridge plus a `NODE_OPTIONS --require` that redirects `wss://localhost`.
 
+**Lessons and study tied together (2026-12-31, migration `20261231120000_lesson_decks`).** 115 decks (1,001 short
+cards), a warm-up question that comes back at the end, cards after every section, Lesson/Study as the two modes of a
+topic, new openings for 96 lessons. **Owed:** re-run `npm run import:bank` on production (nothing shows there until
+then; it is safe to repeat). **Not done:** below the openings the lesson text is mostly as it was; the 64 short lessons are
+still short; about 40 small decks have too few short answers for Match, so it is not offered there.
+
 **Dependency security update (2026-12-28).** `npm audit` 53 -> 4 (0 critical): Next 16.5.3, next-auth
 beta.32, Prisma 7.10.1, zod 4.6.7. **Lint baseline is now 185**: the new Next config adds
 `no-location-assign-relative-destination`, which flags 7 existing lines. **`xlsx` is

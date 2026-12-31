@@ -8,6 +8,8 @@ export interface ReviewCard {
   definition: string
   confidence: number
   contentBlocks?: ContentBlock[]
+  /** The part of a lesson that teaches this card. */
+  taughtIn?: { title: string; href: string }
 }
 
 /** What happened to one card over the session, for the summary. */

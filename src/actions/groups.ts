@@ -246,7 +246,7 @@ export async function listAttachableSets(groupId: string): Promise<ActionResult<
 
   const [sets, attached] = await Promise.all([
     prisma.set.findMany({
-      where: { userId: session.user.id, visibility: { in: READABLE_VISIBILITIES } },
+      where: { userId: session.user.id, deckOfId: null, visibility: { in: READABLE_VISIBILITIES } },
       orderBy: { updatedAt: 'desc' },
       select: { id: true, title: true, _count: { select: { cards: true } } },
     }),

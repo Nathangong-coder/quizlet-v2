@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { Prisma, PrismaClient } from '@prisma/client'
 import { CATEGORY_PALETTE, normalizeCategoryName } from '@/lib/cards/categories'
+import { planDeck, writeDecks, type DecksFile, type DeckTarget } from '@/lib/lessons/deck'
 import { fromRow, type LessonsFile } from '@/lib/lessons/sections'
-import { sectionsHash, writeSections } from '@/lib/lessons/write'
+import { sameSections, sectionsHash, writeSections } from '@/lib/lessons/write'
 import type { SetVisibility } from '@/lib/sets/visibility'
 import type { BankFile, BankRef } from './bank'
 import { rewriteCardSide } from './card-text'
@@ -20,6 +21,8 @@ export interface ImportOptions {
   curriculum: Curriculum
   /** Teaching text by lesson key. Left out: no lesson text is touched. */
   lessons?: LessonsFile
+  /** Short cards by lesson key and section. Left out: no deck is touched. */
+  decks?: DecksFile
   coreOnly?: boolean
   dryRun?: boolean
   /** For sets this run creates. Sets that exist keep whatever the owner chose. */
@@ -41,6 +44,11 @@ export interface ImportReport {
   taught: number
   /** Lessons whose newer text was NOT applied over the owner's edits. */
   keptLessons: string[]
+  /** Lessons with a deck of short cards, and what changed in them. */
+  decks: number
+  deckCards: number
+  deckCardsUpdated: number
+  deckCardsKept: string[]
 }
 
 const CHUNK = 500
@@ -66,7 +74,7 @@ interface TextPlan {
   kept: string[]
 }
 
-function report(courseId: string | null, lessons: PlannedLesson[], plan: ImportPlan, text: TextPlan): ImportReport {
+function report(courseId: string | null, lessons: PlannedLesson[], plan: ImportPlan, text: TextPlan, decks: DeckTarget[]): ImportReport {
   return {
     courseId,
     lessons: lessons.length,
@@ -79,6 +87,10 @@ function report(courseId: string | null, lessons: PlannedLesson[], plan: ImportP
     keptAnswers: plan.changes.filter((c) => c.keptAnswer).map((c) => c.externalId),
     taught: text.write.length,
     keptLessons: text.kept,
+    decks: decks.length,
+    deckCards: decks.reduce((n, d) => n + d.plan.create.length, 0),
+    deckCardsUpdated: decks.reduce((n, d) => n + d.plan.rewrite.length, 0),
+    deckCardsKept: decks.flatMap((d) => d.plan.kept),
   }
 }
 
@@ -90,7 +102,17 @@ export async function importCourse(prisma: PrismaClient, opts: ImportOptions): P
   const course = await prisma.course.findUnique({
     where: { userId_key: { userId, key: curriculum.key } },
     include: {
-      lessons: { include: { set: { select: { visibility: true, lessonSections: { orderBy: { position: 'asc' } } } } } },
+      lessons: {
+        include: {
+          set: {
+            select: {
+              visibility: true,
+              lessonSections: { orderBy: { position: 'asc' } },
+              deck: { select: { id: true, cards: { where: { lessonCard: { isNot: null } }, select: { id: true, term: true, definition: true, lessonCard: true } } } },
+            },
+          },
+        },
+      },
       cardSources: { include: { card: { select: { setId: true, term: true, definition: true } } } },
     },
   })
@@ -143,12 +165,24 @@ export async function importCourse(prisma: PrismaClient, opts: ImportOptions): P
     if (!untouched) { if (hash !== old!.sectionsHash) text.kept.push(l.title) }
     else if (hash !== old?.sectionsHash) text.write.push({ key: l.key, hash })
   }
-  if (opts.dryRun) return report(course?.id ?? null, lessons, plan, text)
 
   // A new lesson joins the course on the same terms as the rest of it, but
   // only if the rest agree; otherwise private.
   const inherited = new Set((course?.lessons ?? []).map((l) => l.set.visibility))
   const visibility = opts.visibility ?? (inherited.size === 1 && inherited.has('members') ? 'members' : 'private')
+
+  const decks: DeckTarget[] = lessons.flatMap((l) => {
+    const deck = opts.decks?.[l.key]
+    if (!deck) return []
+    const set = rowByKey.get(l.key)?.set
+    const existing = set?.deck
+      ? { id: set.deck.id, cards: set.deck.cards.map((c) => ({ cardId: c.id, term: c.term, definition: c.definition, key: c.lessonCard!.key, textHash: c.lessonCard!.textHash, sectionId: c.lessonCard!.sectionId })) }
+      : null
+    // Never more open than a link: a deck must not turn up in Browse on its own.
+    const seen = set?.visibility ?? visibility
+    return [{ setId: setIdByLesson.get(l.key)!, title: l.title, subject: l.subject, visibility: seen === 'public' ? 'link' : seen, deck, titles: (opts.lessons?.[l.key] ?? []).map((s) => s.title), existing, plan: planDeck(existing?.cards ?? [], deck) }]
+  })
+  if (opts.dryRun) return report(course?.id ?? null, lessons, plan, text, decks)
 
   const courseId = await prisma.$transaction(
     async (tx) => {
@@ -198,11 +232,12 @@ export async function importCourse(prisma: PrismaClient, opts: ImportOptions): P
 
       // --- teaching text -------------------------------------------------
       for (const { key, hash } of text.write) {
-        // Matched by title, so a reworded section keeps who has read it.
-        const ids = new Map(rowByKey.get(key)?.set.lessonSections.map((s) => [s.title, s.id]))
-        await writeSections(tx, setIdByLesson.get(key)!, opts.lessons![key].map((s) => ({ ...s, id: ids.get(s.title) })))
+        // A reworded or renamed section is the same one: it keeps who has read it.
+        await writeSections(tx, setIdByLesson.get(key)!, sameSections(rowByKey.get(key)?.set.lessonSections ?? [], opts.lessons![key]))
         await tx.courseLesson.update({ where: { courseId_key: { courseId: id, key } }, data: { sectionsHash: hash } })
       }
+
+      await writeDecks(tx, userId, decks)
 
       // --- cards ---------------------------------------------------------
       const tagsByCard = new Map<string, { setId: string; tags: string[] }>()
@@ -285,7 +320,7 @@ export async function importCourse(prisma: PrismaClient, opts: ImportOptions): P
     { maxWait: 30_000, timeout: 600_000 },
   )
 
-  return report(courseId, lessons, plan, text)
+  return report(courseId, lessons, plan, text, decks)
 }
 
 /** Bank tags become the set's categories, so the existing category filters in

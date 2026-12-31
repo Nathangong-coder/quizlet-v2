@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { auth } from '@/auth'
 import { ProblemSet } from '@/components/courses/ProblemSet'
 import { MyVersion } from '@/components/lessons/MyVersion'
+import { ModeSwitch } from '@/components/lessons/ModeSwitch'
 import { NotesPanel } from '@/components/lessons/NotesPanel'
 import { loadProblemSet } from '@/lib/courses/load'
 
@@ -27,24 +28,20 @@ export default async function ProblemsPage({ params }: { params: Promise<{ id: s
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-8 print:max-w-none print:px-0 print:py-0">
-      <div className="mb-6 flex flex-wrap justify-between gap-3 text-sm text-muted-foreground print:hidden">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground print:hidden">
         <Link href={lesson ? `/courses/${lesson.courseId}` : `/sets/${set.id}`} className="inline-flex items-center gap-1.5 hover:text-foreground">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {lesson ? lesson.courseTitle : 'Back to the set'}
         </Link>
-        <span className="flex gap-4">
-          {page.sections > 0 && <Link href={`/sets/${set.id}/learn`} className="hover:text-foreground">Lesson</Link>}
-          {lesson && <Link href={`/sets/${set.id}`} className="hover:text-foreground">Flashcards and quiz</Link>}
-        </span>
+        {page.sections > 0 && <ModeSwitch setId={set.id} mode="study" />}
       </div>
 
       <header className="mb-6">
-        <p className="label">{lesson ? lesson.moduleTitle : 'Problem set'}</p>
-        <h1 className="mt-1 font-heading text-3xl font-bold tracking-tight">{lesson ? lesson.title : set.title}</h1>
+        <h1 className="font-heading text-3xl font-bold tracking-tight">{lesson ? lesson.title : set.title}: problem set</h1>
         {!lesson && set.description && <p className="lede mt-2">{set.description}</p>}
         <p className="mt-2 text-sm text-muted-foreground">
           {problems.length} {problems.length === 1 ? 'problem' : 'problems'}
-          {drafts > 0 && ` · ${drafts === problems.length ? 'all answers are' : `${drafts} answers are`} drafts, so check anything that looks wrong`}
+          {drafts > 0 && `. ${drafts === problems.length ? 'The answers are' : `${drafts} answers are`} drafts, so check anything that looks wrong.`}
         </p>
       </header>
 

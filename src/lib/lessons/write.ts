@@ -32,3 +32,17 @@ export async function writeSections(tx: Prisma.TransactionClient, setId: string,
   const fresh = rows.filter((r) => !r.id)
   if (fresh.length > 0) await tx.lessonSection.createMany({ data: fresh.map((r) => ({ setId, ...r.data })) })
 }
+
+/**
+ * Pair the next version of a lesson with the rows it replaces: by title, and
+ * for a renamed section by its place, when the lesson has as many as before.
+ * Reads, highlights and cards hang off those rows.
+ */
+export function sameSections(old: readonly { id: string; title: string }[], next: readonly Section[]): (Section & { id?: string })[] {
+  const byTitle = new Map(old.map((s) => [s.title, s.id]))
+  const taken = new Set(next.map((s) => s.title))
+  return next.map((s, i) => {
+    const here = old.length === next.length && !taken.has(old[i].title) ? old[i].id : undefined
+    return { ...s, id: byTitle.get(s.title) ?? here }
+  })
+}

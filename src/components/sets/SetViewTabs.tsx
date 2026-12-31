@@ -16,13 +16,13 @@ import { setViewTabs, isSetViewCurrent } from '@/lib/sets/views'
  * rendered. All the logic comes from `@/lib/sets/views`, which is pure and
  * tested without a router.
  */
-export function SetViewTabs({ setId }: { setId: string }) {
+export function SetViewTabs({ setId, hasLesson = false }: { setId: string; hasLesson?: boolean }) {
   const pathname = usePathname()
 
   return (
     <nav aria-label="Set views" className="border-b border-border/80">
-      <ul className="flex gap-1 -mb-px">
-        {setViewTabs(setId).map((tab) => {
+      <ul className="flex gap-1 -mb-px overflow-x-auto">
+        {setViewTabs(setId, hasLesson).map((tab) => {
           const current = isSetViewCurrent(pathname, tab.href)
           return (
             <li key={tab.href}>
@@ -31,7 +31,7 @@ export function SetViewTabs({ setId }: { setId: string }) {
                 aria-current={current ? 'page' : undefined}
                 title={tab.hint}
                 className={cn(
-                  'inline-block px-4 py-2.5 text-sm border-b-2 transition-colors',
+                  'inline-block px-3 py-2.5 sm:px-4 text-sm border-b-2 transition-colors',
                   current
                     ? 'border-primary text-foreground font-medium'
                     : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border',

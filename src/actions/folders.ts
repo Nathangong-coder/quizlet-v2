@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
-import { readableSetWhere } from '@/lib/sets/visibility'
+import { composeSetWhere, readableSetWhere } from '@/lib/sets/visibility'
 import type { ActionResult } from '@/types/action'
 
 const FOLDER_ITEM_TYPES = ['set', 'postmortem', 'note', 'folder'] as const
@@ -189,7 +189,7 @@ export async function getFolderOptions(excludeFolderId?: string): Promise<Action
 
   try {
     const [sets, postmortems, notes, folders] = await Promise.all([
-      prisma.set.findMany({ where: readableSetWhere(session.user.id), orderBy: { title: 'asc' }, take: 200, select: { id: true, title: true } }),
+      prisma.set.findMany({ where: composeSetWhere(session.user.id, { deckOfId: null }), orderBy: { title: 'asc' }, take: 200, select: { id: true, title: true } }),
       prisma.postmortemSession.findMany({ where: { userId: session.user.id }, orderBy: { occurredAt: 'desc' }, take: 200, select: { id: true, title: true } }),
       prisma.studyNote.findMany({ where: { userId: session.user.id }, orderBy: { updatedAt: 'desc' }, take: 200, select: { id: true, title: true } }),
       prisma.folder.findMany({ where: { userId: session.user.id, ...(excludeFolderId ? { id: { not: excludeFolderId } } : {}) }, orderBy: { updatedAt: 'desc' }, take: 200, select: { id: true, name: true } }),

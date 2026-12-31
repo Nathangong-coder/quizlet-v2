@@ -60,6 +60,7 @@ describe('findUnauthoredCards', () => {
       },
       // An imported bank is thousands of cards; it must not take over the queue.
       source: { is: null },
+      lessonCard: { is: null },
     })
     expect(JSON.stringify(where)).not.toContain('klpStatus')
   })

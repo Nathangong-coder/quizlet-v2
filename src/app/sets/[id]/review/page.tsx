@@ -37,6 +37,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
           progress: { where: { userId: session.user.id } },
           contentBlocks: { orderBy: { position: 'asc' } },
           categoryAssignments: true,
+          lessonCard: { select: { section: { select: { title: true, position: true, setId: true } } } },
         },
       },
     },
@@ -78,6 +79,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
       confidence: p?.confidence ?? 5,
       starred: p?.starred ?? false,
       partOf: partOf[card.id],
+      taughtIn: card.lessonCard?.section ? { title: card.lessonCard.section.title, href: `/sets/${card.lessonCard.section.setId}/learn?step=${card.lessonCard.section.position + 1}` } : undefined,
       // No progress row, or a row never scheduled: due now (getDueCards' rule).
       dueAt: p?.dueAt ? p.dueAt.getTime() : null,
       categoryIds: card.categoryAssignments.map((a) => a.categoryId),

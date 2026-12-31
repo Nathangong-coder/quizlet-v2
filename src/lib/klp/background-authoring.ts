@@ -72,6 +72,7 @@ export async function findUnauthoredCards(
       // would own this queue for years and spend the budget doing it. Author a
       // lesson deliberately: `npm run author-klps -- --set <id>`.
       source: { is: null },
+      lessonCard: { is: null },
     },
     orderBy: { createdAt: 'asc' },
     take: limit,

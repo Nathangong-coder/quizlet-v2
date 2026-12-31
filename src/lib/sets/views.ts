@@ -8,7 +8,7 @@
  * it replaces.
  */
 
-export type SetViewKey = 'study' | 'mastery' | 'knowledge' | 'analysis'
+export type SetViewKey = 'lesson' | 'study' | 'mastery' | 'knowledge' | 'analysis'
 
 export interface SetViewTab {
   key: SetViewKey
@@ -18,8 +18,14 @@ export interface SetViewTab {
   hint: string
 }
 
-export function setViewTabs(setId: string): SetViewTab[] {
+/**
+ * A set with a lesson has two modes, and these are their names everywhere:
+ * Lesson is for learning it the first time, Study is for making it stick.
+ * Lesson leads because it comes first, and opens the reader outside this shell.
+ */
+export function setViewTabs(setId: string, hasLesson = false): SetViewTab[] {
   return [
+    ...(hasLesson ? [{ key: 'lesson' as const, href: `/sets/${setId}/learn`, label: 'Lesson', hint: 'Read it for the first time, one part at a time' }] : []),
     {
       key: 'study',
       href: `/sets/${setId}`,

@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useId, useState } from 'react'
-import { Check, X } from 'lucide-react'
+import { Check, TriangleAlert, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cut, type Placed } from '@/lib/lessons/anchor'
@@ -18,8 +18,15 @@ const MarksContext = createContext<Marks>({ placed: [], active: null, open: () =
 
 export const MARK_COLORS: Record<string, string> = { yellow: 'bg-[#ffeb8a]', green: 'bg-[#bfeccf]', blue: 'bg-[#c4d8ff]', pink: 'bg-[#ffcfde]' }
 
-/** A lecture section's blocks. `placed` are the learner's highlights in it. */
-export function Lecture({ blocks, placed = [], active = null, onOpen = () => {} }: { blocks: readonly Block[]; placed?: readonly Placed[]; active?: string | null; onOpen?: (id: string) => void }) {
+/**
+ * A lecture section's blocks. `placed` are the learner's highlights in it.
+ * `asCards`: the section ends in flashcards, so its "remember" box waits for
+ * the recap. Telling and then asking would test nothing. One the learner has
+ * highlighted stays.
+ */
+export function Lecture({ blocks: all, asCards = false, placed = [], active = null, onOpen = () => {} }: { blocks: readonly Block[]; asCards?: boolean; placed?: readonly Placed[]; active?: string | null; onOpen?: (id: string) => void }) {
+  const marked = (b: Block) => leavesOf([b]).some((l) => placed.some((m) => m.start < l.at + l.text.length && m.end > l.at))
+  const blocks = asCards ? all.filter((b) => b.kind !== 'note' || b.note !== 'remember' || marked(b)) : all
   return (
     <MarksContext.Provider value={{ placed, active, open: onOpen }}>
       <Blocks blocks={blocks} className="text-[17px] leading-relaxed" />
@@ -103,17 +110,30 @@ function One({ block: b }: { block: Block }) {
   }
 }
 
-const BOXES: Record<Exclude<Note, 'detail'>, { name: string; look: string }> = {
-  remember: { name: 'Remember', look: 'border-primary bg-accent/60' },
-  mistake: { name: 'Common mistake', look: 'border-warning bg-warning-subtle' },
-  say: { name: 'Say it like this', look: 'border-success bg-success-subtle' },
-}
-
 function Box({ note, title, body }: { note: Exclude<Note, 'detail'>; title: Leaf | null; body: Block[] }) {
-  const { name, look } = BOXES[note]
+  // Something to say out loud is set as speech, not as another box.
+  if (note === 'say') {
+    return (
+      <figure className="max-w-prose">
+        <figcaption className="mb-2 font-medium">{title ? <T leaf={title} /> : 'Out loud, it sounds like this:'}</figcaption>
+        <blockquote className="rounded-2xl rounded-tl-sm border border-border bg-card px-5 py-4"><Blocks blocks={body} className="space-y-2.5" /></blockquote>
+      </figure>
+    )
+  }
+  if (note === 'mistake') {
+    return (
+      <aside aria-label="Common mistake" className="grid max-w-prose grid-cols-[1.25rem_1fr] gap-x-3">
+        <TriangleAlert className="mt-1 h-5 w-5 text-warning" aria-hidden="true" />
+        <div>
+          <p className="mb-1 font-semibold">{title ? <T leaf={title} /> : 'A common mistake'}</p>
+          <Blocks blocks={body} className="space-y-2.5" />
+        </div>
+      </aside>
+    )
+  }
   return (
-    <aside className={cn('max-w-prose rounded-r-lg border-l-4 px-4 py-3.5', look)}>
-      <p className="mb-1.5 text-sm font-semibold">{name}{title && <>: <T leaf={title} /></>}</p>
+    <aside aria-label="Remember" className="max-w-prose rounded-lg bg-accent/60 px-5 py-4">
+      {title && <p className="mb-1.5 font-semibold"><T leaf={title} /></p>}
       <Blocks blocks={body} className="space-y-2.5 text-base" />
     </aside>
   )
@@ -122,9 +142,9 @@ function Box({ note, title, body }: { note: Exclude<Note, 'detail'>; title: Leaf
 function Detail({ title, body }: { title: Leaf | null; body: Block[] }) {
   const marked = useMarked()
   return (
-    <details open={marked(leavesOf(body)) || undefined} className="group max-w-prose rounded-lg border border-border bg-card">
-      <summary className="cursor-pointer px-4 py-3 text-base font-medium marker:text-muted-foreground"><span className="ml-1">{title ? <T leaf={title} plain /> : 'Good to know'}</span></summary>
-      <div className="border-t border-border px-4 py-3.5"><Blocks blocks={body} className="space-y-3 text-base" /></div>
+    <details open={marked(leavesOf(body)) || undefined} className="group max-w-prose border-y border-border [details+&]:-mt-5 [details+&]:border-t-0">
+      <summary className="cursor-pointer py-3 text-base font-medium marker:text-muted-foreground"><span className="ml-1">{title ? <T leaf={title} plain /> : 'Good to know'}</span></summary>
+      <div className="pb-4"><Blocks blocks={body} className="space-y-3 text-base" /></div>
     </details>
   )
 }
@@ -135,11 +155,10 @@ function Reveal({ question, body }: { question: Leaf; body: Block[] }) {
   const open = asked || marked(leavesOf(body))
   return (
     <section aria-label="Quick check" className="max-w-prose">
-      <p className="label mb-1.5">Quick check</p>
-      <p className="font-medium"><T leaf={question} /></p>
+      <p className="text-lg font-semibold leading-snug"><T leaf={question} /></p>
       <div aria-live="polite">
         {open
-          ? <div className="mt-3 rounded-r-lg border-l-4 border-border bg-muted/60 px-4 py-3"><Blocks blocks={body} className="space-y-2.5 text-base" /></div>
+          ? <div className="mt-3 rounded-lg bg-muted/70 px-4 py-3"><Blocks blocks={body} className="space-y-2.5 text-base" /></div>
           : <Button size="sm" variant="outline" className="mt-3" onClick={() => setAsked(true)}>Show answer</Button>}
       </div>
     </section>
@@ -151,9 +170,8 @@ function Steps({ prompt, steps }: { prompt: Leaf; steps: Leaf[] }) {
   const [asked, setAsked] = useState(0)
   const shown = Math.max(asked, steps.findLastIndex((s) => marked([s])) + 1)
   return (
-    <section aria-label="Worked example" className="max-w-prose rounded-xl border border-border bg-card p-5">
-      <p className="label mb-2">Worked example</p>
-      <p className="font-medium"><T leaf={prompt} /></p>
+    <section aria-label="Worked example" className="max-w-prose rounded-xl bg-muted/50 p-5">
+      <p className="text-lg font-semibold leading-snug"><T leaf={prompt} /></p>
       <ol className="mt-3 space-y-2 text-base" aria-live="polite">
         {steps.slice(0, shown).map((s, i) => <li key={s.at} className="grid grid-cols-[1.5rem_1fr]"><span className="metric text-muted-foreground">{i + 1}</span><span><T leaf={s} /></span></li>)}
       </ol>
@@ -173,8 +191,7 @@ function Choice({ block: { question, options, why } }: { block: Extract<Block, {
   const right = picked !== null && options[picked].right
   return (
     <section aria-label="Quick check" className="max-w-prose">
-      <p className="label mb-1.5">Quick check</p>
-      <p className="font-medium"><T leaf={question} /></p>
+      <p className="text-lg font-semibold leading-snug"><T leaf={question} /></p>
       <div className="mt-3 space-y-2">
         {options.map((o, i) => {
           const tell = picked !== null && (o.right || i === picked)
@@ -208,8 +225,7 @@ function NumberCheck({ block }: { block: Extract<Block, { kind: 'number' }> }) {
   const answerText = money ? `$${n}` : unit === '%' || unit === 'x' ? `${n}${unit}` : `${n}${unit && ` ${unit}`}`
   return (
     <section aria-label="Quick check" className="max-w-prose">
-      <p className="label mb-1.5">Work it out</p>
-      <label htmlFor={id} className="font-medium"><T leaf={block.question} plain /></label>
+      <label htmlFor={id} className="text-lg font-semibold leading-snug"><T leaf={block.question} plain /></label>
       <form className="mt-3 flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); setResult(parseNumber(typed) === null ? 'unclear' : isRight(typed, block) ? 'right' : 'wrong') }}>
         {money && <span className="text-base text-muted-foreground">$</span>}
         <Input id={id} inputMode="text" autoComplete="off" value={typed} disabled={done} onChange={(e) => { setTyped(e.target.value); setResult(null) }} className="w-32" />

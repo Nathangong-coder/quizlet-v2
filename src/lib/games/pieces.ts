@@ -40,6 +40,17 @@ export function termPiece(card: { term: string; definition: string }): { kind: '
 }
 
 /**
+ * A lesson's deck needs no preparing: its cards are written with one side
+ * short enough to be an answer. The short side is what the player gives. No AI.
+ */
+export function deckPiece(card: { term: string; definition: string }): Pick<GamePieceLike, 'kind' | 'prompt' | 'answer' | 'aliases'> | null {
+  const [term, definition] = [card.term.trim(), card.definition.trim()]
+  if (wordCount(definition) <= MAX_ANSWER_WORDS) return { kind: 'term', prompt: term, answer: definition, aliases: [] }
+  if (wordCount(term) <= MAX_ANSWER_WORDS && !term.endsWith('?')) return { kind: 'term', prompt: definition, answer: term, aliases: [] }
+  return null
+}
+
+/**
  * ONE normalisation for every typed comparison in every game: lowercase,
  * punctuation stripped, leading articles dropped, whitespace collapsed.
  */
