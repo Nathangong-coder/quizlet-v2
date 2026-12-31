@@ -65,8 +65,9 @@ export function partLetter(i: number): string {
  * A sub-question sits under its main one, in the MAIN one's section. One whose
  * main question is not on the page stands alone; the page says what it was a
  * part of. Cards with no labels keep their order in one untitled section.
+ * `inOrder` keeps the order given, in one untitled section.
  */
-export function buildSections(problems: readonly Problem[]): ProblemSection[] {
+export function buildSections(problems: readonly Problem[], inOrder = false): ProblemSection[] {
   const here = new Map(problems.filter((p) => p.labels).map((p) => [p.labels!.externalId, p]))
   const parentOf = (p: Problem) => (p.labels?.parentExternalId ? here.get(p.labels.parentExternalId) : undefined)
   const children = new Map<Problem, Problem[]>()
@@ -77,7 +78,7 @@ export function buildSections(problems: readonly Problem[]): ProblemSection[] {
     else children.set(parent, [...(children.get(parent) ?? []), p])
   }
 
-  const sectionOf = (p: Problem) => (p.mine ? 'mine' : p.labels ? p.labels.difficulty : '')
+  const sectionOf = (p: Problem) => (inOrder ? '' : p.mine ? 'mine' : p.labels ? p.labels.difficulty : '')
   const keys = [...new Set(tops.map(sectionOf))].sort((a, b) => rank(a) - rank(b))
   let n = 0
   return keys.map((key) => ({

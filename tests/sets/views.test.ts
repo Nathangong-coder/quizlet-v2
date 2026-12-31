@@ -13,6 +13,11 @@ describe('setViewTabs', () => {
     expect(setViewTabs(SET).map((t) => t.key)).toEqual(['study', 'mastery', 'knowledge', 'analysis'])
   })
 
+  it('puts the lesson first, and only on a set that has one', () => {
+    expect(setViewTabs(SET, true)[0]).toMatchObject({ key: 'lesson', href: `/sets/${SET}/learn` })
+    expect(setViewTabs(SET).some((t) => t.key === 'lesson')).toBe(false)
+  })
+
   it('points Study at the set root, not at a sub-route', () => {
     expect(setViewTabs(SET)[0].href).toBe(`/sets/${SET}`)
   })

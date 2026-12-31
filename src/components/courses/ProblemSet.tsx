@@ -33,6 +33,7 @@ export function ProblemSet({
   setId,
   customize = false,
   printable = true,
+  short = false,
 }: {
   problems: Problem[]
   signedIn: boolean
@@ -42,6 +43,8 @@ export function ProblemSet({
   /** Offer "Leave out". Only where the page also shows how to put it back. */
   customize?: boolean
   printable?: boolean
+  /** A handful, in the order given: no difficulty headings, no toolbar. */
+  short?: boolean
 }) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const [marks, setMarks] = useState<ReadonlyMap<string, Mark>>(new Map())
@@ -51,7 +54,7 @@ export function ProblemSet({
 
   // Numbered BEFORE filtering, so problem 12 is problem 12 in every view and
   // on paper.
-  const sections = useMemo(() => buildSections(problems), [problems])
+  const sections = useMemo(() => buildSections(problems, short), [problems, short])
   const missedBefore = problems.filter((p) => p.last === 'missed').length
   const untried = problems.filter((p) => p.last === null).length
   const visible = sections
@@ -111,7 +114,7 @@ export function ProblemSet({
 
   return (
     <div>
-      <div className="sticky top-0 z-10 -mx-4 mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-background/95 px-4 py-2.5 text-sm backdrop-blur print:hidden">
+      {!short && <div className="sticky top-0 z-10 -mx-4 mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-background/95 px-4 py-2.5 text-sm backdrop-blur print:hidden">
         <span className="font-medium" aria-live="polite">
           <span className="metric">{marks.size}</span> of <span className="metric">{problems.length}</span> marked
           {marks.size > 0 && <span className="text-muted-foreground"> · {got} right</span>}
@@ -137,7 +140,7 @@ export function ProblemSet({
             Print
           </Button></>}
         </div>
-      </div>
+      </div>}
 
       {visible.length === 0 && <p className="py-10 text-center text-sm text-muted-foreground">No problems here.</p>}
 
@@ -253,7 +256,7 @@ function ProblemItem({
             </div>
 
             {open && (
-              <div className="mt-3 max-w-prose rounded-r-lg border-l-[3px] border-primary/60 bg-muted/50 py-3 pl-4 pr-3">
+              <div className="mt-3 max-w-prose rounded-lg bg-muted/70 px-4 py-3">
                 <p className="label mb-1.5 flex items-center gap-2">
                   {guide ? GUIDE_LABEL : 'Answer'}
                   {p.labels && (

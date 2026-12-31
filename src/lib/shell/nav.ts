@@ -5,9 +5,11 @@
  * thing about a persistent nav that is easy to get subtly wrong, and it should
  * be provable without mounting a component or faking `usePathname`.
  *
- * SHAPE (owner, 2026-09-14, after Quizlet's rail): one section of Home ·
- * Notifications · Your library, then "Start here" — Browse, Courses, Flashcards,
- * Study guides, Games, Tests — each with its own icon and its own hub page.
+ * SHAPE (owner, 2026-09-14, after Quizlet's rail; regrouped 2026-12-31): Home,
+ * Notifications, Your library and Browse, then the two things you come to do.
+ * "Study" leads, because that is what the app is for: Flashcards, Study guides,
+ * Games, Tests. "Learn" follows with Courses, for a topic you have not met yet.
+ * Each has its own icon and its own hub page.
  * Recents are gone; the diagnostic test lives under Tests, not the rail.
  * Folders and groups follow as plain name lists (no section title) with a
  * "+ folder" / "+ group" row.
@@ -44,6 +46,7 @@ export function railSections(signedIn: boolean, role?: string | null): RailSecti
     { href: '/', label: 'Home', icon: 'home' },
     { href: '/notifications', label: 'Notifications', icon: 'bell' },
     { href: '/sets', label: 'Your library', icon: 'library' },
+    { href: '/browse', label: 'Browse', icon: 'compass' },
   ]
   // A signed-out visitor never sees it regardless of role — there is no role
   // without a session, and the early return above already guarantees that.
@@ -51,16 +54,15 @@ export function railSections(signedIn: boolean, role?: string | null): RailSecti
   return [
     { items: first },
     {
-      label: 'Start here',
+      label: 'Study',
       items: [
-        { href: '/browse', label: 'Browse', icon: 'compass' },
-        { href: '/courses', label: 'Courses', icon: 'course' },
         { href: '/flashcards', label: 'Flashcards', icon: 'layers' },
         { href: '/study-guides', label: 'Study guides', icon: 'scroll' },
         { href: '/games', label: 'Games', icon: 'gamepad' },
         { href: '/tests', label: 'Tests', icon: 'clipboard' },
       ],
     },
+    { label: 'Learn', items: [{ href: '/courses', label: 'Courses', icon: 'course' }] },
   ]
 }
 

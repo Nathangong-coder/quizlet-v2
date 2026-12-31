@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db'
 import { notFound } from 'next/navigation'
 import { after } from 'next/server'
 import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import DeleteSetForm from '@/components/sets/DeleteSetForm'
@@ -84,7 +85,9 @@ export default async function SetViewsLayout({
       forkedFromId: true,
       forkedFromTitle: true,
       forkedFromHandle: true,
-      _count: { select: { cards: true } },
+      _count: { select: { cards: true, lessonSections: true } },
+      // A lesson's own cards are read through the same guard as this set.
+      deckOf: { select: { id: true, title: true, courseLesson: { select: { title: true } } } },
     },
   })
 
@@ -108,7 +111,9 @@ export default async function SetViewsLayout({
     <div className="max-w-4xl">
       <div className="flex items-start justify-between gap-4 mb-2">
         <div className="min-w-0">
-          <SubjectChip slug={set.subject} className="mb-2" />
+          {set.deckOf
+            ? <Link href={`/sets/${set.deckOf.id}/learn`} className="mb-2 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Lesson: {set.deckOf.courseLesson?.title ?? set.deckOf.title}</Link>
+            : <SubjectChip slug={set.subject} className="mb-2" />}
           <h1 className="display">{set.title}</h1>
           {set.description && <p className="lede mt-2 max-w-prose">{set.description}</p>}
           {/* Renders nothing unless this set is a fork. The credit text comes
@@ -128,7 +133,7 @@ export default async function SetViewsLayout({
             is authored; Knowledge embeds the canvas rather than replacing the
             editor.
           */}
-          <ShareButton setId={id} visibility={toSetVisibility(set.visibility)} isOwner={isOwner} />
+          <ShareButton setId={id} visibility={toSetVisibility(set.visibility)} isOwner={isOwner && !set.deckOf} />
           {!isOwner && viewerId && set.visibility !== 'members' && <ForkButton setId={id} />}
           {isOwner && (
             <>
@@ -138,7 +143,7 @@ export default async function SetViewsLayout({
               >
                 Edit
               </Link>
-              <DeleteSetForm setId={id} />
+              {!set.deckOf && <DeleteSetForm setId={id} />}
             </>
           )}
         </div>
@@ -182,7 +187,7 @@ export default async function SetViewsLayout({
         owner's own credentials. Auto-starts after a save (`?build=1`). In a
         Suspense boundary because it reads the search params on the client.
       */}
-      {isOwner && (
+      {isOwner && !set.deckOf && (
         <Suspense fallback={null}>
           <KeyPointsBuild setId={id} />
         </Suspense>
@@ -210,7 +215,8 @@ export default async function SetViewsLayout({
         </div>
       )}
 
-      <SetViewTabs setId={id} />
+      {/* The other tabs read key points, which a lesson's cards do not have. */}
+      {!set.deckOf && <SetViewTabs setId={id} hasLesson={set._count.lessonSections > 0} />}
 
       <div className="pt-8">{children}</div>
     </div>

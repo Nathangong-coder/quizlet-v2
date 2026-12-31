@@ -7,9 +7,11 @@ import { SetListToggle } from '@/components/sets/SetListToggle'
 import { KlpCardPanel } from '@/components/klp/KlpCardPanel'
 import { loadCardKlpGraphs } from '@/lib/klp/card-graphs'
 import { isAdmin } from '@/lib/auth/roles'
+import { PracticePanel } from '@/components/lessons/PracticePanel'
 import { ActivityTiles } from '@/components/sets/ActivityTiles'
 import { DiagnosticPrompt } from '@/components/diagnostic/DiagnosticPrompt'
 import { loadParentQuestions } from '@/lib/courses/load'
+import { loadDeck } from '@/lib/lessons/load'
 import { cardsForMe } from '@/lib/lessons/mine'
 import { readableSetWhere } from '@/lib/sets/visibility'
 import { normalizeTextMarks } from '@/lib/cards/content'
@@ -47,13 +49,14 @@ export default async function SetStudyPage({
   const viewerIsAdmin = isAdmin(session?.user?.role)
   const listView = list === 'klp' ? 'klp' : 'terms'
 
-  const [set, progressList, kept] = await Promise.all([
+  const [set, progressList, kept, facts] = await Promise.all([
     prisma.set.findFirst({
       where: { id, ...readableSetWhere(viewerId) },
       select: {
         id: true,
         title: true,
         userId: true,
+        deckOfId: true,
         _count: { select: { lessonSections: true } },
         cards: {
           orderBy: { position: 'asc' },
@@ -75,6 +78,7 @@ export default async function SetStudyPage({
         })
       : Promise.resolve([]),
     prisma.card.findMany({ where: { setId: id, set: readableSetWhere(viewerId), ...cardsForMe(viewerId) }, select: { id: true } }),
+    loadDeck(viewerId, id),
   ])
 
   if (!set) notFound()
@@ -116,13 +120,15 @@ export default async function SetStudyPage({
 
   return (
     <>
-      <ActivityTiles id={id} userId={viewerId ?? undefined} learn={set._count.lessonSections > 0 ? 'read' : set.userId === viewerId ? 'write' : null} />
+      {facts
+        ? <div className="mb-8"><PracticePanel setId={id} deck={facts} questions={deck.length} signedIn={viewerId !== null} /></div>
+        : <ActivityTiles id={id} userId={viewerId ?? undefined} canWriteLesson={set.userId === viewerId && set._count.lessonSections === 0 && !set.deckOfId} isDeck={set.deckOfId !== null} />}
       {offerDiagnostic && <DiagnosticPrompt setId={id} setTitle={set.title} />}
 
       {deck.length > 0 && <FlashcardSection cards={deck} />}
 
       <div className="space-y-4">
-        <SetListToggle setId={id} current={listView} />
+        {!set.deckOfId && <SetListToggle setId={id} current={listView} />}
 
         {listView === 'klp' ? (
           klpGraphs.length === 0 ? (

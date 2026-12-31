@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
+import { Check } from 'lucide-react'
 import { auth } from '@/auth'
 import { CourseVisibility } from '@/components/courses/CourseVisibility'
 import { Progress } from '@/components/courses/Progress'
 import { buttonVariants } from '@/components/ui/button'
 import { PageHeader } from '@/components/ui/page-header'
-import { loadCourse } from '@/lib/courses/load'
+import { loadCourse, type CourseLessonRow } from '@/lib/courses/load'
 import type { BankNote } from '@/lib/courses/bank'
 import { cn } from '@/lib/utils'
 
@@ -33,14 +34,14 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
       <PageHeader
         title={course.title}
         lede={course.description}
-        action={next && <Link href={`/sets/${next.setId}/${next.sectionsRead < next.sections ? 'learn' : 'problems'}`} className={cn(buttonVariants())}>{started ? 'Continue' : 'Start'}: {next.title}</Link>}
+        action={next && <Link href={`/sets/${next.setId}/${next.sectionsRead < next.sections ? 'learn' : ''}`} className={cn(buttonVariants())}>{started ? 'Continue' : 'Start'}: {next.title}</Link>}
       />
 
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6 rounded-xl border border-border bg-card p-5">
         <div className="min-w-60 flex-1">
           <p className="mb-2 text-sm">
             <span className="metric font-semibold">{course.got}</span> of <span className="metric">{course.cards.toLocaleString('en-US')}</span> right last time
-            {missed > 0 && <span className="text-muted-foreground"> · {missed} to redo</span>}
+            {missed > 0 && <span className="text-muted-foreground">, {missed} to redo</span>}
           </p>
           <Progress tally={course} />
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -69,16 +70,14 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
             {m.summary && <p className="mt-1 max-w-prose text-sm text-muted-foreground">{m.summary}</p>}
             <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
               {m.lessons.map((l) => (
-                <li key={l.setId} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-[1fr_9rem_auto]">
-                  <div className="min-w-0">
-                    <Link href={`/sets/${l.setId}/${l.sections > 0 ? 'learn' : 'problems'}`} className="font-medium underline-offset-4 hover:underline">{l.title}</Link>
-                    {l.sections > 0 && l.sectionsRead > 0 && <p className="text-xs text-muted-foreground">{l.sectionsRead === l.sections ? 'Lesson read' : `${l.sectionsRead} of ${l.sections} sections read`}</p>}
+                <li key={l.setId} className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5">
+                  <div className="min-w-0 flex-1 basis-64">
+                    <h3 className="font-medium">{l.title}</h3>
+                    <p className="mt-0.5 text-sm text-muted-foreground">{status(l)}</p>
                   </div>
-                  <div className="hidden sm:block"><Progress tally={l} /></div>
-                  <span className="flex items-center gap-3 text-xs text-muted-foreground">
-                    <span className="metric w-12 text-right">{l.got}/{l.cards}</span>
-                    <Link href={`/sets/${l.setId}/problems`} className="underline-offset-4 hover:text-foreground hover:underline" aria-label={`Problems: ${l.title}`}>Problems</Link>
-                    <Link href={`/sets/${l.setId}`} className="underline-offset-4 hover:text-foreground hover:underline" aria-label={`Flashcards: ${l.title}`}>Cards</Link>
+                  <span className="flex gap-2">
+                    {l.sections > 0 && <Link href={`/sets/${l.setId}/learn`} aria-label={`Lesson: ${l.title}`} className={buttonVariants({ variant: l === next && l.sectionsRead < l.sections ? 'default' : 'outline', size: 'sm' })}>Lesson{l.sectionsRead === l.sections && <Check className="h-3.5 w-3.5 text-success" aria-label="read" />}</Link>}
+                    <Link href={`/sets/${l.setId}`} aria-label={`Study: ${l.title}`} className={buttonVariants({ variant: l === next && l.sectionsRead === l.sections ? 'default' : 'outline', size: 'sm' })}>Study</Link>
                   </span>
                 </li>
               ))}
@@ -90,6 +89,14 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
       {course.notes.length > 0 && <Tips notes={course.notes} />}
     </div>
   )
+}
+
+/** Where you are with a lesson, in words. Nothing tried yet says how much there is. */
+function status(l: CourseLessonRow): string {
+  const parts: string[] = []
+  if (l.sectionsRead > 0 && l.sectionsRead < l.sections) parts.push(`${l.sectionsRead} of ${l.sections} parts read`)
+  if (l.tried > 0) parts.push(`${l.got} of ${l.cards} questions right`)
+  return parts.length > 0 ? parts.join(', ') : `${l.cards} ${l.cards === 1 ? 'question' : 'questions'}`
 }
 
 function Tips({ notes }: { notes: BankNote[] }) {

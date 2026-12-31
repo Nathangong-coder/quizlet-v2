@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { LearnPage } from '@/lib/lessons/load'
 
-const h = vi.hoisted(() => ({ note: vi.fn(), read: vi.fn(), mark: vi.fn(), patch: vi.fn(), unmark: vi.fn(), ask: vi.fn(), card: vi.fn(), save: vi.fn() }))
+const h = vi.hoisted(() => ({ note: vi.fn(), read: vi.fn(), mark: vi.fn(), patch: vi.fn(), unmark: vi.fn(), ask: vi.fn(), card: vi.fn(), save: vi.fn(), review: vi.fn() }))
 vi.mock('@/actions/lessons', () => ({ saveSetNote: h.note, markSectionRead: h.read, addLearnerCard: h.card, saveLesson: h.save, setCardLeftOut: vi.fn() }))
 vi.mock('@/actions/highlights', () => ({ addHighlight: h.mark, updateHighlight: h.patch, deleteHighlight: h.unmark, askAboutHighlight: h.ask, deleteHighlightAnswer: vi.fn() }))
-vi.mock('@/actions/confidence', () => ({ recordReview: vi.fn() }))
+vi.mock('@/actions/confidence', () => ({ recordReview: h.review }))
 vi.mock('@/actions/study-session', () => ({ startStudySession: vi.fn(), finishStudySession: vi.fn() }))
 vi.mock('@/actions/courses', () => ({ saveCardResponse: vi.fn(), editImportedCard: vi.fn() }))
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), back: vi.fn() }) }))
@@ -15,20 +15,22 @@ vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }))
 import { toast } from 'sonner'
 import { Lecture } from '@/components/lessons/Lecture'
 import { LearnSteps } from '@/components/lessons/LearnSteps'
+import { PracticePanel } from '@/components/lessons/PracticePanel'
 import { LessonEditor } from '@/components/lessons/LessonEditor'
 import { NotesPanel } from '@/components/lessons/NotesPanel'
 import { pickedIn } from '@/components/lessons/SelectionBar'
+import type { Problem } from '@/lib/courses/problems'
 import { parseLecture } from '@/lib/lessons/markup'
 
 const page: LearnPage = {
-  set: { id: 's', title: 'Set' }, isOwner: false, tryThese: [], cards: 0, note: '', highlights: [], lesson: null,
+  set: { id: 's', title: 'Set' }, isOwner: false, tryThese: [], cards: 0, note: '', highlights: [], lesson: null, deck: null, facts: [], opener: null,
   sections: [
     { id: '1', read: false, title: 'First', body: 'Body one', example: { prompt: 'Try', steps: ['step a', 'step b'] }, check: { question: 'Why?', answer: 'Because' } },
     { id: '2', read: false, title: 'Second', body: 'Body two', example: null, check: null },
   ],
 }
 
-beforeEach(() => { for (const f of [h.note, h.mark, h.patch, h.unmark]) f.mockResolvedValue({ success: true }); h.read.mockResolvedValue({ success: true }); window.scrollTo = vi.fn() as never })
+beforeEach(() => { for (const f of [h.note, h.mark, h.patch, h.unmark]) f.mockResolvedValue({ success: true }); h.read.mockResolvedValue({ success: true }); h.review.mockResolvedValue(undefined); window.scrollTo = vi.fn() as never })
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.clearAllMocks() })
 
 const nextButton = () => screen.getAllByRole('button', { name: /Second/ }).at(-1)!
@@ -211,4 +213,57 @@ it('lets the owner insert a ready-made block and see how it will look', () => {
   expect(screen.getByLabelText<HTMLTextAreaElement>('Text').value).toMatch(/^Start\.\n\n:::choice/)
   fireEvent.click(screen.getByRole('button', { name: 'Preview' }))
   expect(screen.getByRole('button', { name: 'The right answer' })).toBeInTheDocument()
+})
+
+const facts = [{ id: 'a', front: 'Front A', back: 'Back A', sectionId: '1', last: null }, { id: 'b', front: 'Front B', back: 'Back B', sectionId: '1', last: null }]
+const inCards = (name: string) => fireEvent.click(within(screen.getByLabelText('Cards for this part')).getByRole('button', { name }))
+const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+
+it('ends a section in its own cards, brings a missed one back, and records only the first try', async () => {
+  render(<LearnSteps page={{ ...page, facts }} signedIn start={0} />)
+  expect(screen.queryByText('Back A')).toBeNull()
+  inCards('Show answer'); inCards('Not yet')
+  expect(screen.getByText('Front B')).toBeInTheDocument()
+  inCards('Show answer'); inCards('Knew it')
+  expect(screen.getByText('Front A')).toBeInTheDocument()
+  inCards('Show answer'); inCards('Knew it')
+  expect(screen.getByRole('status')).toHaveTextContent('You knew 1 of 2 first time')
+  expect(h.review.mock.calls).toEqual([['a', false], ['b', true]])
+  fireEvent.click(nextButton())
+  expect(screen.queryByLabelText('Cards for this part')).toBeNull()
+})
+
+it('lets a signed-out reader use the cards and saves nothing', () => {
+  render(<LearnSteps page={{ ...page, facts }} signedIn={false} start={0} />)
+  inCards('Show answer'); inCards('Knew it')
+  expect(h.review).not.toHaveBeenCalled()
+})
+
+it('asks before it tells: a remember box waits for the end when the section has cards', () => {
+  const sections = [{ ...page.sections[1], id: '1', body: 'Text.\n\n:::remember\n- Keep this\n:::' }]
+  const { rerender } = render(<LearnSteps key="cards" page={{ ...page, sections, facts }} signedIn start={0} />)
+  expect(screen.queryByText('Keep this')).toBeNull()
+  rerender(<LearnSteps key="marked" page={{ ...page, sections, facts, highlights: [marked({ quote: 'Keep this', start: 6 })] }} signedIn start={0} />)
+  expect(document.querySelector('[data-mark="h"]')).toHaveTextContent('Keep this')
+  rerender(<LearnSteps key="none" page={{ ...page, sections }} signedIn start={0} />)
+  expect(screen.getByText('Keep this')).toBeInTheDocument()
+})
+
+it('opens on a question and brings the first try back at the end', () => {
+  const opener: Problem = { cardId: 'q', setId: 's', question: 'Why is cash not profit?', answer: 'Timing.', media: [], labels: null, parentQuestion: null, askedAt: [], otherWordings: [], last: null, response: '' }
+  render(<LearnSteps page={{ ...page, sections: [page.sections[1]], opener, cards: 1 }} signedIn start={0} />)
+  expect(screen.queryByText('Timing.')).toBeNull()
+  click('Try it now')
+  fireEvent.change(screen.getByLabelText('Your first try'), { target: { value: 'Not sure' } })
+  fireEvent.click(screen.getAllByRole('button', { name: 'Practice' }).at(-1)!)
+  expect(screen.getByText(/Improve on your first try/)).toBeInTheDocument()
+  expect(screen.getByLabelText('Your answer')).toHaveValue('Not sure')
+})
+
+it('offers only what a small deck and a signed-out visitor can use', () => {
+  render(<PracticePanel setId="s" deck={{ setId: 'd', cards: 5, match: false }} questions={3} signedIn={false} />)
+  expect(screen.getByRole('link', { name: 'Open the cards' })).toHaveAttribute('href', '/sets/d')
+  expect(screen.queryByRole('link', { name: /^Match/ })).toBeNull()
+  expect(screen.queryByRole('link', { name: /^Quiz/ })).toBeNull()
+  expect(screen.getByRole('link', { name: 'Work the problem set' })).toHaveAttribute('href', '/sets/s/problems')
 })

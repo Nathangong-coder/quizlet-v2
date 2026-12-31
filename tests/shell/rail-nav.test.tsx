@@ -9,7 +9,7 @@ import { RailNav } from '@/components/shell/RailNav'
 afterEach(cleanup)
 
 describe('RailNav (signed in)', () => {
-  it('is Home · Notifications (badged) · Your library, then Start here, then folders and groups by name with a plain "+" row', () => {
+  it('is Home · Notifications (badged) · Your library, then Study and Learn, then folders and groups by name with a plain "+" row', () => {
     render(
       <RailNav
         signedIn
@@ -20,10 +20,11 @@ describe('RailNav (signed in)', () => {
     )
     const nav = screen.getByRole('navigation', { name: /main/i })
     const links = within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))
-    expect(links).toEqual(['/', '/notifications', '/sets', '/browse', '/courses', '/flashcards', '/study-guides', '/games', '/tests', '/folders/f1', '/folders/new', '/groups/g1', '/groups/new'])
+    expect(links).toEqual(['/', '/notifications', '/sets', '/browse', '/flashcards', '/study-guides', '/games', '/tests', '/courses', '/folders/f1', '/folders/new', '/groups/g1', '/groups/new'])
     expect(screen.getByRole('link', { name: /notifications, 3 unread/i })).toBeTruthy()
     expect(screen.getByTestId('unread-badge').textContent).toBe('3')
-    expect(screen.getByText('Start here')).toBeTruthy()
+    expect(screen.getByText('Study')).toBeTruthy()
+    expect(screen.getByText('Learn')).toBeTruthy()
     // No "Your folders" title, no recents, no diagnostic, and the add rows are words.
     expect(screen.queryByText(/your folders/i)).toBeNull()
     expect(screen.queryByText(/recents/i)).toBeNull()
@@ -33,7 +34,7 @@ describe('RailNav (signed in)', () => {
     expect(screen.getByRole('link', { name: /your library/i }).getAttribute('aria-current')).toBe('page')
   })
 
-  it('hides the badge at zero and the Start here tools when signed out', () => {
+  it('hides the badge at zero and the study tools when signed out', () => {
     render(<RailNav signedIn={false} folders={[]} />)
     expect(screen.queryByTestId('unread-badge')).toBeNull()
     const links = screen.getAllByRole('link').map((a) => a.getAttribute('href'))

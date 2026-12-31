@@ -15,7 +15,7 @@ export default async function CoursesPage() {
 
   return (
     <div className="max-w-5xl">
-      <PageHeader title="Courses" lede="Short lessons in order: the key ideas, then a problem set. Every lesson is also a flashcard set." />
+      <PageHeader title="Courses" lede="For a topic you have not met yet. Read a short lesson, then study its cards and questions." />
       {courses.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border px-6 py-12 text-center text-sm text-muted-foreground">
           No courses yet. You can still turn any set into a problem set: open it and choose <strong>Problem set</strong>.
@@ -28,7 +28,7 @@ export default async function CoursesPage() {
                 <h2 className="font-heading text-lg font-bold">{c.title}</h2>
                 {c.description && <p className="mt-1.5 text-sm text-muted-foreground">{c.description}</p>}
                 <p className="mb-2 mt-auto pt-4 text-xs text-muted-foreground">
-                  <span className="metric">{c.lessons}</span> lessons · <span className="metric">{c.cards.toLocaleString('en-US')}</span> problems · <span className="metric">{c.got}</span> right last time
+                  <span className="metric">{c.lessons}</span> lessons, <span className="metric">{c.cards.toLocaleString('en-US')}</span> questions, <span className="metric">{c.got}</span> right last time
                 </p>
                 <Progress tally={c} />
               </Link>

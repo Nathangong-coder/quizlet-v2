@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, NotebookPen } from 'lucide-react'
 import { toast } from 'sonner'
 import { markSectionRead } from '@/actions/lessons'
 import { ProblemSet } from '@/components/courses/ProblemSet'
@@ -15,13 +15,21 @@ import { HighlightCard } from './HighlightCard'
 import { HighlightList } from './HighlightList'
 import { Lecture } from './Lecture'
 import { NotesPanel } from './NotesPanel'
+import { PracticePanel } from './PracticePanel'
+import { Recall } from './Recall'
 import { SelectionBar, type Picked } from './SelectionBar'
 import { useHighlights } from './useHighlights'
+import { WarmUp } from './WarmUp'
 
 type Focus = 'note' | 'ask' | 'card' | null
 
-/** A lesson one section at a time: read, mark, ask, and finish with a recap and
- *  a few problems. */
+const LAST = 'Practice'
+
+/**
+ * A lesson one section at a time. It opens on a real question, each section
+ * ends in its own flashcards, and the last step answers the question again and
+ * hands over to the study tools.
+ */
 export function LearnSteps({ page, signedIn, start }: { page: LearnPage; signedIn: boolean; start: number }) {
   const { sections, lesson, set } = page
   const last = sections.length // the step after the sections
@@ -29,6 +37,8 @@ export function LearnSteps({ page, signedIn, start }: { page: LearnPage; signedI
   const [read, setRead] = useState<ReadonlySet<string>>(new Set(sections.filter((s) => s.read).map((s) => s.id)))
   const [open, setOpen] = useState<{ id: string; focus: Focus; key: number } | null>(null)
   const highlights = useHighlights(page.highlights)
+  const [firstTry, setFirstTry] = useState(page.opener?.response ?? '')
+  const [notes, setNotes] = useState(page.note !== '')
   const heading = useRef<HTMLHeadingElement>(null)
   const text = useRef<HTMLDivElement>(null)
   const moved = useRef(false)
@@ -89,6 +99,7 @@ export function LearnSteps({ page, signedIn, start }: { page: LearnPage; signedI
   }
 
   const section = sections[step]
+  const cards = section ? page.facts.filter((c) => c.sectionId === section.id) : []
   const onPick = useCallback((picked: Picked, then: 'mark' | 'note' | 'ask' | 'card', color: Color) => {
     const anchor = makeAnchor(lectures[step].text, ...wholeWords(lectures[step].text, picked.start, picked.end))
     if (!anchor) return
@@ -107,10 +118,10 @@ export function LearnSteps({ page, signedIn, start }: { page: LearnPage; signedI
   const opened = open && highlights.list.find((h) => h.id === open.id)
   const signInHref = `/login?callbackUrl=${encodeURIComponent(`/sets/${set.id}/learn?step=${step + 1}`)}`
   return (
-    <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[12rem_minmax(0,1fr)_19rem]">
+    <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[12rem_minmax(0,1fr)_17rem]">
       <nav aria-label="Sections" className="lg:sticky lg:top-6 lg:self-start">
         <ol className="flex flex-wrap gap-1.5 lg:block lg:space-y-0.5">
-          {[...sections.map((s) => ({ title: s.title, done: read.has(s.id) })), { title: 'Recap and try it', done: false }].map((s, i) => (
+          {[...sections.map((s) => ({ title: s.title, done: read.has(s.id) })), { title: LAST, done: false }].map((s, i) => (
             <li key={i}>
               <button type="button" aria-current={i === step ? 'step' : undefined} onClick={() => go(i)} className={cn('flex w-full items-start gap-2 rounded-md px-2.5 py-1.5 text-left text-sm', i === step ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
                 <span className="metric mt-px w-4 shrink-0">{s.done ? <Check className="mt-0.5 h-4 w-4 text-success" aria-label="Done" /> : i + 1}</span>
@@ -122,18 +133,20 @@ export function LearnSteps({ page, signedIn, start }: { page: LearnPage; signedI
       </nav>
 
       <div className="min-w-0">
-        <h2 ref={heading} tabIndex={-1} className="mb-5 font-heading text-2xl font-bold tracking-tight outline-none">{section ? section.title : 'Recap and try it'}</h2>
+        {step === 0 && page.opener && <WarmUp problem={page.opener} answer={firstTry} signedIn={signedIn} onAnswer={setFirstTry} />}
+        <h2 ref={heading} tabIndex={-1} className="mb-5 font-heading text-2xl font-bold tracking-tight outline-none">{section ? section.title : LAST}</h2>
         {section ? (
           <div ref={text} key={section.id}>
-            <Lecture blocks={lectures[step].blocks} placed={bySection[step]} active={opened ? opened.id : null} onOpen={show} />
+            <Lecture blocks={lectures[step].blocks} asCards={cards.length > 0} placed={bySection[step]} active={opened ? opened.id : null} onOpen={show} />
           </div>
-        ) : <Finish page={page} signedIn={signedIn} lectures={lectures} />}
+        ) : <Finish page={page} signedIn={signedIn} lectures={lectures} firstTry={firstTry} />}
         {section && <SelectionBar key={`bar-${section.id}`} root={text} signedIn={signedIn} signInHref={signInHref} onPick={onPick} />}
+        {section && cards.length > 0 && <Recall key={`cards-${section.id}`} cards={cards} signedIn={signedIn} />}
 
         <div className="mt-10 flex items-center justify-between gap-4 border-t border-border pt-5">
           {step > 0 ? <Button variant="ghost" onClick={() => go(step - 1)}><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back</Button> : <span />}
           {section ? (
-            <Button className="h-auto shrink whitespace-normal py-2" onClick={next}>{step + 1 === last ? 'Recap and try it' : sections[step + 1].title}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Button>
+            <Button className="h-auto shrink whitespace-normal py-2" onClick={next}>{step + 1 === last ? LAST : `Next: ${sections[step + 1].title}`}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Button>
           ) : lesson?.next ? (
             <Link href={`/sets/${lesson.next.setId}/learn`} className={cn(buttonVariants(), 'h-auto shrink whitespace-normal py-2')}>Next: {lesson.next.title}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
           ) : (
@@ -146,11 +159,15 @@ export function LearnSteps({ page, signedIn, start }: { page: LearnPage; signedI
         {signedIn ? (
           <>
             {opened && open && <HighlightCard key={open.key} highlight={opened} all={highlights} setId={set.id} focus={open.focus} onClose={() => setOpen(null)} />}
-            <section aria-label="Your highlights">
-              <h3 className="label mb-1.5">Your highlights</h3>
-              {listed.length > 0 ? <HighlightList items={listed} active={open?.id ?? null} onOpen={jump} /> : <p className="text-sm text-muted-foreground">Select any words in the lesson to highlight them, add a note or ask about them.</p>}
-            </section>
-            <NotesPanel setId={set.id} initial={page.note} rows={8} />
+            {listed.length > 0 ? (
+              <section aria-label="Your highlights">
+                <h3 className="label mb-1.5">Your highlights</h3>
+                <HighlightList items={listed} active={open?.id ?? null} onOpen={jump} />
+              </section>
+            ) : section && <p className="text-sm text-muted-foreground">Select any words to highlight them, add a note or ask about them.</p>}
+            {notes
+              ? <NotesPanel setId={set.id} initial={page.note} rows={8} />
+              : <Button size="sm" variant="outline" onClick={() => setNotes(true)}><NotebookPen className="h-4 w-4" aria-hidden="true" />Take notes</Button>}
           </>
         ) : (
           <p className="text-sm text-muted-foreground"><Link href={signInHref} className="text-primary underline underline-offset-4">Sign in</Link> to highlight, ask questions, take notes and keep your place.</p>
@@ -160,44 +177,49 @@ export function LearnSteps({ page, signedIn, start }: { page: LearnPage; signedI
   )
 }
 
-function Finish({ page, signedIn, lectures }: { page: LearnPage; signedIn: boolean; lectures: ReturnType<typeof parseLecture>[] }) {
-  const { lesson, tryThese, set, cards, sections } = page
+function Finish({ page, signedIn, lectures, firstTry }: { page: LearnPage; signedIn: boolean; lectures: ReturnType<typeof parseLecture>[]; firstTry: string }) {
+  const { lesson, tryThese, opener, set, cards, deck, sections } = page
   const parts = lectures.map((l, i) => ({ title: sections[i].title, ...recap(l.blocks) }))
   const remember = parts.filter((p) => p.remember.length > 0)
   const details = parts.flatMap((p) => p.details)
+  const ideas = lesson?.keyIdeas ?? []
+  const wrote = firstTry.trim()
+  const problems = opener ? [{ ...opener, response: wrote || opener.response }, ...tryThese] : tryThese
   return (
-    <div className="space-y-10">
-      {remember.length > 0 ? (
-        <section aria-label="What to remember" className="space-y-5">
-          <h3 className="font-heading text-xl font-bold tracking-tight">What to remember</h3>
-          {remember.map((p) => (
-            <div key={p.title}><p className="mb-1.5 font-semibold">{p.title}</p><Lecture blocks={p.remember} /></div>
-          ))}
-        </section>
-      ) : lesson && lesson.keyIdeas.length > 0 && (
-        <section aria-label="Key ideas" className="max-w-prose rounded-xl border border-border bg-card p-5">
-          <h3 className="label mb-2.5">Key ideas</h3>
-          <ul className="list-disc space-y-2 pl-5 marker:text-primary">{lesson.keyIdeas.map((k) => <li key={k} className="pl-1 leading-relaxed">{k}</li>)}</ul>
+    <div className="space-y-12">
+      {problems.length > 0 && (
+        <section aria-label="Answer these">
+          {opener && (
+            <p className="mb-4 max-w-prose">The first question is the one you started with. {wrote ? 'Improve on your first try, then check it.' : 'Answer it before you look.'}</p>
+          )}
+          <ProblemSet problems={problems} signedIn={signedIn} isOwner={page.isOwner} setId={set.id} printable={false} short />
         </section>
       )}
-      {details.length > 0 && (
-        <section aria-label="Finer points">
-          <h3 className="mb-3 font-heading text-xl font-bold tracking-tight">Finer points</h3>
-          <div className="space-y-2">{details.map((d) => (
-            <details key={d.title} className="max-w-prose rounded-lg border border-border bg-card">
-              <summary className="cursor-pointer px-4 py-2.5 font-medium marker:text-muted-foreground"><span className="ml-1">{d.title}</span></summary>
-              <div className="border-t border-border px-4 py-3"><Lecture blocks={d.body} /></div>
-            </details>
-          ))}</div>
+      {deck ? (
+        <section aria-label="Keep practicing">
+          <h3 className="mb-4 font-heading text-xl font-bold tracking-tight">Keep practicing</h3>
+          <PracticePanel setId={set.id} deck={deck} questions={cards} signedIn={signedIn} />
         </section>
-      )}
-      {tryThese.length > 0 && (
-        <section aria-label="Try it">
-          <h3 className="mb-3 font-heading text-xl font-bold tracking-tight">Try it</h3>
-          <ProblemSet problems={tryThese} signedIn={signedIn} isOwner={page.isOwner} setId={set.id} printable={false} />
-          {cards > tryThese.length && <Link href={`/sets/${set.id}/problems`} className="mt-4 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline">Work all {cards} problems</Link>}
+      ) : cards > problems.length && <Link href={`/sets/${set.id}/problems`} className="inline-block text-sm font-medium text-primary underline-offset-4 hover:underline">Work all {cards} problems</Link>}
+      {(remember.length > 0 || ideas.length > 0 || details.length > 0) && (
+        <section aria-label="Look something up">
+          <h3 className="mb-2 font-heading text-xl font-bold tracking-tight">Look something up</h3>
+          <div className="max-w-prose divide-y divide-border border-y border-border">
+            {remember.length > 0 ? remember.map((p) => <Fold key={p.title} title={p.title}><Lecture blocks={p.remember} /></Fold>)
+              : ideas.length > 0 && <Fold title="Key ideas"><ul className="list-disc space-y-2 pl-5 marker:text-primary">{ideas.map((k) => <li key={k} className="pl-1 leading-relaxed">{k}</li>)}</ul></Fold>}
+            {details.map((d) => <Fold key={d.title} title={d.title}><Lecture blocks={d.body} /></Fold>)}
+          </div>
         </section>
       )}
     </div>
+  )
+}
+
+function Fold({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details>
+      <summary className="cursor-pointer py-3 font-medium marker:text-muted-foreground"><span className="ml-1">{title}</span></summary>
+      <div className="pb-4">{children}</div>
+    </details>
   )
 }

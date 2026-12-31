@@ -1,5 +1,5 @@
 import { composeSetWhere } from '@/lib/sets/visibility'
-import { gameAvailability, playablePieces, type GameAvailability, type GameId, type GamePieceLike } from '@/lib/games/pieces'
+import { deckPiece, gameAvailability, playablePieces, type GameAvailability, type GameId, type GamePieceLike } from '@/lib/games/pieces'
 import { rankScores, GAME_MODES, LEADERBOARD_SIZE, type RankedRow } from '@/lib/games/scores'
 
 /**
@@ -18,6 +18,8 @@ export interface PrepareSummary {
 
 export interface GamesHub {
   set: { id: string; title: string; subject: string | null; isOwner: boolean; gamesPreparedAt: Date | null; summary: PrepareSummary | null }
+  /** A lesson's deck: its short cards are the pieces, so nothing to prepare. */
+  isDeck: boolean
   cardCount: number
   readyCards: number
   pieceCount: number
@@ -31,6 +33,10 @@ export async function loadLivePieces(setId: string): Promise<(GamePieceLike & { 
     where: { setId },
     select: { id: true, cardId: true, klpId: true, kind: true, prompt: true, answer: true, aliases: true, enabled: true, klpVersion: true, card: { select: { klpVersion: true } } },
   })
+  if (rows.length === 0) {
+    const cards = await prisma.card.findMany({ where: { setId, lessonCard: { isNot: null } }, orderBy: { position: 'asc' }, select: { id: true, term: true, definition: true, klpVersion: true } })
+    return cards.flatMap((c) => { const p = deckPiece(c); return p ? [{ ...p, id: c.id, cardId: c.id, klpId: null, enabled: true, klpVersion: c.klpVersion }] : [] })
+  }
   return rows
     .filter((r) => r.klpVersion === r.card.klpVersion)
     .map((r) => ({ id: r.id, cardId: r.cardId, klpId: r.klpId, kind: r.kind, prompt: r.prompt, answer: r.answer, aliases: Array.isArray(r.aliases) ? (r.aliases as string[]) : [], enabled: r.enabled, klpVersion: r.klpVersion }))
@@ -40,7 +46,7 @@ export async function loadGamesHub(viewerId: string | null, setId: string): Prom
   const { prisma } = await import('@/lib/db')
   const set = await prisma.set.findFirst({
     where: composeSetWhere(viewerId, { id: setId }),
-    select: { id: true, title: true, subject: true, userId: true, gamesPreparedAt: true, gamesPrepareSummary: true, _count: { select: { cards: true } } },
+    select: { id: true, title: true, subject: true, userId: true, deckOfId: true, gamesPreparedAt: true, gamesPrepareSummary: true, _count: { select: { cards: true } } },
   })
   if (!set) return null
   const [readyCards, pieces] = await Promise.all([
@@ -56,6 +62,7 @@ export async function loadGamesHub(viewerId: string | null, setId: string): Prom
       gamesPreparedAt: set.gamesPreparedAt,
       summary: (set.gamesPrepareSummary as PrepareSummary | null) ?? null,
     },
+    isDeck: set.deckOfId !== null,
     cardCount: set._count.cards,
     readyCards,
     pieceCount: playablePieces(pieces).length,

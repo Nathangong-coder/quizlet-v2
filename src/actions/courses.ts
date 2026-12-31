@@ -87,6 +87,11 @@ export async function setCourseVisibility(courseId: string, visibility: 'private
     data: { visibility },
   })
   if (count === 0) return { success: false, error: 'Course not found' }
+  // Each lesson's deck is read by the same people as the lesson.
+  await prisma.set.updateMany({
+    where: { userId: session.user.id, deckOf: { is: { courseLesson: { is: { courseId } } } } },
+    data: { visibility },
+  })
   revalidatePath('/courses')
   revalidatePath(`/courses/${courseId}`)
   return { success: true, data: undefined }

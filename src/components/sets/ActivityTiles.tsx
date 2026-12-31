@@ -8,8 +8,10 @@ import { cn } from "@/lib/utils";
 interface ActivityTileProps {
   id: string;
   userId?: string;
-  /** A lesson to read, or (for the owner of a set without one) to write. */
-  learn?: 'read' | 'write' | null;
+  /** The owner of a set without a lesson may write one. Reading one is a tab. */
+  canWriteLesson?: boolean;
+  /** A lesson's own cards: no problem set or study guide, which are the lesson's. */
+  isDeck?: boolean;
 }
 
 interface Tile {
@@ -70,16 +72,16 @@ const TILES: Tile[] = [
   },
 ];
 
-export function ActivityTiles({ id, userId, learn = null }: ActivityTileProps) {
+export function ActivityTiles({ id, userId, canWriteLesson = false, isDeck = false }: ActivityTileProps) {
   const lesson: Tile = {
-    label: learn === 'write' ? 'Write a lesson' : 'Learn',
-    href: (setId) => `/sets/${setId}/learn${learn === 'write' ? '/edit' : ''}`,
+    label: 'Write a lesson',
+    href: (setId) => `/sets/${setId}/learn/edit`,
     icon: BookOpen,
     requiresAuth: false,
   };
-  const tiles = learn ? [lesson, ...TILES] : TILES;
+  const tiles = canWriteLesson ? [...TILES, lesson] : isDeck ? TILES.filter((t) => ["Games", "Review Mode", "Quiz"].includes(t.label)) : TILES;
   return (
-    <div className={cn("grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6", learn ? "lg:grid-cols-6" : "lg:grid-cols-5")}>
+    <div className={cn("grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6", canWriteLesson ? "lg:grid-cols-6" : isDeck ? "grid-cols-3" : "lg:grid-cols-5")}>
       {tiles.map((tile) => {
         const isLocked = tile.requiresAuth && !userId;
 

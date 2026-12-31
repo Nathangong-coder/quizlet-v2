@@ -276,6 +276,12 @@ model Set {
   courseLesson        CourseLesson?
   /// Set when this set only holds a course's retired cards.
   courseArchive       Course?             @relation("CourseArchive")
+  /// The short flashcards that go with another set's lesson. A set of its own,
+  /// so every study mode and game works on it unchanged. It is as readable as
+  /// the lesson's set; whoever changes one's visibility changes both.
+  deckOfId            String?             @unique
+  deckOf              Set?                @relation("LessonDeck", fields: [deckOfId], references: [id], onDelete: Cascade)
+  deck                Set?                @relation("LessonDeck")
   /// The set's lesson: teaching text read one section at a time.
   lessonSections      LessonSection[]
   highlights          Highlight[]
@@ -382,6 +388,7 @@ model Card {
   responses           CardResponse[]
   leftOutBy           CardLeftOut[]
   learnerCard         LearnerCard?
+  lessonCard          LessonCard?
 
   @@index([setId])
 }
@@ -2423,6 +2430,7 @@ model LessonSection {
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
   reads         SectionRead[]
+  cards         LessonCard[]
   highlights    Highlight[]
 
   @@index([setId, position])
@@ -2463,6 +2471,23 @@ model HighlightAnswer {
   createdAt   DateTime  @default(now())
 
   @@index([highlightId, createdAt])
+}
+
+/// A flashcard that came with a lesson, and which section teaches it: how a
+/// missed card finds its way back to the page that explains it.
+model LessonCard {
+  cardId    String         @id
+  card      Card           @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  /// Null once that section is gone.
+  sectionId String?
+  section   LessonSection? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  /// Stable within the deck; a re-import finds its card by it.
+  key       String
+  /// Hash of the text last imported. A card the owner has edited no longer
+  /// matches it, and the next import leaves that card alone.
+  textHash  String
+
+  @@index([sectionId])
 }
 
 /// This learner has finished this section. Not study memory: reading is not

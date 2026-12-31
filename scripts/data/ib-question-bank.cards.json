@@ -1,0 +1,1895 @@
+{
+ "three-statements": {
+  "Where did Tess's money go?": [
+   ["three-statements-1", "Which statement is a photo of a single day?", "The balance sheet"],
+   ["three-statements-2", "Accrual accounting", "Recording revenue when it is earned and costs when they help earn it, whenever the cash moves"],
+   ["three-statements-3", "Assets = ?", "Liabilities + equity"]
+  ],
+  "The income statement, line by line": [
+   ["three-statements-4", "Gross profit", "Revenue less cost of goods sold"],
+   ["three-statements-5", "EBIT, in one phrase", "Operating income"],
+   ["three-statements-6", "Which line on the income statement belongs to shareholders?", "Net income"]
+  ],
+  "The balance sheet and the cash flow statement": [
+   ["three-statements-7", "An asset goes up. What happens to cash?", "It goes down"],
+   ["three-statements-8", "A liability goes up. What happens to cash?", "It goes up"],
+   ["three-statements-9", "Retained earnings", "All past profit kept in the business and not paid out as dividends"]
+  ],
+  "How the three connect": [
+   ["three-statements-10", "Three links that tie the statements together", "Net income starts the cash flow statement, cash flow gives closing cash, and net income less dividends goes to retained earnings"],
+   ["three-statements-11", "Order for walking an event through the statements", "Income statement, cash flow, balance sheet"],
+   ["three-statements-12", "Depreciation up $10 at a 40% tax rate. What happens to cash?", "It rises by $4"]
+  ]
+ },
+ "working-capital": {
+  "Growing, and short of cash": [
+   ["working-capital-1", "Operating working capital", "Receivables, inventory and prepaids, less payables, accrued costs and deferred revenue"],
+   ["working-capital-2", "Working capital goes up. What happens to cash?", "It goes down"],
+   ["working-capital-3", "Which two items do you leave out of operating working capital?", "Cash and short-term debt"]
+  ],
+  "Each account, and what makes it move": [
+   ["working-capital-4", "Sold but not yet paid for", "Accounts receivable"],
+   ["working-capital-5", "Paid for but not yet used", "Prepaid expenses"],
+   ["working-capital-6", "Used but not yet billed", "Accrued expenses"]
+  ],
+  "The cash conversion cycle": [
+   ["working-capital-7", "Cash conversion cycle", "DSO + DIO - DPO"],
+   ["working-capital-8", "DSO", "Receivables / revenue x 365: how long customers take to pay"],
+   ["working-capital-9", "DPO uses which line, revenue or COGS?", "COGS"],
+   ["working-capital-10", "A negative cash conversion cycle means", "Customers pay before suppliers must be paid, so growth brings in cash"]
+  ],
+  "Reading working capital like an analyst": [
+   ["working-capital-11", "Receivables are growing faster than sales. What might that mean?", "Customers are paying late, or revenue is being booked too early"],
+   ["working-capital-12", "Working capital peg", "The normal level a buyer expects to receive at closing"]
+  ]
+ },
+ "revenue-recognition": {
+  "The $12,000 she hadn't earned yet": [
+   ["revenue-recognition-1", "When do you record revenue?", "When the promise is kept"],
+   ["revenue-recognition-2", "Paid before the work is done. What appears on the balance sheet?", "Deferred revenue"],
+   ["revenue-recognition-3", "Work done before being paid. What appears on the balance sheet?", "A receivable"]
+  ],
+  "The five steps, in plain words": [
+   ["revenue-recognition-4", "The five steps of recognizing revenue", "Find the contract, find the promises, set the price, split it between the promises, record each as it is kept"],
+   ["revenue-recognition-5", "How do you treat a bonus you may or may not receive?", "Estimate it, and include only what you are confident of keeping"]
+  ],
+  "Deferred revenue through the statements": [
+   ["revenue-recognition-6", "A customer pays $120 up front for a year. Revenue after one month?", "$10"],
+   ["revenue-recognition-7", "Is deferred revenue an asset or a liability?", "A liability"],
+   ["revenue-recognition-8", "Why can a fast-growing subscription firm show more cash flow than profit?", "Customers pay ahead, so deferred revenue keeps rising"]
+  ],
+  "Judging the quality of revenue": [
+   ["revenue-recognition-9", "Billings", "Revenue + change in deferred revenue"],
+   ["revenue-recognition-10", "Reporting only your fee, not the full sale price", "Net revenue"],
+   ["revenue-recognition-11", "Revenue that repeats without a new sale", "Recurring revenue"]
+  ]
+ },
+ "inventory": {
+  "Which chilies did she use?": [
+   ["inventory-1", "When does the cost of inventory reach the income statement?", "When it is sold"],
+   ["inventory-2", "COGS from inventory balances", "Opening inventory + purchases - closing inventory"],
+   ["inventory-3", "A manufacturer's factory wages: where do they sit before the goods are sold?", "In inventory"]
+  ],
+  "FIFO and LIFO": [
+   ["inventory-4", "FIFO", "Oldest costs go to COGS first"],
+   ["inventory-5", "LIFO", "Newest costs go to COGS first"],
+   ["inventory-6", "Prices are rising. Which method shows higher profit?", "FIFO"],
+   ["inventory-7", "Prices are rising. Which method pays less tax?", "LIFO"]
+  ],
+  "Comparing companies fairly": [
+   ["inventory-8", "Which method does IFRS ban?", "LIFO"],
+   ["inventory-9", "LIFO reserve", "The gap between FIFO inventory and LIFO inventory"],
+   ["inventory-10", "Turn LIFO inventory into FIFO", "Add the LIFO reserve"]
+  ],
+  "Write-downs and what inventory tells you": [
+   ["inventory-11", "Inventory written down by $50. What happens to cash that day, before tax?", "Nothing"],
+   ["inventory-12", "Inventory is growing faster than sales. First worry?", "It may not sell without a price cut"]
+  ]
+ },
+ "depreciation-capex": {
+  "One truck, five summers": [
+   ["depreciation-capex-1", "Depreciation", "Spreading the cost of a long-lived asset over the years that use it"],
+   ["depreciation-capex-2", "CapEx", "Cash spent on long-lived assets"],
+   ["depreciation-capex-3", "The one real cash effect of depreciation", "It saves tax"],
+   ["depreciation-capex-4", "Which asset is never depreciated?", "Land"]
+  ],
+  "Following a purchase through the statements": [
+   ["depreciation-capex-5", "Buy a machine for $100 cash. Income statement on day one?", "No change"],
+   ["depreciation-capex-6", "Where does CapEx show on the cash flow statement?", "Investing activities"]
+  ],
+  "Methods, lives and estimates": [
+   ["depreciation-capex-7", "Straight-line depreciation", "(Cost - salvage value) / useful life"],
+   ["depreciation-capex-8", "Salvage value", "What you expect to get for the asset at the end"],
+   ["depreciation-capex-9", "Managers lengthen the useful life. What happens to profit now?", "It rises"]
+  ],
+  "CapEx in a forecast": [
+   ["depreciation-capex-10", "Maintenance CapEx", "Spending needed just to keep the business as it is"],
+   ["depreciation-capex-11", "CapEx stays below depreciation for years. What is happening?", "The assets are being run down"],
+   ["depreciation-capex-12", "Why is EBITDA weak for a trucking company?", "It ignores the trucks that must keep being replaced"]
+  ]
+ },
+ "asset-sales-writedowns": {
+  "Selling the old truck": [
+   ["asset-sales-writedowns-1", "Gain on a sale", "Sale price - book value"],
+   ["asset-sales-writedowns-2", "Impairment", "Admitting an asset is worth less than its book value"],
+   ["asset-sales-writedowns-3", "Sell a machine with book value $20 for $28. Gain?", "$8"]
+  ],
+  "Selling an asset": [
+   ["asset-sales-writedowns-4", "Why is a gain taken out of operating cash flow?", "The whole sale price is already counted in investing"],
+   ["asset-sales-writedowns-5", "Discontinued operations", "The results of a business being sold, shown on a separate line"]
+  ],
+  "Write-downs and impairments": [
+   ["asset-sales-writedowns-6", "Write-down of $100, tax-deductible, 25% rate. Fall in net income?", "$75"],
+   ["asset-sales-writedowns-7", "Does an impairment use cash?", "No"],
+   ["asset-sales-writedowns-8", "Under US rules, what is an asset's book value compared with first?", "Its undiscounted future cash flows"]
+  ],
+  "What an analyst does with them": [
+   ["asset-sales-writedowns-9", "A company has \"one-time\" charges every year. What do you do?", "Treat them as ordinary costs"],
+   ["asset-sales-writedowns-10", "Profit often looks better after a write-down. Why?", "Smaller asset, smaller depreciation"]
+  ]
+ },
+ "capital-returns": {
+  "Her aunt's money or her cousin's?": [
+   ["capital-returns-1", "Borrow $100. Effect on the income statement that day?", "None"],
+   ["capital-returns-2", "Interest or dividends: which saves tax?", "Interest"],
+   ["capital-returns-3", "Lenders are promised payments. What are owners promised?", "Nothing"]
+  ],
+  "Debt through the statements": [
+   ["capital-returns-4", "Where do you find the repayment of a loan?", "Financing cash flow"],
+   ["capital-returns-5", "Interest of $10 at a 25% tax rate. After-tax cost?", "$7.50"]
+  ],
+  "Dividends and buybacks": [
+   ["capital-returns-6", "Where do dividends come out of the balance sheet?", "Cash and retained earnings"],
+   ["capital-returns-7", "Buyback", "A company buying its own shares, which cuts the share count"],
+   ["capital-returns-8", "When does a buyback funded with cash raise EPS?", "When the shares yield more than the cash earned after tax"]
+  ],
+  "Shares and preferred stock": [
+   ["capital-returns-9", "Additional paid-in capital", "What investors paid for shares above par value"],
+   ["capital-returns-10", "Preferred dividends: tax-deductible?", "No"],
+   ["capital-returns-11", "Stock that is paid before common but after debt", "Preferred stock"]
+  ]
+ },
+ "deferred-taxes": {
+  "Two honest sets of books": [
+   ["deferred-taxes-1", "Deferred tax liability", "Less tax paid so far than the books show, so more to come"],
+   ["deferred-taxes-2", "Deferred tax asset", "More tax paid so far, or losses to use, so less to come"],
+   ["deferred-taxes-3", "What do book tax and cash tax disagree about?", "Timing"]
+  ],
+  "Building a deferred tax liability": [
+   ["deferred-taxes-4", "Faster depreciation for tax than for the books creates", "A deferred tax liability"],
+   ["deferred-taxes-5", "Tax depreciation $60, book depreciation $40, 25% rate. New DTL?", "$5"]
+  ],
+  "Losses you can carry forward": [
+   ["deferred-taxes-6", "Net operating loss", "A past tax loss that can reduce future taxable profit"],
+   ["deferred-taxes-7", "NOLs of $200 at a 25% tax rate. The most they can save?", "$50"],
+   ["deferred-taxes-8", "Valuation allowance", "A reduction for tax assets the company may never use"]
+  ],
+  "Deferred taxes in deals and valuation": [
+   ["deferred-taxes-9", "Assets are written up by $100 in a stock deal, 25% rate. New DTL?", "$25"],
+   ["deferred-taxes-10", "A new DTL in a stock deal does what to goodwill?", "Raises it"],
+   ["deferred-taxes-11", "Far into a forecast, cash tax should do what?", "Drift back to the full rate"]
+  ]
+ },
+ "leases-stakes": {
+  "Renting, part-owning and paying in shares": [
+   ["leases-stakes-1", "You own 30% of a company. Which method?", "Equity method"],
+   ["leases-stakes-2", "You own 80% of a company. Which method?", "Consolidation"],
+   ["leases-stakes-3", "Is stock-based pay a cash cost?", "No"]
+  ],
+  "Leases": [
+   ["leases-stakes-4", "Two things a lease puts on the balance sheet", "A right-of-use asset and a lease liability"],
+   ["leases-stakes-5", "EBITDAR", "EBITDA before rent"]
+  ],
+  "Owning part of another company": [
+   ["leases-stakes-6", "Noncontrolling interest", "The part of a subsidiary that belongs to outsiders"],
+   ["leases-stakes-7", "Your 30% stake earns $100. What goes on your income statement?", "$30"],
+   ["leases-stakes-8", "Your 30% stake pays you a $5 dividend. What does it do to its book value?", "Lowers it by $5"]
+  ],
+  "Paying staff in stock": [
+   ["leases-stakes-9", "Where is stock-based pay added back?", "Operating cash flow"],
+   ["leases-stakes-10", "Who really pays for stock-based pay?", "Existing shareholders, through dilution"]
+  ]
+ },
+ "profitability-ratios": {
+  "Which is better, the truck or the kiosk?": [
+   ["profitability-ratios-1", "Margin", "Profit / sales"],
+   ["profitability-ratios-2", "Return", "Profit / money invested"]
+  ],
+  "Down the income statement: EBITDA, EBIT and net income": [
+   ["profitability-ratios-3", "Which measure ignores how a company is funded and its D&A?", "EBITDA"],
+   ["profitability-ratios-4", "Gross margin", "Gross profit / revenue"],
+   ["profitability-ratios-5", "Which margin is best for comparing firms with different debt?", "EBIT or EBITDA margin"]
+  ],
+  "Returns: how hard the money works": [
+   ["profitability-ratios-6", "ROE", "Net income / average equity"],
+   ["profitability-ratios-7", "ROIC", "After-tax operating profit / (debt + equity - excess cash)"],
+   ["profitability-ratios-8", "Two ways to raise ROE without a better business", "More debt, or buying back shares"],
+   ["profitability-ratios-9", "Growth adds value only if ROIC is above", "The cost of capital"]
+  ],
+  "Can it pay? Leverage and coverage": [
+   ["profitability-ratios-10", "Leverage ratio lenders quote most", "Debt / EBITDA"],
+   ["profitability-ratios-11", "Interest coverage", "EBITDA / interest"],
+   ["profitability-ratios-12", "Current ratio without the inventory", "Quick ratio"]
+  ]
+ },
+ "forecasting": {
+  "A plan someone can argue with": [
+   ["forecasting-1", "Driver", "An input that really moves the business, such as price, volume or number of shops"],
+   ["forecasting-2", "\"Revenue grows 12%.\" First question to ask?", "What drives it?"]
+  ],
+  "Forecasting the income statement": [
+   ["forecasting-3", "Two ways to build revenue from the bottom up", "Price x volume, or customers x revenue per customer"],
+   ["forecasting-4", "How do you usually forecast COGS?", "As a percentage of revenue"],
+   ["forecasting-5", "Fixed costs do what to profit when sales fall?", "Make it fall faster"]
+  ],
+  "Forecasting the balance sheet and cash": [
+   ["forecasting-6", "Which line is the plug in a three-statement model?", "Cash"],
+   ["forecasting-7", "Credit line that fills a cash shortfall", "The revolver"],
+   ["forecasting-8", "Next year's PP&E", "This year's PP&E + CapEx - depreciation"]
+  ],
+  "Quality of earnings": [
+   ["forecasting-9", "Quality of earnings", "How far profit is backed by cash and likely to repeat"],
+   ["forecasting-10", "Run-rate EBITDA", "Recent results scaled up to a full year"],
+   ["forecasting-11", "First check on reported profit", "Does operating cash flow keep up?"]
+  ]
+ },
+ "multi-step-statements": {
+  "One question, five events": [
+   ["multi-step-statements-1", "First thing to say before a statement question", "The tax rate you will use"],
+   ["multi-step-statements-2", "\"Buys a machine, then a year passes.\" How many questions?", "Two"]
+  ],
+  "A purchase with debt, then a year passes": [
+   ["multi-step-statements-3", "Buy a $100 machine with debt. Total assets?", "Up $100"],
+   ["multi-step-statements-4", "Depreciation up $10 and interest up $10, 40% tax. Net income?", "Down $12"],
+   ["multi-step-statements-5", "Depreciation up $10 and interest up $10, 40% tax. Cash?", "Down $2"]
+  ],
+  "Inventory, credit sales and collection": [
+   ["multi-step-statements-6", "Sell on credit for $50. Which asset goes up?", "Receivables"],
+   ["multi-step-statements-7", "When every loose end is settled, cash equals", "Net income"]
+  ],
+  "Trickier combinations": [
+   ["multi-step-statements-8", "A $10 cash cost at a 25% tax rate. Change in cash?", "Down $7.50"],
+   ["multi-step-statements-9", "A $10 non-cash cost at a 25% tax rate. Change in cash?", "Up $2.50"],
+   ["multi-step-statements-10", "What do you check after every step?", "Both sides of the balance sheet"]
+  ]
+ },
+ "ev-concepts": {
+  "The house and the mortgage": [
+   ["ev-concepts-1", "Enterprise value", "What the operating business is worth to everyone who funded it"],
+   ["ev-concepts-2", "Equity value", "What is left for shareholders"],
+   ["ev-concepts-3", "Does a company's mix of debt and equity change EV, in theory?", "No"]
+  ],
+  "Why enterprise value takes off cash": [
+   ["ev-concepts-4", "Why take cash off?", "It is not part of the operating business, and a buyer gets it"],
+   ["ev-concepts-5", "Cash the business needs in the tills", "Operating cash, which you should not subtract"]
+  ],
+  "Pairing a value with a metric": [
+   ["ev-concepts-6", "EV pairs with profit measured", "Before interest"],
+   ["ev-concepts-7", "Which value goes with net income?", "Equity value"],
+   ["ev-concepts-8", "Which value goes with EBITDA?", "Enterprise value"],
+   ["ev-concepts-9", "EV / net income: what is wrong?", "It mixes all investors with shareholders only"]
+  ],
+  "When the numbers look strange": [
+   ["ev-concepts-10", "Can enterprise value be negative?", "Yes, if cash exceeds everything else"],
+   ["ev-concepts-11", "Can market equity value be negative?", "No"]
+  ]
+ },
+ "ev-bridge": {
+  "What does she walk away with?": [
+   ["ev-bridge-1", "EV from equity value", "+ debt + preferred + noncontrolling interests - cash"],
+   ["ev-bridge-2", "Going from EV to equity value, you subtract debt and", "Add cash"]
+  ],
+  "What to add": [
+   ["ev-bridge-3", "Why add noncontrolling interests?", "EBITDA includes all of the subsidiary, so the value must too"],
+   ["ev-bridge-4", "A pension that is $40 short counts like", "Debt"],
+   ["ev-bridge-5", "Preferred stock: added or subtracted to reach EV?", "Added"]
+  ],
+  "What to subtract": [
+   ["ev-bridge-6", "Why subtract a 30% stake in another firm?", "Its profit is not in your EBITDA"],
+   ["ev-bridge-7", "Tax losses the company can use: added or subtracted to reach EV?", "Subtracted"]
+  ],
+  "Awkward items": [
+   ["ev-bridge-8", "Deep in-the-money convertible: debt or shares?", "Shares"],
+   ["ev-bridge-9", "Two tests for any odd item", "Must it be paid, and is it already in the metric?"],
+   ["ev-bridge-10", "Cash you cannot freely use", "Restricted cash"]
+  ]
+ },
+ "ev-changes": {
+  "She borrows $1 million. Is the business worth more?": [
+   ["ev-changes-1", "Equity value changes when", "Shareholders put money in, take it out, or gain or lose value"],
+   ["ev-changes-2", "Enterprise value changes when", "Operating assets come or go"]
+  ],
+  "The standard events": [
+   ["ev-changes-3", "Raise $100 of debt and keep the cash. EV?", "No change"],
+   ["ev-changes-4", "Issue $100 of shares and keep the cash. Equity value?", "Up $100"],
+   ["ev-changes-5", "Pay a $50 dividend from cash. EV?", "No change"],
+   ["ev-changes-6", "Buy a $100 factory with cash. EV?", "Up $100"]
+  ],
+  "Theory and practice": [
+   ["ev-changes-7", "In theory, what does more debt do to EV?", "Nothing"],
+   ["ev-changes-8", "In practice, some debt can raise value because", "Interest saves tax"]
+  ],
+  "Harder versions": [
+   ["ev-changes-9", "Buy a whole company for $100 of debt. EV?", "Up $100"],
+   ["ev-changes-10", "Buy a 30% stake for cash. EV?", "No change"]
+  ]
+ },
+ "diluted-shares": {
+  "Everyone who can claim a share": [
+   ["diluted-shares-1", "Diluted shares", "Basic shares plus everyone who could reasonably claim one"],
+   ["diluted-shares-2", "In the money", "The share price is above the strike price"],
+   ["diluted-shares-3", "Share price rises. What happens to dilution?", "It goes up"]
+  ],
+  "Options and the treasury stock method": [
+   ["diluted-shares-4", "Treasury stock method", "Options are used, and the strike money buys back shares at today's price"],
+   ["diluted-shares-5", "10 options, strike $20, price $40. New shares?", "5"],
+   ["diluted-shares-6", "Where does the strike money go in this method?", "Buying back shares"]
+  ],
+  "RSUs and convertibles": [
+   ["diluted-shares-7", "RSUs: how many do you count?", "All of them"],
+   ["diluted-shares-8", "$1,000 bond, $40 conversion price. Shares?", "25"],
+   ["diluted-shares-9", "If-converted method", "Treat the bond as shares when the price is above the conversion price"]
+  ],
+  "The circular problem": [
+   ["diluted-shares-10", "In a deal, which share price do you use for options?", "The offer price"],
+   ["diluted-shares-11", "Counting a convertible as both shares and debt is", "Double counting"]
+  ]
+ },
+ "ev-solve-for": {
+  "Find the number nobody printed": [
+   ["ev-solve-for-1", "Net debt", "Debt - cash"],
+   ["ev-solve-for-2", "From multiple to share price", "Multiple x metric, less net debt, divided by diluted shares"]
+  ],
+  "Working in both directions": [
+   ["ev-solve-for-3", "8x EBITDA of 50, net debt 200, 10 shares. Price?", "$20"],
+   ["ev-solve-for-4", "Price $30, 10 shares, net debt 100. EV?", "400"],
+   ["ev-solve-for-5", "Net debt is negative. What does it do to equity value?", "Adds to it"]
+  ],
+  "Moving between P / E and EV / EBITDA": [
+   ["ev-solve-for-6", "To go from EBITDA to net income, take off", "D&A, interest and tax"],
+   ["ev-solve-for-7", "Equity value 300, net income 20. P/E?", "15x"]
+  ],
+  "Twists": [
+   ["ev-solve-for-8", "EV 400, equity 200. EV rises 10%. Equity rises?", "20%"],
+   ["ev-solve-for-9", "Why does equity move more than EV?", "The debt stays fixed"],
+   ["ev-solve-for-10", "Implied multiple", "The multiple a given price works out to"]
+  ]
+ },
+ "valuation-methods": {
+  "What is a taco chain worth?": [
+   ["valuation-methods-1", "Intrinsic value", "What its own future cash is worth today"],
+   ["valuation-methods-2", "Relative value", "What similar things sell for"],
+   ["valuation-methods-3", "What should a valuation end with?", "A range"]
+  ],
+  "The main methods": [
+   ["valuation-methods-4", "Which method usually gives the highest value?", "Precedent transactions"],
+   ["valuation-methods-5", "Control premium", "The extra paid to own all of a company and run it"],
+   ["valuation-methods-6", "Which method often sets the floor?", "LBO analysis"],
+   ["valuation-methods-7", "Which method swings most with its assumptions?", "DCF"]
+  ],
+  "Sum of the parts": [
+   ["valuation-methods-8", "Sum of the parts", "Value each division its own way, add them up, take off head-office costs"],
+   ["valuation-methods-9", "Conglomerate discount", "A group trading below the value of its parts"]
+  ],
+  "Putting it together": [
+   ["valuation-methods-10", "Chart that shows every method's range as a bar", "Football field"],
+   ["valuation-methods-11", "One bar sits far from the rest. What do you do?", "Find out why, and don't average it away"]
+  ]
+ },
+ "choosing-multiples": {
+  "The growth that was worth nothing": [
+   ["choosing-multiples-1", "A multiple rises with", "Growth and returns"],
+   ["choosing-multiples-2", "A multiple falls with", "Risk"],
+   ["choosing-multiples-3", "When does growth add nothing?", "When new investment earns only what it costs"]
+  ],
+  "Which multiple fits": [
+   ["choosing-multiples-4", "Young company with no profit. Which multiple?", "EV / revenue"],
+   ["choosing-multiples-5", "Heavy CapEx differs between peers. Better than EV / EBITDA?", "EV / EBIT"],
+   ["choosing-multiples-6", "Banks are valued on", "P / E and price to book"]
+  ],
+  "Last year, this year or next?": [
+   ["choosing-multiples-7", "LTM", "Last full year + this year so far - the same part of last year"],
+   ["choosing-multiples-8", "Fast-growing company: LTM or forward?", "Forward"]
+  ],
+  "Reading a multiple": [
+   ["choosing-multiples-9", "Low P/E on a cyclical company at its peak. Cheap?", "Probably not, because profit is about to fall"],
+   ["choosing-multiples-10", "High P/E and low growth often means", "Profit is temporarily low"],
+   ["choosing-multiples-11", "PEG ratio", "P/E / growth rate"]
+  ]
+ },
+ "comps-precedents": {
+  "Three chains like yours": [
+   ["comps-precedents-1", "Comps or precedents: which include a control premium?", "Precedent transactions"],
+   ["comps-precedents-2", "Comps or precedents: which show today's market?", "Public comps"],
+   ["comps-precedents-3", "Peer multiples: median or average?", "The median"]
+  ],
+  "Building public comps": [
+   ["comps-precedents-4", "What makes two companies comparable?", "Similar economics: what they sell, growth, margins, risk and size"],
+   ["comps-precedents-5", "Calendarize", "Put every company on the same twelve months"],
+   ["comps-precedents-6", "Scrub the numbers", "Take out one-time gains and costs"]
+  ],
+  "Building precedent deals": [
+   ["comps-precedents-7", "Measure a deal premium from which price?", "The price before rumors"],
+   ["comps-precedents-8", "Why might a five-year-old deal mislead?", "Interest rates and markets were different"]
+  ],
+  "Which to trust": [
+   ["comps-precedents-9", "You have only two good precedents and twelve good comps. Lean on?", "The comps"],
+   ["comps-precedents-10", "Offer $50, price before rumors $40. Premium?", "25%"]
+  ]
+ },
+ "why-multiples-differ": {
+  "Same profit, twice the price": [
+   ["why-multiples-differ-1", "Check this first when two multiples differ", "The accounting"],
+   ["why-multiples-differ-2", "Three real reasons for a higher multiple", "Faster growth, better returns, lower risk"]
+  ],
+  "Growth and returns": [
+   ["why-multiples-differ-3", "Same growth, less money reinvested. Worth more or less?", "More"],
+   ["why-multiples-differ-4", "Why does long-lasting growth beat fast growth?", "Most of the value sits in the later years"]
+  ],
+  "Risk and quality": [
+   ["why-multiples-differ-5", "One customer is 60% of sales. Multiple?", "Lower"],
+   ["why-multiples-differ-6", "Roll-up", "Buying many small firms at low multiples to form one valued at a higher one"]
+  ],
+  "When it is only the accounting": [
+   ["why-multiples-differ-7", "A one-off cost makes P/E look", "Too high"],
+   ["why-multiples-differ-8", "Value per dollar of profit", "(1 - growth / return) / (discount rate - growth)"],
+   ["why-multiples-differ-9", "More debt usually does what to P/E?", "Lowers it, since equity is riskier"]
+  ]
+ },
+ "private-early-stage": {
+  "When the owner is the business": [
+   ["private-early-stage-1", "Illiquidity discount", "A lower price because shares are hard to sell"],
+   ["private-early-stage-2", "The three kinds of private company", "Owner-run, start-up, large private company"]
+  ],
+  "Owner-run businesses": [
+   ["private-early-stage-3", "Owner pays herself $40k for a $150k job. Adjust EBITDA by?", "Down $110k"],
+   ["private-early-stage-4", "Family car on the company account: add back?", "Yes"],
+   ["private-early-stage-5", "No share price, so where does beta come from?", "Listed peers, adjusted for debt"]
+  ],
+  "Start-ups": [
+   ["private-early-stage-6", "Pre-money value", "Post-money value - new investment"],
+   ["private-early-stage-7", "Invest $5m at a $15m pre-money value. Stake?", "25%"],
+   ["private-early-stage-8", "Venture method", "Estimate the exit value and work back at a high required return"]
+  ],
+  "Distress and other odd cases": [
+   ["private-early-stage-9", "Which profit do you use for a cyclical company?", "A mid-cycle year"],
+   ["private-early-stage-10", "Where does a big yes-or-no risk belong?", "In the cash flows, as a probability"]
+  ]
+ },
+ "valuation-math": {
+  "Rates go up on Tuesday": [
+   ["valuation-math-1", "Everything that changes value does it through", "Cash flow or the discount rate"],
+   ["valuation-math-2", "Last step of any \"what happens to value\" answer", "Finish with equity"]
+  ],
+  "Interest rates and inflation": [
+   ["valuation-math-3", "Rates rise. Which companies fall most?", "Those whose cash comes latest"],
+   ["valuation-math-4", "Pricing power", "Being able to raise prices without losing customers"],
+   ["valuation-math-5", "Rates up: two effects on value", "A higher discount rate, and dearer debt"]
+  ],
+  "Tax rates and debt": [
+   ["valuation-math-6", "Tax rate cut. Value?", "Up"],
+   ["valuation-math-7", "More debt raises the expected return and", "The risk"],
+   ["valuation-math-8", "Tax cut: what gets smaller besides the tax bill?", "The tax saving on interest"]
+  ],
+  "Following a change to the end": [
+   ["valuation-math-9", "A one-time $10 after-tax gain is worth", "$10"],
+   ["valuation-math-10", "$10 more every year, at a 10x multiple", "$100"],
+   ["valuation-math-11", "EV 200, equity 100. EV falls 10%. Equity falls?", "20%"]
+  ]
+ },
+ "investor-judgment": {
+  "Would you put your own money in?": [
+   ["investor-judgment-1", "The three questions, in order", "Is it a good business? Is it a good price? What could go wrong?"],
+   ["investor-judgment-2", "Great company, silly price. Good investment?", "No"]
+  ],
+  "Is it a good business?": [
+   ["investor-judgment-3", "Moat", "Whatever stops a rival from copying the business"],
+   ["investor-judgment-4", "Switching cost", "The trouble a customer goes through to leave"],
+   ["investor-judgment-5", "Network effect", "Each new user makes it more useful to the rest"]
+  ],
+  "What does the price assume?": [
+   ["investor-judgment-6", "Growth implied by the price", "Discount rate - free cash flow yield"],
+   ["investor-judgment-7", "9% discount rate, 4% free cash flow yield. Growth priced in?", "5%"]
+  ],
+  "Risk, and giving an answer": [
+   ["investor-judgment-8", "A complete answer to \"would you invest?\"", "A decision, the reasons, and what would change your mind"],
+   ["investor-judgment-9", "Risk that matters most", "Losing money you can't get back"]
+  ]
+ },
+ "dcf-walkthrough": {
+  "What would you pay for a vending machine?": [
+   ["dcf-walkthrough-1", "A DCF says a business is worth", "The cash it will produce, with later cash counting for less"],
+   ["dcf-walkthrough-2", "Value of cash growing steadily forever", "Next year's cash / (discount rate - growth)"],
+   ["dcf-walkthrough-3", "$100 next year, 10% rate, no growth. Value?", "$1,000"]
+  ],
+  "The six steps": [
+   ["dcf-walkthrough-4", "The six steps of a DCF", "Forecast free cash flow, find WACC, terminal value, discount it all, bridge to equity, divide by diluted shares"],
+   ["dcf-walkthrough-5", "Discounting unlevered cash at WACC gives", "Enterprise value"]
+  ],
+  "Play with one": [
+   ["dcf-walkthrough-6", "WACC goes up. Value?", "Down"],
+   ["dcf-walkthrough-7", "Which part is usually biggest, the forecast years or the terminal value?", "The terminal value"]
+  ],
+  "When to use it, and how to say it": [
+   ["dcf-walkthrough-8", "When is a DCF a poor choice?", "When cash flows can't be forecast, or for a bank"],
+   ["dcf-walkthrough-9", "Why must the last forecast year look normal?", "It is repeated forever"],
+   ["dcf-walkthrough-10", "Usual length of the detailed forecast", "Five to ten years"]
+  ]
+ },
+ "free-cash-flow": {
+  "What could she take home?": [
+   ["free-cash-flow-1", "Unlevered free cash flow", "EBIT x (1 - tax) + D&A - CapEx - increase in working capital"],
+   ["free-cash-flow-2", "Levered free cash flow belongs to", "Shareholders"],
+   ["free-cash-flow-3", "Discount unlevered cash flow at", "WACC"]
+  ],
+  "Line by line": [
+   ["free-cash-flow-4", "Start from which profit line?", "EBIT"],
+   ["free-cash-flow-5", "EBIT 100, tax 25%. NOPAT?", "75"],
+   ["free-cash-flow-6", "Working capital rises by 10. Free cash flow?", "Falls by 10"]
+  ],
+  "Items people argue about": [
+   ["free-cash-flow-7", "Is interest in unlevered free cash flow?", "No"],
+   ["free-cash-flow-8", "Danger of adding back stock pay", "You ignore a real cost to shareholders"]
+  ],
+  "Turning profit into cash": [
+   ["free-cash-flow-9", "From net income, first add back", "After-tax interest"],
+   ["free-cash-flow-10", "Reinvestment rate", "Growth / return on invested capital"],
+   ["free-cash-flow-11", "Growth 5%, return on capital 20%. Share of profit reinvested?", "25%"],
+   ["free-cash-flow-12", "Cash conversion", "Free cash flow / profit or EBITDA"]
+  ]
+ },
+ "cost-of-equity": {
+  "Is her cousin's money free?": [
+   ["cost-of-equity-1", "CAPM", "Risk-free rate + beta x equity risk premium"],
+   ["cost-of-equity-2", "Why does equity cost more than debt?", "Shareholders are paid last and promised nothing"],
+   ["cost-of-equity-3", "What kind of risk does CAPM pay for?", "Market risk"]
+  ],
+  "Where each input comes from": [
+   ["cost-of-equity-4", "Risk-free rate comes from", "Long-dated government bonds"],
+   ["cost-of-equity-5", "Equity risk premium", "Expected market return - risk-free rate"]
+  ],
+  "See it move": [
+   ["cost-of-equity-6", "4% risk-free, beta 1.2, 5% premium. Cost of equity?", "10%"],
+   ["cost-of-equity-7", "More debt. Cost of equity?", "Up"]
+  ],
+  "Beyond the formula": [
+   ["cost-of-equity-8", "Quick sanity check on a cost of equity", "Is it above the yield on the company's bonds?"],
+   ["cost-of-equity-9", "Dividend method", "Next dividend / share price + growth"],
+   ["cost-of-equity-10", "Size premium", "Extra return some people add for small companies"]
+  ]
+ },
+ "beta": {
+  "When the market falls 10%": [
+   ["beta-1", "Beta measures how a stock moves", "With the market"],
+   ["beta-2", "Market falls 10%, stock falls 15%. Beta?", "1.5"],
+   ["beta-3", "Biotech with wild swings of its own: is beta high?", "Not necessarily"]
+  ],
+  "Taking the debt out and putting it back": [
+   ["beta-4", "Why unlever a beta?", "To see the risk of the business without its debt"],
+   ["beta-5", "Unlevered beta", "Levered beta / (1 + (1 - tax) x debt / equity)"],
+   ["beta-6", "Relever with whose debt?", "Your company's"]
+  ],
+  "Why not just look it up?": [
+   ["beta-7", "Why use peers and not the company's own beta?", "One company's measured beta is noisy"],
+   ["beta-8", "Adjusted beta", "Measured beta pulled toward 1"]
+  ],
+  "Reading and judging betas": [
+   ["beta-9", "Which has the lower beta, a utility or an airline?", "A utility"],
+   ["beta-10", "Company with two very different divisions. Beta?", "Blend division betas by value"],
+   ["beta-11", "Asset beta, by its other name", "Unlevered beta"]
+  ]
+ },
+ "wacc": {
+  "One rate for everybody's money": [
+   ["wacc-1", "WACC", "The blended return all investors need, weighted by market value"],
+   ["wacc-2", "WACC weights: book or market values?", "Market"],
+   ["wacc-3", "In WACC, which part gets the tax reduction?", "Debt"]
+  ],
+  "Getting each input right": [
+   ["wacc-4", "Cost of debt comes from", "The current yield on its debt"],
+   ["wacc-5", "7% debt, 25% tax. After-tax cost?", "5.25%"],
+   ["wacc-6", "60% equity at 12%, 40% debt at 5% after tax. WACC?", "9.2%"]
+  ],
+  "Why there is a best amount of debt": [
+   ["wacc-7", "Why does a little debt lower WACC?", "It is cheap and saves tax"],
+   ["wacc-8", "Why does a lot of debt raise it?", "Trouble gets likelier, so both costs climb"]
+  ],
+  "Using it and checking it": [
+   ["wacc-9", "Judge a project by whose risk?", "Its own"],
+   ["wacc-10", "WACC pairs with which cash flow?", "Unlevered free cash flow"]
+  ]
+ },
+ "wacc-cases": {
+  "Which of these two is higher?": [
+   ["wacc-cases-1", "Four things to check, in order", "Business risk, mix of funding, market rates, tax"],
+   ["wacc-cases-2", "Change the mix, and what else changes?", "The cost of each part"]
+  ],
+  "Comparing two companies": [
+   ["wacc-cases-3", "Same business, one has modest debt. Lower WACC?", "Usually the one with debt"],
+   ["wacc-cases-4", "Bigger, steadier company. WACC?", "Lower"]
+  ],
+  "When the company changes": [
+   ["wacc-cases-5", "Rates rise by 1%. WACC?", "Up"],
+   ["wacc-cases-6", "The company pays no tax. What is lost?", "The tax saving on debt"],
+   ["wacc-cases-7", "Company doubles its debt. Beta?", "Goes up"]
+  ],
+  "Different rates over time": [
+   ["wacc-cases-8", "Debt mix will change a lot. Which method?", "Adjusted present value"],
+   ["wacc-cases-9", "Adjusted present value", "Value with no debt + value of the tax savings"]
+  ]
+ },
+ "terminal-value": {
+  "Everything after year five": [
+   ["terminal-value-1", "Terminal value", "One number for all the cash after the forecast ends"],
+   ["terminal-value-2", "Growth method", "Last cash flow x (1 + growth) / (WACC - growth)"],
+   ["terminal-value-3", "Multiple method", "Last year's EBITDA x multiple"]
+  ],
+  "The growth method": [
+   ["terminal-value-4", "Sensible long-run growth rate", "2% to 3%"],
+   ["terminal-value-5", "Cash flow 100, growth 2%, WACC 10%. Terminal value?", "1,275"],
+   ["terminal-value-6", "Growth above the economy forever would mean", "The company ends up bigger than the economy"]
+  ],
+  "The multiple method": [
+   ["terminal-value-7", "Exit multiple for a terminal value", "One that fits a mature company"],
+   ["terminal-value-8", "Main weakness of the multiple method", "It brings today's market mood into the far future"]
+  ],
+  "Checking one against the other": [
+   ["terminal-value-9", "The terminal value sits at the end of which year?", "The last forecast year"],
+   ["terminal-value-10", "Cross-check on the multiple method", "The growth rate it implies"],
+   ["terminal-value-11", "Terminal value's normal share of a DCF", "60% to 85%"]
+  ]
+ },
+ "dcf-sensitivities": {
+  "$11.3 million, give or take": [
+   ["dcf-sensitivities-1", "Sensitivity table", "One result shown across a grid of two assumptions"],
+   ["dcf-sensitivities-2", "The standard pair", "WACC against terminal growth"],
+   ["dcf-sensitivities-3", "Which inputs deserve testing?", "Those both uncertain and powerful"]
+  ],
+  "What moves what": [
+   ["dcf-sensitivities-4", "WACC up 1 point or revenue growth down 1 point: which usually hurts more?", "WACC up 1 point"],
+   ["dcf-sensitivities-5", "Growth can lower value when", "Returns are below the cost of capital"]
+  ],
+  "Sanity checks": [
+   ["dcf-sensitivities-6", "Three quick sanity checks", "Implied multiple, implied growth, share from terminal value"],
+   ["dcf-sensitivities-7", "Terminal value is 95% of the total. Problem?", "The forecast is too short or cash comes too late"]
+  ],
+  "Scenarios and the reverse DCF": [
+   ["dcf-sensitivities-8", "Reverse DCF", "Start from the price and ask what must be true"],
+   ["dcf-sensitivities-9", "Scenario", "A set of assumptions changed together to tell one story"]
+  ]
+ },
+ "dcf-variants": {
+  "Whose cash is this?": [
+   ["dcf-variants-1", "Cash to shareholders is discounted at", "Cost of equity"],
+   ["dcf-variants-2", "Levered DCF gives", "Equity value"],
+   ["dcf-variants-3", "After a levered DCF, do you subtract debt?", "No"]
+  ],
+  "The levered DCF": [
+   ["dcf-variants-4", "Levered cash flow discounted at WACC. Too high or too low?", "Too high"],
+   ["dcf-variants-5", "Why do bankers prefer the unlevered version?", "It needs no guess about future borrowing"]
+  ],
+  "Dividend discount model": [
+   ["dcf-variants-6", "Dividend discount model", "Next dividend / (cost of equity - growth)"],
+   ["dcf-variants-7", "Growth a company can fund itself", "ROE x share of profit kept"],
+   ["dcf-variants-8", "Best fit for a dividend model", "Banks and insurers"]
+  ],
+  "Timing: mid-year and stub periods": [
+   ["dcf-variants-9", "Mid-year convention, first year's period", "0.5"],
+   ["dcf-variants-10", "Mid-year discounting does what to value?", "Raises it"],
+   ["dcf-variants-11", "Stub period", "The part of a year left before the first full forecast year"]
+  ]
+ },
+ "dcf-special-cases": {
+  "When a company won't fit the template": [
+   ["dcf-special-cases-1", "First question for an unusual company", "Which normal assumption is false here?"],
+   ["dcf-special-cases-2", "Terminal year for a cyclical company", "An average year"],
+   ["dcf-special-cases-3", "Copper miner after a record year. Danger?", "Carrying peak profit on forever"]
+  ],
+  "Companies with losses": [
+   ["dcf-special-cases-4", "Loss-making company: how long a forecast?", "Until margins are steady"],
+   ["dcf-special-cases-5", "Early losses mean more shares later. Name it", "Dilution"]
+  ],
+  "Businesses with an end, and businesses in danger": [
+   ["dcf-special-cases-6", "Mine or patent. Terminal value?", "None"],
+   ["dcf-special-cases-7", "Shares in a company near failure behave like", "An option on the business"]
+  ],
+  "Awkward adjustments": [
+   ["dcf-special-cases-8", "How many times do you count tax losses?", "Once"],
+   ["dcf-special-cases-9", "High inflation: which rate goes with nominal cash flows?", "A nominal discount rate"],
+   ["dcf-special-cases-10", "Negative terminal growth fits", "A business that is slowly shrinking"]
+  ]
+ },
+ "why-deals": {
+  "Why not just open more shops?": [
+   ["why-deals-1", "Value created by a deal", "Synergies"],
+   ["why-deals-2", "Value the buyer keeps", "Synergies - premium"],
+   ["why-deals-3", "Always compare a deal with", "Building it, or returning the cash"]
+  ],
+  "Good reasons, weak reasons": [
+   ["why-deals-4", "Weak reason that sounds good", "Diversification, since shareholders can do it themselves"],
+   ["why-deals-5", "Buying a supplier or a customer", "Vertical deal"],
+   ["why-deals-6", "Buying a direct rival", "Horizontal deal"]
+  ],
+  "Buyers and sellers": [
+   ["why-deals-7", "Who can usually pay more, a strategic buyer or a fund?", "The strategic buyer"],
+   ["why-deals-8", "Why might an owner sell?", "Retirement, a good price, or a lack of money to grow"]
+  ],
+  "Splitting up": [
+   ["why-deals-9", "Spin-off", "Shares in a division handed to existing shareholders"],
+   ["why-deals-10", "Carve-out", "Part of a division sold to new investors for cash"],
+   ["why-deals-11", "Spin-off or carve-out: which raises cash?", "A carve-out"]
+  ]
+ },
+ "deal-process": {
+  "Selling without anyone finding out": [
+   ["deal-process-1", "Teaser", "One page about the company with no name on it"],
+   ["deal-process-2", "What sets the final price more than anything?", "Competition"],
+   ["deal-process-3", "Are first-round bids binding?", "No"]
+  ],
+  "Choosing a process": [
+   ["deal-process-4", "Broad auction: main cost", "More risk of a leak"],
+   ["deal-process-5", "Talking to a handful of likely buyers", "Targeted auction"],
+   ["deal-process-6", "Sell-side adviser works for", "The seller"]
+  ],
+  "Taking over a listed company": [
+   ["deal-process-7", "Tender offer", "An offer made straight to shareholders"],
+   ["deal-process-8", "Going around the board to shareholders", "Hostile takeover"],
+   ["deal-process-9", "Fairness opinion", "A bank's view that the price is fair to shareholders"]
+  ],
+  "Between signing and closing": [
+   ["deal-process-10", "Seller walks away. Who pays the break fee?", "The seller"],
+   ["deal-process-11", "Merger arbitrage spread", "The gap between the offer price and the share price"],
+   ["deal-process-12", "What usually happens between signing and closing?", "Regulators and shareholders approve"]
+  ]
+ },
+ "synergies": {
+  "Two head offices": [
+   ["synergies-1", "Cost synergies", "Savings from needing one of something, not two"],
+   ["synergies-2", "Revenue synergies", "Extra sales from being together"],
+   ["synergies-3", "Cost or revenue synergies: which do you trust more?", "Cost synergies"]
+  ],
+  "Putting a number on them": [
+   ["synergies-4", "$20 of extra sales at a 30% margin. Synergy?", "$6"],
+   ["synergies-5", "Dis-synergies", "Customers, people or time lost because of the deal"],
+   ["synergies-6", "Two things that shrink the headline number", "One-time costs and delay"]
+  ],
+  "How much should the buyer pay?": [
+   ["synergies-7", "The most a buyer should pay", "Stand-alone value + present value of synergies"],
+   ["synergies-8", "Synergies $50, premium $30. Buyer keeps?", "$20"],
+   ["synergies-9", "Run-rate synergies", "The yearly level once everything is in place"]
+  ]
+ },
+ "financing-deals": {
+  "Cash, a loan, or shares?": [
+   ["financing-deals-1", "Cost of paying with stock", "The buyer's earnings yield"],
+   ["financing-deals-2", "Buyer's P/E is 20. Earnings yield?", "5%"],
+   ["financing-deals-3", "Usual order, cheapest first", "Cash, debt, stock"]
+  ],
+  "How much can it afford?": [
+   ["financing-deals-4", "Debt capacity", "Allowed multiple x combined EBITDA - existing debt"],
+   ["financing-deals-5", "3x limit, EBITDA 200, debt 250. Room?", "350"]
+  ],
+  "Reading the signal": [
+   ["financing-deals-6", "Buyer offers stock. What might it signal?", "That it thinks its shares are fully priced"],
+   ["financing-deals-7", "Fixed exchange ratio: who carries the price risk?", "The seller"],
+   ["financing-deals-8", "Fixed value: who carries the price risk?", "The buyer"]
+  ],
+  "Other tools": [
+   ["financing-deals-9", "Earn-out", "Extra price paid only if targets are met"],
+   ["financing-deals-10", "Seller lends part of the price", "Seller note"],
+   ["financing-deals-11", "Usual result of an earn-out", "A fight about how the target was measured"]
+  ]
+ },
+ "accretion-concepts": {
+  "Will each share earn more?": [
+   ["accretion-concepts-1", "Accretive", "EPS goes up"],
+   ["accretion-concepts-2", "Dilutive", "EPS goes down"],
+   ["accretion-concepts-3", "Seller's yield", "Net income / price paid"]
+  ],
+  "The rule for a mix of funding": [
+   ["accretion-concepts-4", "All-stock deal is accretive when", "The seller comes at a lower P/E than the buyer's own"],
+   ["accretion-concepts-5", "Debt at 6%, tax 25%. After-tax cost?", "4.5%"],
+   ["accretion-concepts-6", "Pay 20x earnings with debt costing 4.5% after tax. Accretive?", "Yes: 5% beats 4.5%"]
+  ],
+  "Why accretion can mislead": [
+   ["accretion-concepts-7", "Does accretive mean good?", "No"],
+   ["accretion-concepts-8", "Better test than accretion", "Return on the price paid against WACC"]
+  ],
+  "Judging a mixed picture": [
+   ["accretion-concepts-9", "P/E to use for the seller", "The one paid, premium included"],
+   ["accretion-concepts-10", "High-P/E buyer, low-P/E seller, stock deal. Accretive because of", "Arithmetic"],
+   ["accretion-concepts-11", "Good reason to accept dilution", "Fast growth that arrives later"]
+  ]
+ },
+ "accretion-math": {
+  "Five lines on the pad": [
+   ["accretion-math-1", "New shares issued", "Stock part of the price / buyer's share price"],
+   ["accretion-math-2", "What happens to the seller's shares?", "They disappear"],
+   ["accretion-math-3", "New EPS", "Combined net income / new share count"]
+  ],
+  "A full example": [
+   ["accretion-math-4", "Buyer earns 200 on 100 shares. EPS?", "$2.00"],
+   ["accretion-math-5", "Pay 400 in stock at $40 a share. New shares?", "10"],
+   ["accretion-math-6", "Two lost or added costs to remember", "Interest on new debt, and interest lost on cash"]
+  ],
+  "Adding synergies and amortization": [
+   ["accretion-math-7", "Amortization of new intangibles: cash cost?", "None"],
+   ["accretion-math-8", "Pre-tax synergies to break even", "Net income shortfall / (1 - tax)"],
+   ["accretion-math-9", "Short by 15 after tax, 25% rate. Synergies needed?", "20"]
+  ],
+  "Doing it in your head": [
+   ["accretion-math-10", "For the direction only, use", "The yield rule"],
+   ["accretion-math-11", "Commonest slip in accretion math", "Forgetting tax"]
+  ]
+ },
+ "merger-model": {
+  "The morning the deal closes": [
+   ["merger-model-1", "Sources must equal", "Uses"],
+   ["merger-model-2", "What happens to the seller's equity at closing?", "It is wiped out"],
+   ["merger-model-3", "The two halves of closing day", "Paying for the company, and restating what was bought"]
+  ],
+  "Sources and uses": [
+   ["merger-model-4", "Three common uses of money", "Buying the equity, refinancing debt, fees"],
+   ["merger-model-5", "Three common sources of money", "Cash, new debt, new shares"],
+   ["merger-model-6", "Debt financing fees are", "Spread over the life of the loan"]
+  ],
+  "Combining the balance sheets": [
+   ["merger-model-7", "Old goodwill on the seller's books", "Removed"],
+   ["merger-model-8", "Adviser fees are", "Expensed right away"],
+   ["merger-model-9", "Two lines that appear or grow at closing", "Goodwill and deferred tax liability"]
+  ],
+  "Combining the income statements": [
+   ["merger-model-10", "Sales between the two companies are", "Removed"],
+   ["merger-model-11", "Deal closes on June 30. How much of the seller's year counts?", "Half"],
+   ["merger-model-12", "New costs in the combined income statement", "Interest on new debt, amortization of intangibles"]
+  ]
+ },
+ "purchase-accounting": {
+  "What did the other $7 million buy?": [
+   ["purchase-accounting-1", "Goodwill", "Price paid - fair value of identifiable net assets"],
+   ["purchase-accounting-2", "Is goodwill amortized for listed companies?", "No, it is tested each year"],
+   ["purchase-accounting-3", "In purchase accounting, which number is worked out last?", "Goodwill"]
+  ],
+  "Building it up": [
+   ["purchase-accounting-4", "Price 100, fair net assets 60. Goodwill?", "40"],
+   ["purchase-accounting-5", "Write-up of 100, 25% tax, stock deal. Goodwill falls by?", "75"],
+   ["purchase-accounting-6", "Purchase price allocation", "Splitting the price between assets, liabilities and goodwill"]
+  ],
+  "Why it matters afterwards": [
+   ["purchase-accounting-7", "Goodwill impairment: cash cost?", "None"],
+   ["purchase-accounting-8", "What does an impairment say about the deal?", "The buyer paid too much"],
+   ["purchase-accounting-9", "Bargain purchase", "Paying less than fair net assets, booked as a gain"]
+  ],
+  "Stock deal or asset deal: who pays the tax?": [
+   ["purchase-accounting-10", "Asset deal: what does the buyer gain?", "A tax step-up"],
+   ["purchase-accounting-11", "Stock deal: who usually prefers it?", "The seller"],
+   ["purchase-accounting-12", "338(h)(10) election", "Legally a stock deal, taxed as an asset deal"]
+  ]
+ },
+ "deal-terms": {
+  "Which price did they mean?": [
+   ["deal-terms-1", "Equity purchase price", "Offer price x diluted shares at that price"],
+   ["deal-terms-2", "Which price goes with an EBITDA multiple?", "Enterprise value"],
+   ["deal-terms-3", "Three terms besides price", "Certainty, timing, who carries which risk"]
+  ],
+  "Cash-free, debt-free": [
+   ["deal-terms-4", "Cash-free, debt-free", "Seller keeps the cash and pays off the debt"],
+   ["deal-terms-5", "EV 100, debt 30, cash 10. Seller gets?", "80"],
+   ["deal-terms-6", "Working capital handed over is 5 below normal. Price?", "Down 5"]
+  ],
+  "Who owns what": [
+   ["deal-terms-7", "Buyer has 80 shares and issues 20. Seller owns?", "20%"],
+   ["deal-terms-8", "Premium on equity against premium on EV, when there is debt", "The equity premium is larger"]
+  ],
+  "Deciding": [
+   ["deal-terms-9", "Indemnity", "A promise to cover losses from problems found later"],
+   ["deal-terms-10", "Escrow", "Part of the price held back in case of claims"],
+   ["deal-terms-11", "Locked box", "Price fixed on an earlier date's accounts"]
+  ]
+ },
+ "lbo-basics": {
+  "How a 10% rise doubled her money": [
+   ["lbo-basics-1", "Leveraged buyout", "Buying a company mostly with debt that it repays itself"],
+   ["lbo-basics-2", "Who owes the debt?", "The company"],
+   ["lbo-basics-3", "Three sources of gain", "EBITDA growth, debt paydown, a higher multiple"]
+  ],
+  "Why debt helps, and when it does not": [
+   ["lbo-basics-4", "Debt helps returns only if", "The business earns more than the debt costs"],
+   ["lbo-basics-5", "Debt does what to losses?", "Makes them bigger"]
+  ],
+  "The steps of an LBO": [
+   ["lbo-basics-6", "Buy for 500 with 200 of equity. Debt?", "300"],
+   ["lbo-basics-7", "Sell a company for 600 with 180 of debt left. Equity?", "420"],
+   ["lbo-basics-8", "Typical holding period", "Three to seven years"]
+  ],
+  "LBO against the other tools": [
+   ["lbo-basics-9", "2x in five years. IRR?", "About 15%"],
+   ["lbo-basics-10", "3x in five years. IRR?", "About 25%"],
+   ["lbo-basics-11", "LBO valuation answers", "The most a fund could pay and still hit its return"],
+   ["lbo-basics-12", "Private equity fund that leads the deal", "Sponsor"]
+  ]
+ },
+ "lbo-candidates": {
+  "The boring company wins": [
+   ["lbo-candidates-1", "First test for a target", "Can it pay interest in a recession?"],
+   ["lbo-candidates-2", "Better for an LBO: fast or steady?", "Steady"],
+   ["lbo-candidates-3", "The one thing you control completely", "The price paid"]
+  ],
+  "Putting numbers on it": [
+   ["lbo-candidates-4", "Honest coverage ratio", "(EBITDA - CapEx) / interest"],
+   ["lbo-candidates-5", "EBITDA 100, debt 550. Leverage?", "5.5x"],
+   ["lbo-candidates-6", "High CapEx is bad for an LBO because", "It uses the cash meant for debt"]
+  ],
+  "How a fund makes the company better": [
+   ["lbo-candidates-7", "Most powerful lever", "Raising prices"],
+   ["lbo-candidates-8", "Add-on", "A small company bought and joined to one already owned"]
+  ],
+  "Bad signs, and weighing them": [
+   ["lbo-candidates-9", "One customer, 50% of sales. Good target?", "Usually not"],
+   ["lbo-candidates-10", "Why does the management team matter?", "The fund owns it, they run it"],
+   ["lbo-candidates-11", "Rollover equity", "Managers keeping part of their stake in the new company"]
+  ]
+ },
+ "lbo-debt": {
+  "Who gets paid first?": [
+   ["lbo-debt-1", "Who is paid first?", "Secured lenders"],
+   ["lbo-debt-2", "Security", "A claim on specific assets"],
+   ["lbo-debt-3", "Seniority", "A place in the queue"]
+  ],
+  "Loans and bonds": [
+   ["lbo-debt-4", "Loan or bond: which floats?", "The loan"],
+   ["lbo-debt-5", "Loan or bond: which is costly to repay early?", "The bond"],
+   ["lbo-debt-6", "A single loan at a blended rate, in place of two layers", "Unitranche"],
+   ["lbo-debt-7", "Usual yearly repayment on a term loan B", "1%"]
+  ],
+  "Covenants: the rules": [
+   ["lbo-debt-8", "Maintenance covenant", "Tested every quarter"],
+   ["lbo-debt-9", "Incurrence covenant", "Tested only when the company acts"]
+  ],
+  "Repaying the debt": [
+   ["lbo-debt-10", "Cash sweep", "Using spare cash to repay debt early"],
+   ["lbo-debt-11", "Repay which first, revolver or term loan?", "The revolver"],
+   ["lbo-debt-12", "What protects a floating-rate borrower?", "An interest rate swap or cap"]
+  ]
+ },
+ "irr-moic": {
+  "Twice your money, but when?": [
+   ["irr-moic-1", "MOIC", "Money back / money in"],
+   ["irr-moic-2", "IRR", "The yearly growth rate that turns money in into money back"],
+   ["irr-moic-3", "MOIC or IRR: which ignores time?", "MOIC"]
+  ],
+  "The numbers to know by heart": [
+   ["irr-moic-4", "2x in three years. IRR?", "About 26%"],
+   ["irr-moic-5", "2x in five years. IRR?", "About 15%"],
+   ["irr-moic-6", "2.5x in five years. IRR?", "About 20%"],
+   ["irr-moic-7", "3x in five years. IRR?", "About 25%"]
+  ],
+  "When money comes in pieces": [
+   ["irr-moic-8", "Money comes back early. IRR?", "Goes up"],
+   ["irr-moic-9", "Dividend halfway through. MOIC?", "About the same"]
+  ],
+  "Working backwards": [
+   ["irr-moic-10", "Need 20% over five years on 100. Exit equity?", "250"],
+   ["irr-moic-11", "Hold or sell: look at", "The return from here on"]
+  ]
+ },
+ "paper-lbo": {
+  "Ten minutes and a pencil": [
+   ["paper-lbo-1", "Order of a paper LBO", "Price, EBITDA, free cash flow, debt left, exit, returns"],
+   ["paper-lbo-2", "How exact should a paper LBO be?", "Round, and keep your place"]
+  ],
+  "A complete one": [
+   ["paper-lbo-3", "EBITDA 100, bought at 10x, 60% debt. Equity?", "400"],
+   ["paper-lbo-4", "From EBITDA to net income, take off", "D&A, interest, tax"],
+   ["paper-lbo-5", "Free cash flow from net income", "+ D&A - CapEx - increase in working capital"]
+  ],
+  "Shortcuts that save time": [
+   ["paper-lbo-6", "1.10 to the fifth power", "1.61"],
+   ["paper-lbo-7", "1.05 to the fifth power", "1.28"],
+   ["paper-lbo-8", "Simple way to handle interest", "Charge it on the opening debt"]
+  ],
+  "Harder questions": [
+   ["paper-lbo-9", "Exit multiple to assume", "The entry multiple or lower"],
+   ["paper-lbo-10", "Which matters more, total repayment or its yearly split?", "Total repayment"],
+   ["paper-lbo-11", "Returns are too low. What can you change first?", "The price"]
+  ]
+ },
+ "value-creation-exits": {
+  "It made 3x. How?": [
+   ["value-creation-exits-1", "Gain from EBITDA growth", "Change in EBITDA x entry multiple"],
+   ["value-creation-exits-2", "Gain from the multiple", "Change in multiple x exit EBITDA"],
+   ["value-creation-exits-3", "Which source do investors distrust?", "A higher multiple"]
+  ],
+  "Ways out": [
+   ["value-creation-exits-4", "Four ways out", "Sell to a company, sell to another fund, IPO, recap"],
+   ["value-creation-exits-5", "Fastest full exit, usually", "A sale"],
+   ["value-creation-exits-6", "Why is an IPO a slow exit?", "The fund sells its shares over years"],
+   ["value-creation-exits-7", "Continuation fund", "A new fund that buys the company from the old one"]
+  ],
+  "Dividend recaps": [
+   ["value-creation-exits-8", "Dividend recap", "The company borrows to pay its owners"],
+   ["value-creation-exits-9", "Recap: IRR?", "Up"],
+   ["value-creation-exits-10", "Recap: MOIC?", "About the same, or slightly lower"]
+  ],
+  "Timing, and looking back": [
+   ["value-creation-exits-11", "EBITDA 50 to 70, bought at 8x. Growth gain?", "160"],
+   ["value-creation-exits-12", "When should a fund sell?", "When the return from here on is below its other choices"]
+  ]
+ },
+ "pe-advanced": {
+  "Whose money is it?": [
+   ["pe-advanced-1", "LPs", "Investors who supply nearly all the money"],
+   ["pe-advanced-2", "GP", "The firm that picks the deals"],
+   ["pe-advanced-3", "Carried interest", "The GP's share of the profit, often 20%"]
+  ],
+  "The waterfall": [
+   ["pe-advanced-4", "Order of a waterfall", "Capital back, preferred return, catch-up, 80 / 20"],
+   ["pe-advanced-5", "Usual preferred return", "8%"],
+   ["pe-advanced-6", "Clawback", "The GP gives back carry it was overpaid"]
+  ],
+  "Extra features in deals": [
+   ["pe-advanced-7", "Management option pool", "Shares set aside for the managers"],
+   ["pe-advanced-8", "PIK interest", "Interest added to the debt, not paid in cash"],
+   ["pe-advanced-9", "Growth equity", "A minority stake in a growing company, with little debt"]
+  ],
+  "Judging a fund": [
+   ["pe-advanced-10", "DPI", "Cash returned / cash paid in"],
+   ["pe-advanced-11", "TVPI", "(Cash returned + value still held) / cash paid in"],
+   ["pe-advanced-12", "DPI or TVPI: which can't be argued with?", "DPI"]
+  ]
+ },
+ "risk-return": {
+  "A dollar today, a dollar next year": [
+   ["risk-return-1", "Present value", "Future cash / (1 + rate) ^ years"],
+   ["risk-return-2", "$110 next year at 10%. Worth today?", "$100"],
+   ["risk-return-3", "The discount rate comes from", "What you could earn at the same risk"]
+  ],
+  "NPV and IRR": [
+   ["risk-return-4", "NPV", "Present value of the cash in, less what you pay"],
+   ["risk-return-5", "IRR of a project", "The rate at which NPV is zero"],
+   ["risk-return-6", "Choosing between two projects: NPV or IRR?", "NPV"]
+  ],
+  "Which risks earn a reward?": [
+   ["risk-return-7", "Risk you can diversify away", "Risk unique to one company"],
+   ["risk-return-8", "Risk you are paid for", "Market risk"],
+   ["risk-return-9", "Sharpe ratio", "(Return - risk-free rate) / volatility"]
+  ],
+  "Quick tools": [
+   ["risk-return-10", "Rule of 72", "72 / rate = years to double"],
+   ["risk-return-11", "Money at 8%. Years to double?", "9"],
+   ["risk-return-12", "Perpetuity", "Yearly cash / rate"]
+  ]
+ },
+ "bonds-rates": {
+  "Why prices and yields move in opposite directions": [
+   ["bonds-rates-1", "Rates rise. Price of an existing bond?", "Falls"],
+   ["bonds-rates-2", "Bond trading below face value", "Discount bond"],
+   ["bonds-rates-3", "$1,000 bond, 3% coupon, new ones pay 5%. Price?", "Below $1,000"],
+   ["bonds-rates-4", "Basis point", "0.01%"]
+  ],
+  "Reading the curve": [
+   ["bonds-rates-5", "Yield curve", "Yields on the same borrower's bonds, short to long"],
+   ["bonds-rates-6", "Normal shape of the yield curve", "Upward sloping"],
+   ["bonds-rates-7", "Short yields above long yields", "Inverted curve"],
+   ["bonds-rates-8", "What does an inverted curve often come before?", "A recession"]
+  ]
+ },
+ "stocks-trading": {
+  "What is already in the price": [
+   ["stocks-trading-1", "Record profit, stock falls. Why?", "Investors expected even more"],
+   ["stocks-trading-2", "Priced in", "Already reflected in the share price"],
+   ["stocks-trading-3", "Efficient market", "A market where prices already reflect known information"],
+   ["stocks-trading-4", "Guidance", "The company's own forecast"]
+  ],
+  "Going short and judging returns": [
+   ["stocks-trading-5", "Short selling", "Borrowing shares, selling them, and buying them back later"],
+   ["stocks-trading-6", "Most you can lose on a short", "Unlimited"],
+   ["stocks-trading-7", "Short squeeze", "Short sellers rush to buy back and push the price up"],
+   ["stocks-trading-8", "Alpha", "Return above what the risk explains"],
+   ["stocks-trading-9", "Betting on a gap between two stocks", "Pairs trade"]
+  ]
+ },
+ "derivatives-fx": {
+  "Options in plain terms": [
+   ["derivatives-fx-1", "Call option", "The right to buy at a set price"],
+   ["derivatives-fx-2", "Put option", "The right to sell at a set price"],
+   ["derivatives-fx-3", "Volatility goes up. Option prices?", "Up"],
+   ["derivatives-fx-4", "Most the buyer of a call can lose", "The premium"],
+   ["derivatives-fx-5", "Strike price", "The set price in an option"]
+  ],
+  "Parity and forwards": [
+   ["derivatives-fx-6", "Put-call parity", "Call + cash worth the strike = put + stock"],
+   ["derivatives-fx-7", "Forward", "An agreement today to trade later at a set price"],
+   ["derivatives-fx-8", "The higher-interest currency trades forward at a", "Discount"],
+   ["derivatives-fx-9", "Does a forward cost a premium up front?", "No"]
+  ]
+ },
+ "economy-policy": {
+  "Two toolkits": [
+   ["economy-policy-1", "Monetary policy", "Changing interest rates and the supply of money"],
+   ["economy-policy-2", "Fiscal policy", "Changing taxes and government spending"],
+   ["economy-policy-3", "Central bank buys long bonds to pull yields down", "Quantitative easing"],
+   ["economy-policy-4", "Which reaches households sooner, a rate cut or a check?", "A check"]
+  ],
+  "Following an event through": [
+   ["economy-policy-5", "Inflation rises. Usual central bank response?", "Raise rates"],
+   ["economy-policy-6", "Higher rates do what to the currency, usually?", "Strengthen it"],
+   ["economy-policy-7", "Stagflation", "High inflation with weak growth"],
+   ["economy-policy-8", "Two quarters of falling output, by rule of thumb", "Recession"]
+  ]
+ },
+ "institutions-investing": {
+  "Who is asking?": [
+   ["institutions-investing-1", "Buy side", "Firms that invest money"],
+   ["institutions-investing-2", "Sell side", "Banks and brokers that sell advice and trades"],
+   ["institutions-investing-3", "What does a pension fund fear most?", "Failing to pay pensions decades from now"],
+   ["institutions-investing-4", "Who needs assets that match long promises?", "Insurers and pension funds"]
+  ],
+  "Helping a client": [
+   ["institutions-investing-5", "First two questions for any client", "When do you need the money, and what loss can you bear?"],
+   ["institutions-investing-6", "Longer time horizon. More or less in stocks?", "More"],
+   ["institutions-investing-7", "Asset allocation", "How money is split between stocks, bonds and the rest"],
+   ["institutions-investing-8", "Rebalancing", "Trading back to the planned mix"]
+  ]
+ },
+ "business-economics": {
+  "Budgets, forecasts and variances": [
+   ["business-economics-1", "Variance", "Budget - actual"],
+   ["business-economics-2", "Budget or forecast: which one gets updated?", "The forecast"],
+   ["business-economics-3", "Fixed cost", "A cost that does not change with volume"],
+   ["business-economics-4", "Contribution margin", "Price - variable cost"],
+   ["business-economics-5", "Break-even volume", "Fixed costs / contribution margin"]
+  ],
+  "Elasticity and opportunity cost": [
+   ["business-economics-6", "Elastic demand", "Customers buy much less when the price rises"],
+   ["business-economics-7", "Opportunity cost", "The best thing you gave up"],
+   ["business-economics-8", "Money already spent and gone", "Sunk cost"],
+   ["business-economics-9", "Economies of scale", "Cost per unit falls as volume grows"]
+  ]
+ },
+ "raising-capital": {
+  "Choosing between debt and equity": [
+   ["raising-capital-1", "Debt or equity: which must be paid in a bad year?", "Debt"],
+   ["raising-capital-2", "Debt or equity: which gives away part of the company?", "Equity"],
+   ["raising-capital-3", "Why is debt cheaper?", "Lenders take less risk, and interest saves tax"],
+   ["raising-capital-4", "Three tests before borrowing", "Bad-year cash, assets to lend against, willingness to share ownership"]
+  ],
+  "Matching money to use": [
+   ["raising-capital-5", "Match a ten-year factory with", "Long-term money"],
+   ["raising-capital-6", "Refinancing risk", "Not finding a new lender when the old loan is due"],
+   ["raising-capital-7", "Selling new shares in a listed company", "Follow-on offering"],
+   ["raising-capital-8", "Short-term borrowing by large companies", "Commercial paper"]
+  ]
+ },
+ "bond-yields": {
+  "Three different yields": [
+   ["bond-yields-1", "Coupon", "Interest / face value"],
+   ["bond-yields-2", "Current yield", "Interest / today's price"],
+   ["bond-yields-3", "Yield to maturity", "Total yearly return if held to the end"],
+   ["bond-yields-4", "$50 coupon, $900 price. Current yield?", "About 5.6%"],
+   ["bond-yields-5", "Bond trades below par. Highest of the three yields?", "Yield to maturity"]
+  ],
+  "What the spread pays for": [
+   ["bond-yields-6", "Credit spread", "Company yield - government yield"],
+   ["bond-yields-7", "What does a spread pay for?", "Default, low recovery and being hard to sell"],
+   ["bond-yields-8", "Economy weakens. Spreads?", "Widen"]
+  ]
+ },
+ "bond-features": {
+  "Duration": [
+   ["bond-features-1", "Duration", "How sensitive a bond's price is to rates"],
+   ["bond-features-2", "Duration 7, rates up 1%. Price change?", "About -7%"],
+   ["bond-features-3", "Which bond has the most duration for its maturity?", "A zero-coupon bond"],
+   ["bond-features-4", "Higher coupon. Duration?", "Lower"]
+  ],
+  "Who holds the option": [
+   ["bond-features-5", "Callable bond", "The issuer can repay it early"],
+   ["bond-features-6", "Puttable bond", "The holder can hand it back early"],
+   ["bond-features-7", "Callable or puttable: which pays more?", "Callable"],
+   ["bond-features-8", "When does an issuer call a bond?", "When rates fall"],
+   ["bond-features-9", "Sinking fund", "Part of the bond is repaid each year"]
+  ]
+ },
+ "levfin-covenants": {
+  "Loans and high-yield bonds": [
+   ["levfin-covenants-1", "Leveraged loan", "Secured, floating and easy to repay early"],
+   ["levfin-covenants-2", "High-yield bond", "Usually unsecured, fixed and costly to repay early"],
+   ["levfin-covenants-3", "Plans to pay down debt fast. Loan or bond?", "Loan"],
+   ["levfin-covenants-4", "Below BBB-", "High yield"]
+  ],
+  "Covenants": [
+   ["levfin-covenants-5", "Covenant tested every quarter", "Maintenance covenant"],
+   ["levfin-covenants-6", "Covenant tested only when the company acts", "Incurrence covenant"],
+   ["levfin-covenants-7", "Loan with no maintenance tests", "Covenant-lite"],
+   ["levfin-covenants-8", "Headroom", "The gap between today's ratio and the limit"]
+  ]
+ },
+ "credit-analysis": {
+  "Looking for ways to lose money": [
+   ["credit-analysis-1", "A lender's best case", "Being paid back"],
+   ["credit-analysis-2", "Leverage", "Debt / EBITDA"],
+   ["credit-analysis-3", "Stricter coverage ratio", "(EBITDA - CapEx) / interest"],
+   ["credit-analysis-4", "First thing a lender wants to see", "How it did in the last downturn"]
+  ],
+  "Why ratings matter": [
+   ["credit-analysis-5", "Lowest investment-grade rating", "BBB-"],
+   ["credit-analysis-6", "Bond that has lost its investment-grade rating", "Fallen angel"],
+   ["credit-analysis-7", "Why does a cut below BBB- hurt so much?", "Many funds must sell"],
+   ["credit-analysis-8", "The three big rating agencies", "S&P, Moody's and Fitch"]
+  ]
+ },
+ "ipos": {
+  "From private to public": [
+   ["ipos-1", "Lead bank", "Bookrunner"],
+   ["ipos-2", "Managers meeting investors before an IPO", "Roadshow"],
+   ["ipos-3", "Main US filing for an IPO", "S-1"],
+   ["ipos-4", "When is an IPO price set?", "The evening before trading"],
+   ["ipos-5", "Greenshoe", "Option to sell up to 15% more shares, used to steady the price"]
+  ],
+  "Pricing": [
+   ["ipos-6", "Shares double on day one. Who lost?", "The company, which sold too cheaply"],
+   ["ipos-7", "IPO discount", "A lower price to tempt investors into something new"],
+   ["ipos-8", "Lock-up", "Months when insiders may not sell"],
+   ["ipos-9", "Primary shares: who gets the cash?", "The company"],
+   ["ipos-10", "Secondary shares: who gets the cash?", "The selling holders"]
+  ]
+ },
+ "convertibles-spacs": {
+  "Convertible bonds": [
+   ["convertibles-spacs-1", "Convertible bond", "A bond the holder can swap for shares"],
+   ["convertibles-spacs-2", "Why do convertibles pay a low coupon?", "The right to convert has value"],
+   ["convertibles-spacs-3", "Conversion premium", "How far the conversion price sits above today's price"],
+   ["convertibles-spacs-4", "Who issues convertibles?", "Mostly growth companies"]
+  ],
+  "SPACs": [
+   ["convertibles-spacs-5", "SPAC", "A listed pot of cash looking for a company to merge with"],
+   ["convertibles-spacs-6", "Sponsor's usual share of a SPAC", "About 20%"],
+   ["convertibles-spacs-7", "Who carries the dilution in a SPAC?", "Investors who stay"],
+   ["convertibles-spacs-8", "Right to buy new shares at a set price", "Warrant"]
+  ]
+ },
+ "distress-options": {
+  "Two kinds of trouble": [
+   ["distress-options-1", "Can't pay this month's bills, yet assets exceed debts. What kind of trouble?", "Liquidity"],
+   ["distress-options-2", "Owes more than it is worth. Problem?", "Solvency"],
+   ["distress-options-3", "Too much debt. What fixes it?", "Less debt, not another loan"]
+  ],
+  "The menu": [
+   ["distress-options-4", "Amend and extend", "Same lenders agree to a later due date"],
+   ["distress-options-5", "Swap old debt for new debt or shares", "Exchange offer"],
+   ["distress-options-6", "Main weakness of an out-of-court deal", "One holdout can block it"],
+   ["distress-options-7", "What can a court do that a deal can't?", "Bind the minority"]
+  ]
+ },
+ "bankruptcy-process": {
+  "Chapter 7 and Chapter 11": [
+   ["bankruptcy-process-1", "Chapter 7", "A trustee sells everything"],
+   ["bankruptcy-process-2", "Chapter 11", "The company keeps running while it reorganizes"],
+   ["bankruptcy-process-3", "DIP financing", "A new loan to operate during bankruptcy"],
+   ["bankruptcy-process-4", "Automatic stay", "Creditors must stop collecting on the day of filing"]
+  ],
+  "Who gets paid": [
+   ["bankruptcy-process-5", "Paid first in bankruptcy", "Secured lenders, up to their collateral"],
+   ["bankruptcy-process-6", "Paid last in bankruptcy", "Common shareholders"],
+   ["bankruptcy-process-7", "Absolute priority", "Each class is paid in full before the next gets anything"],
+   ["bankruptcy-process-8", "Section 363 sale", "Selling assets quickly through the bankruptcy court"]
+  ]
+ },
+ "distressed-valuation": {
+  "Alive or in pieces": [
+   ["distressed-valuation-1", "Going-concern value", "What it is worth if it keeps running"],
+   ["distressed-valuation-2", "Liquidation value", "What the parts would fetch if it stopped"],
+   ["distressed-valuation-3", "Parts are worth more than the whole. What should happen?", "Wind it up"]
+  ],
+  "Which EBITDA?": [
+   ["distressed-valuation-4", "Take out of a distressed company's EBITDA", "Advisers' fees and one-time costs"],
+   ["distressed-valuation-5", "Never add back to EBITDA", "Sales it has lost for good"],
+   ["distressed-valuation-6", "Why do senior lenders argue for a low value?", "They get more of the new company"],
+   ["distressed-valuation-7", "Why do junior creditors argue for a high value?", "It leaves something for them"]
+  ]
+ },
+ "recovery-waterfalls": {
+  "Pouring value down the stack": [
+   ["recovery-waterfalls-1", "Recovery rate", "What a class gets / what it is owed"],
+   ["recovery-waterfalls-2", "Value 50, senior 35, junior 25. Junior gets?", "15"],
+   ["recovery-waterfalls-3", "Junior is owed 25 and gets 15. Recovery?", "60%"],
+   ["recovery-waterfalls-4", "Senior is owed 35, value is 50. Recovery?", "100%"]
+  ],
+  "The fulcrum": [
+   ["recovery-waterfalls-5", "Fulcrum security", "The layer that value only partly covers"],
+   ["recovery-waterfalls-6", "What does the fulcrum usually end up with?", "The new shares"],
+   ["recovery-waterfalls-7", "Value rises by 5. Who gets it first?", "The fulcrum"]
+  ]
+ },
+ "creditor-strategy": {
+  "Ranked in more ways than one": [
+   ["creditor-strategy-1", "Structural subordination", "Parent debt ranks behind the debt of the subsidiary that owns the assets"],
+   ["creditor-strategy-2", "Four ways a loan can rank ahead", "Contract, collateral, legal entity, due date"]
+  ],
+  "Moves and countermoves": [
+   ["creditor-strategy-3", "Moving assets out of lenders' reach", "Drop-down"],
+   ["creditor-strategy-4", "Some lenders jump ahead by giving new money", "Uptier"],
+   ["creditor-strategy-5", "Buying debt in order to own the company", "Loan-to-own"],
+   ["creditor-strategy-6", "Read first in distressed debt", "The documents"]
+  ]
+ },
+ "bank-basics": {
+  "A business made of money": [
+   ["bank-basics-1", "Net interest margin", "Net interest income / earning assets"],
+   ["bank-basics-2", "Efficiency ratio", "Operating costs / revenue"],
+   ["bank-basics-3", "Efficiency ratio: high or low is better?", "Low"],
+   ["bank-basics-4", "A bank's raw material", "Deposits"]
+  ],
+  "Bad loans": [
+   ["bank-basics-5", "Provision", "An expense set aside for loans likely to fail"],
+   ["bank-basics-6", "Allowance", "The reserve that provisions build up"],
+   ["bank-basics-7", "Loan written off for good", "Charge-off"],
+   ["bank-basics-8", "A loan fails. Does net income fall that day?", "No, if the allowance covers it"]
+  ]
+ },
+ "bank-capital": {
+  "Why banks need a cushion": [
+   ["bank-capital-1", "Risk-weighted assets", "Assets counted by how risky they are"],
+   ["bank-capital-2", "CET1 ratio", "Common equity capital / risk-weighted assets"],
+   ["bank-capital-3", "Which counts for less, a government bond or a company loan?", "A government bond"],
+   ["bank-capital-4", "Assets 100, equity 8, loan losses 5. Equity left?", "3"]
+  ],
+  "Capital is not liquidity": [
+   ["bank-capital-5", "Capital does what?", "Absorbs losses"],
+   ["bank-capital-6", "Liquidity does what?", "Meets withdrawals"],
+   ["bank-capital-7", "How can a well-capitalized bank fail in a weekend?", "Depositors all leave at once"],
+   ["bank-capital-8", "Liquidity coverage ratio looks ahead how far?", "30 days"]
+  ]
+ },
+ "bank-valuation": {
+  "Why the usual tools fail": [
+   ["bank-valuation-1", "Why not EV / EBITDA for a bank?", "Debt is its raw material and interest its business"],
+   ["bank-valuation-2", "Two main bank multiples", "P/E and price to tangible book"],
+   ["bank-valuation-3", "Tangible book value", "Equity - goodwill and other intangibles"],
+   ["bank-valuation-4", "Bank trades above tangible book when", "Its return beats its cost of equity"]
+  ],
+  "Dividends you could pay": [
+   ["bank-valuation-5", "A bank's version of free cash flow", "Capital it does not need"],
+   ["bank-valuation-6", "Assets grow. Spare capital?", "Falls"],
+   ["bank-valuation-7", "Usual bank DCF", "Dividend discount model"],
+   ["bank-valuation-8", "Asset managers are valued on", "P/E and assets under management"]
+  ]
+ },
+ "bank-deals": {
+  "The four numbers": [
+   ["bank-deals-1", "Tangible book dilution", "Drop in tangible book per share on day one"],
+   ["bank-deals-2", "Earn-back", "Years until extra earnings recover the dilution"],
+   ["bank-deals-3", "Usual limit for an earn-back", "About three years"],
+   ["bank-deals-4", "Four numbers in a bank merger", "EPS accretion, book dilution, earn-back, capital after closing"]
+  ],
+  "Marks and sponsors": [
+   ["bank-deals-5", "Low-rate loans at closing are", "Marked down"],
+   ["bank-deals-6", "Loans marked down at closing: what happens later?", "It comes back as income"],
+   ["bank-deals-7", "Why no ordinary LBOs of banks?", "Regulators won't allow the debt"]
+  ]
+ },
+ "insurance": {
+  "Paid first, claims later": [
+   ["insurance-1", "Two ways an insurer earns money", "Underwriting and investing the float"],
+   ["insurance-2", "Loss ratio", "Claims / premiums earned"],
+   ["insurance-3", "Combined ratio", "Loss ratio + expense ratio"],
+   ["insurance-4", "Combined ratio above 100%", "Losing money on insurance itself"],
+   ["insurance-5", "Float", "Premiums held before claims are paid"]
+  ],
+  "Reserves are opinions": [
+   ["insurance-6", "Reserve", "An estimate of claims not yet paid"],
+   ["insurance-7", "Adverse development", "Old claims cost more than was reserved"],
+   ["insurance-8", "Reserves set too low. Profit now?", "Too high"],
+   ["insurance-9", "Insurance bought by insurers", "Reinsurance"]
+  ]
+ },
+ "insurance-valuation": {
+  "Which yardstick": [
+   ["insurance-valuation-1", "Two multiples for insurers", "P/E and price to book"],
+   ["insurance-valuation-2", "Price to book should be compared with", "ROE"],
+   ["insurance-valuation-3", "Insurer trades below book. What does the market doubt?", "Its returns or its reserves"]
+  ],
+  "Life insurers and two rulebooks": [
+   ["insurance-valuation-4", "Embedded value", "Net assets + future profit on policies already sold"],
+   ["insurance-valuation-5", "What does embedded value leave out?", "New business"],
+   ["insurance-valuation-6", "Accounts written for insurance regulators", "Statutory accounts"],
+   ["insurance-valuation-7", "Statutory or GAAP: which limits dividends?", "Statutory"]
+  ]
+ },
+ "tech-overview": {
+  "One label, many businesses": [
+   ["tech-overview-1", "Software gross margin, typical", "70% to 85%"],
+   ["tech-overview-2", "Fast-growing and losing money. Which multiple?", "EV / revenue"],
+   ["tech-overview-3", "Which tech business sells people's time?", "IT services"],
+   ["tech-overview-4", "Which tech business has the biggest cycles?", "Semiconductors"]
+  ],
+  "Preparing a deal to discuss": [
+   ["tech-overview-5", "Shape for discussing a deal", "Who, price, multiple, why, how paid, market reaction, your view"],
+   ["tech-overview-6", "When do you look up the numbers?", "The week of the interview"],
+   ["tech-overview-7", "Paying to hire a small team", "Acqui-hire"]
+  ]
+ },
+ "saas-metrics": {
+  "Following recurring revenue": [
+   ["saas-metrics-1", "ARR", "Yearly value of subscriptions running today"],
+   ["saas-metrics-2", "Gross retention can never exceed", "100%"],
+   ["saas-metrics-3", "Net retention", "Retention including upsell"],
+   ["saas-metrics-4", "Start 10, add 3, upsell 1, lose 2. Ending ARR?", "12"],
+   ["saas-metrics-5", "Customers leaving", "Churn"]
+  ],
+  "Is a new customer worth it?": [
+   ["saas-metrics-6", "CAC", "Cost to win a customer"],
+   ["saas-metrics-7", "LTV", "Profit a customer brings over its life"],
+   ["saas-metrics-8", "Healthy LTV / CAC", "3x or more"],
+   ["saas-metrics-9", "CAC payback", "Months of gross profit to recover the cost of winning a customer"],
+   ["saas-metrics-10", "Rule of 40", "Growth % + profit margin % should reach 40"]
+  ]
+ },
+ "software-models": {
+  "Wide or deep": [
+   ["software-models-1", "Horizontal software", "One job for every industry"],
+   ["software-models-2", "Vertical software", "Many jobs for one industry"],
+   ["software-models-3", "Vertical or horizontal: which has the bigger market?", "Horizontal"],
+   ["software-models-4", "Why do vertical customers stay?", "Leaving would disrupt everything they do"]
+  ],
+  "From licenses to subscriptions": [
+   ["software-models-5", "Company moves from licenses to subscriptions. Revenue at first?", "Falls"],
+   ["software-models-6", "Big payment up front", "License"],
+   ["software-models-7", "Smaller payment each year", "Subscription"],
+   ["software-models-8", "Charging by how much is used", "Usage-based pricing"]
+  ]
+ },
+ "software-valuation": {
+  "Why the multiples are high": [
+   ["software-valuation-1", "Three reasons software multiples are high", "Repeat revenue, high gross margin, low CapEx"],
+   ["software-valuation-2", "Growing 50%, but revenue doesn't repeat. Multiple?", "Lower"],
+   ["software-valuation-3", "What to look at beside growth", "Retention and margin"]
+  ],
+  "Two things that flatter cash flow": [
+   ["software-valuation-4", "Two things that flatter software cash flow", "Yearly prepayments and stock pay"],
+   ["software-valuation-5", "Growth slows. The prepayment boost?", "Fades"],
+   ["software-valuation-6", "Who pays for stock-based pay?", "Shareholders, through dilution"],
+   ["software-valuation-7", "Profit measure that ignores stock pay", "Adjusted EBITDA"]
+  ]
+ },
+ "internet": {
+  "Marketplaces and take rates": [
+   ["internet-1", "GMV", "Full value of everything sold on a marketplace"],
+   ["internet-2", "Take rate", "Revenue / GMV"],
+   ["internet-3", "GMV 2,000, revenue 300. Take rate?", "15%"],
+   ["internet-4", "A marketplace's hard first problem", "Getting buyers and sellers at the same time"]
+  ],
+  "Users, attention, money": [
+   ["internet-5", "Ad revenue comes from", "Users x time spent x revenue per unit of time"],
+   ["internet-6", "Network effect", "Each new user makes it better for the rest"],
+   ["internet-7", "What weakens a network effect?", "Using two apps at once"],
+   ["internet-8", "DAU / MAU", "Share of monthly users who come every day"],
+   ["internet-9", "Revenue per user", "ARPU"]
+  ]
+ },
+ "semiconductors": {
+  "Who does what": [
+   ["semiconductors-1", "Fabless company", "Designs chips, pays others to make them"],
+   ["semiconductors-2", "Foundry", "Makes other companies' chips"],
+   ["semiconductors-3", "Fabless or foundry: which has huge CapEx?", "Foundry"],
+   ["semiconductors-4", "Designs and makes its own chips", "Integrated maker"],
+   ["semiconductors-5", "Sells chipmaking machines", "Equipment company"]
+  ],
+  "The cycle": [
+   ["semiconductors-6", "Double ordering", "Buying more than needed because chips are short"],
+   ["semiconductors-7", "P/E at the top of the cycle looks", "Low"],
+   ["semiconductors-8", "P/E at the bottom of the cycle looks", "High"],
+   ["semiconductors-9", "What to watch for a turn in the chip cycle", "Customers' inventory"]
+  ]
+ },
+ "hardware-services": {
+  "Hardware": [
+   ["hardware-services-1", "What makes a hardware business good?", "Sales after the sale"],
+   ["hardware-services-2", "Cheap printer, dear ink", "Razor and blades"],
+   ["hardware-services-3", "Main risk of stock in hardware", "It goes out of date"],
+   ["hardware-services-4", "Hardware gross margins compared with software", "Much lower"]
+  ],
+  "IT services": [
+   ["hardware-services-5", "IT services revenue", "People x hours x share billed x rate"],
+   ["hardware-services-6", "Share of hours billed to clients", "Utilization"],
+   ["hardware-services-7", "Three ways to earn more in services", "Bill more hours, raise rates, use cheaper locations"],
+   ["hardware-services-8", "Signed work not yet done", "Backlog"]
+  ]
+ },
+ "clean-energy": {
+  "From sunlight to cash": [
+   ["clean-energy-1", "Capacity factor", "Real output / output at full power"],
+   ["clean-energy-2", "An agreement to buy a plant's power for years at a fixed rate", "PPA"],
+   ["clean-energy-3", "100 MW plant, 25% capacity factor. Average output?", "25 MW"],
+   ["clean-energy-4", "Biggest cost of a solar farm", "Building it"]
+  ],
+  "Lending against a project": [
+   ["clean-energy-5", "Project finance looks at", "One plant and its contracts"],
+   ["clean-energy-6", "DSCR", "Cash available / debt payments"],
+   ["clean-energy-7", "Tax equity", "An investor who funds a project mainly for its tax benefits"],
+   ["clean-energy-8", "Lender can claim the project but not its owner", "Non-recourse loan"]
+  ]
+ },
+ "property-basics": {
+  "Income over yield": [
+   ["property-basics-1", "NOI", "Rent and other income - vacancy - running costs"],
+   ["property-basics-2", "Cap rate", "NOI / value"],
+   ["property-basics-3", "NOI 120, cap rate 6%. Value?", "2,000"],
+   ["property-basics-4", "Cap rates fall. Property values?", "Rise"],
+   ["property-basics-5", "Is mortgage interest in NOI?", "No"]
+  ],
+  "Lease length sets the character": [
+   ["property-basics-6", "First property type to feel a downturn", "Hotels"],
+   ["property-basics-7", "Leases reset every year", "Apartments"],
+   ["property-basics-8", "Long leases mean change shows up", "Slowly"],
+   ["property-basics-9", "Tenant also pays taxes, insurance and upkeep", "Triple net lease"]
+  ]
+ },
+ "development": {
+  "Why build and not buy?": [
+   ["development-1", "Yield on cost", "Expected NOI / total cost to build"],
+   ["development-2", "Build at 7%, sell at a 5% cap rate. Gain comes from", "The development spread"],
+   ["development-3", "Two things building adds over buying", "Time and leasing risk"],
+   ["development-4", "Buy, fix up, raise rents", "Value-add"]
+  ],
+  "Who gets the money": [
+   ["development-5", "Who puts in most of the equity?", "The investor"],
+   ["development-6", "Developer's extra share of profit", "Promote"],
+   ["development-7", "First out of the waterfall", "Capital and preferred return"],
+   ["development-8", "Loan that funds the building work", "Construction loan"]
+  ]
+ },
+ "reit-basics": {
+  "A company that owns buildings": [
+   ["reit-basics-1", "Share of taxable income a REIT must pay out", "90%"],
+   ["reit-basics-2", "What does a REIT get in return?", "Little or no corporate tax"],
+   ["reit-basics-3", "How does a REIT pay for growth?", "New debt and new shares"]
+  ],
+  "FFO and AFFO": [
+   ["reit-basics-4", "FFO", "Net income + property depreciation - gains on sales"],
+   ["reit-basics-5", "AFFO", "FFO - the spending that keeps buildings in shape"],
+   ["reit-basics-6", "Why does net income mislead for a REIT?", "It treats buildings as if they wear out"],
+   ["reit-basics-7", "FFO or AFFO: closer to cash you could pay out?", "AFFO"]
+  ]
+ },
+ "reit-valuation": {
+  "Net asset value": [
+   ["reit-valuation-1", "NAV", "Market value of buildings + other assets - debt"],
+   ["reit-valuation-2", "Buildings 1,200, debt 400. NAV?", "800"],
+   ["reit-valuation-3", "Usual way to value the buildings", "NOI / cap rate"]
+  ],
+  "Multiples and what a discount means": [
+   ["reit-valuation-4", "A REIT's version of P/E", "P / FFO"],
+   ["reit-valuation-5", "Trades above NAV. What should it do?", "Issue shares and buy buildings"],
+   ["reit-valuation-6", "Trades below NAV. What should it do?", "Sell buildings and buy back shares"],
+   ["reit-valuation-7", "Compare REITs only within", "One property type"]
+  ]
+ },
+ "oil-gas-basics": {
+  "Three businesses in a row": [
+   ["oil-gas-basics-1", "Upstream", "Finds and pumps oil and gas"],
+   ["oil-gas-basics-2", "Midstream", "Moves and stores it for a fee"],
+   ["oil-gas-basics-3", "Downstream", "Refines and sells it"],
+   ["oil-gas-basics-4", "Upstream, midstream or downstream: which cares least about the oil price?", "Midstream"],
+   ["oil-gas-basics-5", "Gas in one barrel of oil equivalent", "6 mcf"]
+  ],
+  "Accounting for dry holes": [
+   ["oil-gas-basics-6", "Failed wells expensed right away", "Successful efforts"],
+   ["oil-gas-basics-7", "Failed wells put on the balance sheet", "Full cost"],
+   ["oil-gas-basics-8", "EBITDAX", "EBITDA + exploration cost"],
+   ["oil-gas-basics-9", "Replacing what you pump", "Reserve replacement"]
+  ]
+ },
+ "nav-mining-deals": {
+  "An asset that runs out": [
+   ["nav-mining-deals-1", "Terminal value of a mine", "None"],
+   ["nav-mining-deals-2", "NAV model", "Forecast production until it is empty, then discount"],
+   ["nav-mining-deals-3", "Reserves / yearly production", "Reserve life"]
+  ],
+  "Risk and price decks": [
+   ["nav-mining-deals-4", "Reserves that get full credit", "Proved and producing"],
+   ["nav-mining-deals-5", "Haircut the volume or the rate: how many times?", "Once"],
+   ["nav-mining-deals-6", "Price deck", "The oil or metal prices assumed in the model"],
+   ["nav-mining-deals-7", "Near-term prices in a model come from", "The futures curve"]
+  ]
+ },
+ "healthcare": {
+  "Valuing a drug that may fail": [
+   ["healthcare-1", "Biotech valuation", "Sales if it works x chance it works, discounted"],
+   ["healthcare-2", "$2bn of sales, 10% chance. Expected?", "$200m"],
+   ["healthcare-3", "Add up drugs one at a time", "Sum of the parts"],
+   ["healthcare-4", "Three rounds of human testing", "Phase 1, 2 and 3"]
+  ],
+  "The rest of the sector": [
+   ["healthcare-5", "Months until the money runs out", "Cash runway"],
+   ["healthcare-6", "Patent ends and copies arrive", "Patent cliff"],
+   ["healthcare-7", "Who sets part of a hospital's prices?", "The government"],
+   ["healthcare-8", "Why do device makers keep customers?", "Surgeons don't like to switch"]
+  ]
+ },
+ "consumer-industrials": {
+  "Retail": [
+   ["consumer-industrials-1", "Growth from stores open at least a year", "Same-store sales"],
+   ["consumer-industrials-2", "Sales up 12%, 10% more stores. Old stores grew?", "Only a little"],
+   ["consumer-industrials-3", "New stores or old stores: whose growth is worth more?", "Old stores"],
+   ["consumer-industrials-4", "Sales per square foot measures", "How hard the space works"]
+  ],
+  "Industrials": [
+   ["consumer-industrials-5", "Book-to-bill", "New orders / sales"],
+   ["consumer-industrials-6", "Book-to-bill of 1.2. Backlog?", "Growing"],
+   ["consumer-industrials-7", "Order of an industrial cycle", "Orders, backlog, revenue"],
+   ["consumer-industrials-8", "Big fixed costs do what to profit?", "Make it swing more than sales"]
+  ]
+ },
+ "media-telecom-public": {
+  "Subscribers and towers": [
+   ["media-telecom-public-1", "Subscriber business in one line", "Subscribers x revenue per user, less those who leave"],
+   ["media-telecom-public-2", "Cost of one extra user on a network", "Close to nothing"],
+   ["media-telecom-public-3", "Tower companies earn more by", "Adding tenants to the same tower"],
+   ["media-telecom-public-4", "Watch beside new subscribers", "Churn"]
+  ],
+  "Sports teams and public finance": [
+   ["media-telecom-public-5", "Bond repaid from taxes", "General obligation bond"],
+   ["media-telecom-public-6", "Bond repaid from one project's income", "Revenue bond"],
+   ["media-telecom-public-7", "Interest on city bonds is often", "Tax-free"],
+   ["media-telecom-public-8", "Teams are valued on", "Revenue"]
+  ]
+ },
+ "funds-activism": {
+  "How fund managers are paid": [
+   ["funds-activism-1", "Classic hedge fund fee", "2 and 20"],
+   ["funds-activism-2", "High-water mark", "No new performance fee until old losses are recovered"],
+   ["funds-activism-3", "Buying another investor's stake in a fund", "Secondary"],
+   ["funds-activism-4", "Return a PE fund owes investors first, usually", "About 8% a year"]
+  ],
+  "Activists": [
+   ["funds-activism-5", "Typical activist stake", "1% to 10%"],
+   ["funds-activism-6", "Vote on the board against management", "Proxy fight"],
+   ["funds-activism-7", "Filing after passing 5% with plans to push for change", "13D"],
+   ["funds-activism-8", "What does an activist look for?", "A fixable reason for poor performance"],
+   ["funds-activism-9", "Defense that floods the market with cheap shares", "Poison pill"]
+  ]
+ },
+ "why-banking": {
+  "What they want to know": [
+   ["why-banking-1", "What \"why banking?\" really asks", "Will you still be here in month nine?"],
+   ["why-banking-2", "Four parts of a good answer", "The spark, the proof, the fit, the link"],
+   ["why-banking-3", "How long is the spark in \"why banking\"?", "One or two sentences"]
+  ],
+  "Facing the downside": [
+   ["why-banking-4", "Asked about the hours. Do you say you love them?", "No. Say you know them and why it is worth it"],
+   ["why-banking-5", "Can you mention money?", "If asked, but never first"]
+  ]
+ },
+ "why-this-firm": {
+  "The swap test": [
+   ["why-this-firm-1", "The swap test", "Put a rival's name in. If it still works, it isn't an answer"],
+   ["why-this-firm-2", "Three facts that pass the test", "A deal they did, something a person there said, how the firm is built"]
+  ],
+  "Connect it to you": [
+   ["why-this-firm-3", "After each fact, add", "Why it matters to you"],
+   ["why-this-firm-4", "How many links do you prepare for each firm?", "Two"]
+  ]
+ },
+ "why-this-group": {
+  "Show you've looked around": [
+   ["why-this-group-1", "For any group, know", "A trend, a deal and a company"],
+   ["why-this-group-2", "Product group that runs deals across all sectors", "M&A"],
+   ["why-this-group-3", "Group with the most legal detail and negotiation", "Restructuring"]
+  ],
+  "Tie it to evidence": [
+   ["why-this-group-4", "No evidence yet? Start with", "One company's annual report"],
+   ["why-this-group-5", "Three kinds of evidence", "A course, a job, a sector you read about for fun"]
+  ]
+ },
+ "how-banks-work": {
+  "Who does what": [
+   ["how-banks-work-1", "Coverage bankers know", "An industry and its managers"],
+   ["how-banks-work-2", "Product bankers know", "A type of deal"],
+   ["how-banks-work-3", "Who builds the model?", "The analyst"],
+   ["how-banks-work-4", "Who runs the deal day to day?", "The VP"],
+   ["how-banks-work-5", "Who wins the business?", "The managing director"]
+  ],
+  "One deal from start to finish": [
+   ["how-banks-work-6", "Sales document with full detail", "Confidential information memorandum"],
+   ["how-banks-work-7", "Meeting where a bank pitches for work", "Bake-off"],
+   ["how-banks-work-8", "Bidders check everything before signing", "Due diligence"]
+  ]
+ },
+ "offers-closing": {
+  "Talking about other offers": [
+   ["offers-closing-1", "You have a deadline elsewhere. When do you say so?", "Early"],
+   ["offers-closing-2", "Never do this with other offers", "Invent one"]
+  ],
+  "Good last questions": [
+   ["offers-closing-3", "A good last question asks", "What only that person can tell you"],
+   ["offers-closing-4", "Leave this until after the offer", "Pay"],
+   ["offers-closing-5", "Thank-you note: when?", "Within a day"]
+  ]
+ },
+ "walk-me-through": {
+  "Ninety seconds, one thread": [
+   ["walk-me-through-1", "How long should your story take?", "About ninety seconds"],
+   ["walk-me-through-2", "Shape of the story", "Start, two turning points, why this job is next"],
+   ["walk-me-through-3", "What holds it together?", "One thread"]
+  ],
+  "Every line is fair game": [
+   ["walk-me-through-4", "Two sentences to prepare for every resume line", "What you did, and what changed because of it"],
+   ["walk-me-through-5", "A line you can't defend", "Take it off"]
+  ]
+ },
+ "past-deals": {
+  "The facts for each deal": [
+   ["past-deals-1", "One page per deal covers", "Companies, size, why it happened, what you did, what was hard"],
+   ["past-deals-2", "The part interviewers push on", "What you did yourself"]
+  ],
+  "Confidential work": [
+   ["past-deals-3", "The deal isn't public. Do you name it?", "No"],
+   ["past-deals-4", "How do you describe a confidential deal?", "Type of company, your side, rough size"],
+   ["past-deals-5", "Interviewer keeps pushing for the name", "Hold the line, politely"]
+  ]
+ },
+ "background-gaps": {
+  "Own it, then move on": [
+   ["background-gaps-1", "A weak spot on your record: how many sentences?", "One"],
+   ["background-gaps-2", "After naming it, talk about", "Proof that it is behind you"]
+  ],
+  "A different background is material": [
+   ["background-gaps-3", "What do interviewers doubt in a non-finance major?", "Whether you can catch up technically"],
+   ["background-gaps-4", "What do you know that others don't?", "Your own field, and how it helps clients"]
+  ]
+ },
+ "leadership": {
+  "A shape for the story": [
+   ["leadership-1", "Four parts of any behavioral story", "Situation, task, what you did, result"],
+   ["leadership-2", "Behavioral story: which part gets the most time?", "What you did"],
+   ["leadership-3", "Behavioral story: how long for the situation?", "Two sentences"]
+  ],
+  "Leading without a title": [
+   ["leadership-4", "Best stories without a title", "Something nobody owned, and you got people to agree"]
+  ]
+ },
+ "teamwork": {
+  "Conflict stories": [
+   ["teamwork-1", "Pick a disagreement about", "The work, never someone's personality"],
+   ["teamwork-2", "Before arguing your side, show that you", "Found out why they saw it differently"],
+   ["teamwork-3", "How should a conflict story end?", "How you worked together afterward"]
+  ],
+  "\"I\" and \"we\"": [
+   ["teamwork-4", "Use \"we\" for", "The goal and the result"],
+   ["teamwork-5", "Use \"I\" for", "Your own steps"]
+  ]
+ },
+ "pressure-priorities": {
+  "Show the system": [
+   ["pressure-priorities-1", "Sort tasks by", "What's due and what hurts most if late"],
+   ["pressure-priorities-2", "Something is going to slip. What do you do?", "Tell people early"],
+   ["pressure-priorities-3", "Two urgent things clash", "Ask which comes first"]
+  ],
+  "Choosing the story": [
+   ["pressure-priorities-4", "What makes a pressure story believable?", "Real hours or dates, and one thing you dropped"]
+  ]
+ },
+ "initiative-achievements": {
+  "Make the result visible": [
+   ["initiative-achievements-1", "Shape of a result", "Before, what you did, after, how you know"],
+   ["initiative-achievements-2", "No number to give?", "It's still in use, or someone copied it"]
+  ],
+  "Five stories, many questions": [
+   ["initiative-achievements-3", "How many stories do you need?", "About five strong ones"]
+  ]
+ },
+ "failure-feedback": {
+  "A real failure": [
+   ["failure-feedback-1", "\"I work too hard\" as a failure", "Not a failure"],
+   ["failure-feedback-2", "A real failure comes from", "A choice you made"],
+   ["failure-feedback-3", "What proves you learned?", "A later case where you did it differently"]
+  ],
+  "Taking feedback": [
+   ["failure-feedback-4", "Best proof you take feedback", "The comment, what you did, what that person said later"]
+  ]
+ },
+ "situational-ethics": {
+  "Mistakes and honesty": [
+   ["situational-ethics-1", "You find your own mistake. What first?", "Tell the right person quickly, with a fix"],
+   ["situational-ethics-2", "Why report a mistake fast?", "The cost grows while it's hidden"]
+  ],
+  "Too much work, or the wrong request": [
+   ["situational-ethics-3", "Too much work. What do you say?", "What you have, how long it takes, and what should come first?"],
+   ["situational-ethics-4", "Asked to change a number to fit", "Say no, then report it"],
+   ["situational-ethics-5", "A friend asks about a live deal", "Say nothing, and don't trade"]
+  ]
+ },
+ "strengths-weaknesses": {
+  "Weakness": [
+   ["strengths-weaknesses-1", "A good weakness is", "True, not fatal, and in progress"],
+   ["strengths-weaknesses-2", "Four parts of a weakness answer", "Name it, what it cost, what you do now, how it's going"]
+  ],
+  "Strengths": [
+   ["strengths-weaknesses-3", "A strength without an example is", "Just an adjective"],
+   ["strengths-weaknesses-4", "How to find your strengths", "Ask three people what they'd come to you for"]
+  ]
+ },
+ "curveballs": {
+  "What they're testing": [
+   ["curveballs-1", "What a curveball tests", "Whether you can think lightly and choose"],
+   ["curveballs-2", "Four steps for a curveball", "Breathe, pick one, give one reason, stop"]
+  ],
+  "Your interests are real questions": [
+   ["curveballs-3", "Hobby on your resume: be ready for", "Ten minutes of questions"]
+  ]
+ },
+ "market-views": {
+  "Know where things stand": [
+   ["market-views-1", "Five levels to know that morning", "10-year yield, central bank rate, a stock index, oil, a credit spread"],
+   ["market-views-2", "Where do the levels come from?", "Checked that day, never memory"]
+  ],
+  "Holding a view": [
+   ["market-views-3", "Three parts of a view", "What will happen, why, what would prove you wrong"],
+   ["market-views-4", "How many facts support a market view?", "Two linked ones"]
+  ]
+ },
+ "deals-pitches": {
+  "Pitching a stock": [
+   ["deals-pitches-1", "Length of a stock pitch", "Two minutes"],
+   ["deals-pitches-2", "What do you lead a stock pitch with?", "Your call and the return you expect"],
+   ["deals-pitches-3", "Catalyst", "What will make others notice, and when"],
+   ["deals-pitches-4", "Order of a pitch", "What it does, call, why the market is wrong, value, catalyst, risk"]
+  ],
+  "Discussing a deal": [
+   ["deals-pitches-5", "Facts to know about a deal", "Who, how much, multiple, how paid, why, share price reaction"],
+   ["deals-pitches-6", "After a deal's facts, give", "Your opinion"]
+  ]
+ },
+ "mental-math": {
+  "Break it into easy pieces": [
+   ["mental-math-1", "49 x 16", "784"],
+   ["mental-math-2", "17 x 24", "408"],
+   ["mental-math-3", "23 x 17", "391"],
+   ["mental-math-4", "16% of 25", "4"],
+   ["mental-math-5", "Divide by 5 quickly", "Double it and divide by 10"]
+  ],
+  "Rates and speeds": [
+   ["mental-math-6", "One pipe fills a tank in 3 hours, another in 6. Together?", "2 hours"],
+   ["mental-math-7", "Out at 30 mph, back at 60. Average speed?", "40 mph"],
+   ["mental-math-8", "Average speed", "Total distance / total time"]
+  ]
+ },
+ "probability": {
+  "Count, or flip the question": [
+   ["probability-1", "At least one six with two dice", "11/36"],
+   ["probability-2", "\"At least one\" means", "1 - chance of none"],
+   ["probability-3", "When may you multiply chances?", "When one event doesn't affect the other"],
+   ["probability-4", "Two heads in two flips", "1/4"]
+  ],
+  "Expected value and new information": [
+   ["probability-5", "Expected value", "Sum of each result x its chance"],
+   ["probability-6", "Expected value of one die", "3.5"],
+   ["probability-7", "Win $10 on heads, lose $6 on tails. Worth per flip?", "$2"],
+   ["probability-8", "Two children, at least one a girl. Chance both are?", "1/3"]
+  ]
+ },
+ "riddles": {
+  "Think where they can hear you": [
+   ["riddles-1", "Start any riddle by", "Restating it and asking about anything vague"],
+   ["riddles-2", "Nine coins, one heavier. Fewest weighings?", "2"],
+   ["riddles-3", "Stuck? Try", "A tiny version of the problem"],
+   ["riddles-4", "Silence is bad because", "They are watching how you think"]
+  ],
+  "If you've heard it before": [
+   ["riddles-5", "You've heard it before", "Say so"]
+  ]
+ },
+ "market-sizing": {
+  "Structure before numbers": [
+   ["market-sizing-1", "Before any numbers", "Lay out the chain and get a nod"],
+   ["market-sizing-2", "Demand side", "Who buys, how often, at what price"],
+   ["market-sizing-3", "Supply side", "How many sellers, how much each sells"],
+   ["market-sizing-4", "US population for sizing", "About 340 million"]
+  ],
+  "Business cases": [
+   ["market-sizing-5", "Profit splits into", "Revenue and cost"],
+   ["market-sizing-6", "First question in a business case", "What does success look like?"]
+  ]
+ }
+}

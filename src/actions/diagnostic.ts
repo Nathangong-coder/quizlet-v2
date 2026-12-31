@@ -18,7 +18,7 @@ import {
   DIAGNOSTIC_QUESTIONS_PROMPT,
   DIAGNOSTIC_REPORT_PROMPT,
 } from '@/lib/ai/prompts/registry'
-import { readableSetWhere } from '@/lib/sets/visibility'
+import { composeSetWhere, readableSetWhere } from '@/lib/sets/visibility'
 import { recordStudyEvent } from '@/lib/memory/record'
 import { normalizeLatency } from '@/lib/memory/latency'
 import {
@@ -170,7 +170,7 @@ export async function getDiagnosticSetOptions(): Promise<ActionResult<Diagnostic
 
   try {
     const sets = await prisma.set.findMany({
-      where: readableSetWhere(session.user.id),
+      where: composeSetWhere(session.user.id, { deckOfId: null }),
       orderBy: { title: 'asc' },
       take: 200,
       select: { id: true, title: true, _count: { select: { cards: true } } },

@@ -43,6 +43,8 @@ export default async function GamesHubPage({ params }: { params: Promise<{ id: s
   const boards = (await loadAllLeaderboards(viewerId, id)) ?? []
   const boardTitle: Record<string, string> = { 'gauntlet:mc': 'Gauntlet · multiple choice', 'gauntlet:sa': 'Gauntlet · short answer', 'hot-seat:easy': 'Hot Seat · easy', 'hot-seat:normal': 'Hot Seat · normal', 'hot-seat:hard': 'Hot Seat · hard', 'blitz:default': 'Blitz', 'crossword:default': 'Crossword · fastest', 'match:default': 'Match · fastest' }
 
+  // A deck's cards are fixed, so a game it cannot fill will never open: leave it out.
+  const shown = GAMES.filter((g) => !hub.isDeck || hub.availability[g.id].state === 'playable')
   const prepared = hub.set.gamesPreparedAt !== null
   const s = hub.set.summary
 
@@ -60,20 +62,20 @@ export default async function GamesHubPage({ params }: { params: Promise<{ id: s
           <div className="label">Games</div>
           <h1 className="display mt-1">{hub.set.title}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Just for fun — nothing a game sees goes into your record.
-            {' '}<span className="metric">{hub.pieceCount}</span> pieces · <span className="metric">{hub.readyCards}</span> of <span className="metric">{hub.cardCount}</span> cards with key points.
+            Just for fun. Nothing you do in a game goes into your record.
+            {!hub.isDeck && <>{' '}<span className="metric">{hub.pieceCount}</span> pieces · <span className="metric">{hub.readyCards}</span> of <span className="metric">{hub.cardCount}</span> cards with key points.</>}
           </p>
         </div>
-        <div className="flex flex-col items-end gap-1.5">
+        {!hub.isDeck && <div className="flex flex-col items-end gap-1.5">
           {hub.set.isOwner && <PrepareButton setId={id} prepared={prepared} />}
           <Link href={`/sets/${id}/games/pieces`} className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-4 hover:underline">
             <ListChecks className="h-3.5 w-3.5" aria-hidden="true" />
             Game pieces
           </Link>
-        </div>
+        </div>}
       </header>
 
-      {hub.set.isOwner && (
+      {hub.set.isOwner && !hub.isDeck && (
         <p className="mt-3 text-xs text-muted-foreground">
           {prepared && s
             ? <>Prepared {hub.set.gamesPreparedAt!.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · {s.made + s.copied + s.generated} pieces ({s.copied} reused) · {s.skipped.length} cards skipped{s.failed.length > 0 && <> · <span className="text-warning">{s.failed.length} failed — prepare again</span></>}</>
@@ -82,7 +84,7 @@ export default async function GamesHubPage({ params }: { params: Promise<{ id: s
       )}
 
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-        {GAMES.map((g) => {
+        {shown.map((g) => {
           const a: GameAvailability = hub.availability[g.id]
           const blocked = describe(a)
           const Icon = g.icon
@@ -113,7 +115,7 @@ export default async function GamesHubPage({ params }: { params: Promise<{ id: s
         <h2 id="boards" className="label">Leaderboards</h2>
         <p className="mt-1 text-xs text-muted-foreground">Best run per player on this set. Sign in with a handle to appear; anonymous runs are not saved.</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {boards.map((b) => (
+          {boards.filter((b) => shown.some((g) => g.id === b.game)).map((b) => (
             <ScoreBoard key={`${b.game}:${b.mode}`} game={b.game} title={boardTitle[`${b.game}:${b.mode}`] ?? `${b.game} · ${b.mode}`} rows={b.rows} viewerId={viewerId} compact />
           ))}
         </div>

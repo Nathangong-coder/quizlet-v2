@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { auth } from '@/auth'
+import { ModeSwitch } from '@/components/lessons/ModeSwitch'
 import { LearnSteps } from '@/components/lessons/LearnSteps'
 import { buttonVariants } from '@/components/ui/button'
 import { loadLearn } from '@/lib/lessons/load'
 import { cn } from '@/lib/utils'
 
-export const metadata: Metadata = { title: 'Learn', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Lesson', robots: { index: false, follow: false } }
 
 /**
  * `/sets/[id]/learn` - the set's lesson, one section at a time, with your notes
@@ -29,17 +30,15 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-8">
-      <div className="mb-6 flex flex-wrap justify-between gap-3 text-sm text-muted-foreground">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
         <Link href={lesson ? `/courses/${lesson.courseId}` : `/sets/${set.id}`} className="inline-flex items-center gap-1.5 hover:text-foreground"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{lesson ? lesson.courseTitle : 'Back to the set'}</Link>
-        <span className="flex gap-4">
+        <span className="flex items-center gap-4">
           {isOwner && sections.length > 0 && <Link href={`/sets/${set.id}/learn/edit`} className="hover:text-foreground">Edit lesson</Link>}
-          <Link href={`/sets/${set.id}/problems`} className="hover:text-foreground">Problems</Link>
-          <Link href={`/sets/${set.id}`} className="hover:text-foreground">Flashcards and quiz</Link>
+          <ModeSwitch setId={set.id} mode="lesson" />
         </span>
       </div>
       <header className="mb-8">
-        {lesson && <p className="label">{lesson.moduleTitle}</p>}
-        <h1 className="mt-1 font-heading text-3xl font-bold tracking-tight">{lesson ? lesson.title : set.title}</h1>
+        <h1 className="font-heading text-3xl font-bold tracking-tight">{lesson ? lesson.title : set.title}</h1>
       </header>
       {sections.length > 0 ? <LearnSteps key={set.id} page={page} signedIn={viewerId !== null} start={start} /> : (
         <div className="py-10">
